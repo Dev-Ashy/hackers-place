@@ -1,0 +1,29 @@
+- objectiveId: obj-whoami
+  hints:
+    - "Run: whoami — this prints the name of the current user."
+  cost: 3
+
+- objectiveId: obj-list
+  hints:
+    - "Use ls to list files. Try: ls -la /home/analyst"
+    - "The -a flag shows hidden files, -l shows detailed info."
+  cost: 3
+
+- objectiveId: obj-cia
+  hints:
+    - "Briefings are in /etc/shieldcorp/briefings/."
+    - "Read a file with cat. Try: cat /etc/shieldcorp/briefings/cia-triad.txt"
+  cost: 3
+
+- objectiveId: obj-actors
+  hints:
+    - "The threat actor briefing contains a flag."
+    - "Read it with: cat /etc/shieldcorp/briefings/threat-actors.txt"
+    - "Flags look like CA{...}."
+  cost: 5
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a file called flag.txt in your home directory."
+    - "Use: cat /home/analyst/flag.txt"
+  cost: 5

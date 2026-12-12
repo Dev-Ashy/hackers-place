@@ -1,0 +1,117 @@
+id: machine-cyber-basics
+name: "ShieldCorp Training Workstation"
+hostname: training-station
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.20
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: "SSH-2.0-OpenSSH_8.2p1"
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: "SSH-2.0-OpenSSH_8.2p1"
+    vulnerabilityIds:
+      - verbose-banner
+users:
+  - username: analyst
+    uid: 1001
+    gid: 1001
+    homeDirectory: /home/analyst
+    shell: /bin/bash
+    password: "Cyb3r_Train1ng"
+    isSudo: false
+    groups:
+      - analysts
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: analyst
+          children:
+            - type: file
+              name: flag.txt
+              content: "CA{w31c0me_t0_cyb3r_s3cur1ty}"
+              size: 31
+              modifiedAt: "2024-01-10T09:00:00Z"
+              permissions:
+                owner: analyst
+                group: analysts
+                mode: "644"
+            - type: file
+              name: todo.txt
+              content: "Tasks for your first week:\n1. Read the CIA triad briefing\n2. Read the threat actor profile\n3. Map each incident to its category\nGood luck, and welcome aboard!"
+              size: 137
+              modifiedAt: "2024-01-10T09:00:00Z"
+              permissions:
+                owner: analyst
+                group: analysts
+                mode: "644"
+    - type: directory
+      name: etc
+      children:
+        - type: directory
+          name: shieldcorp
+          children:
+            - type: directory
+              name: briefings
+              children:
+                - type: file
+                  name: cia-triad.txt
+                  content: "CONFIDENTIAL - Security Analyst Onboarding\n\nTHE CIA TRIAD\nThree properties every security control tries to guarantee:\n\n1. CONFIDENTIALITY - only authorized people can read the data.\n   Example: encrypting files so a thief cannot read them.\n\n2. INTEGRITY - the data is correct and unmodified.\n   Example: hashing a file so tampering is detected.\n\n3. AVAILABILITY - authorized users can access data when needed.\n   Example: keeping servers online with redundancy.\n\nRemember: the C in CIA does NOT stand for Cyber. It stands for Confidentiality."
+                  size: 480
+                  modifiedAt: "2024-01-10T09:00:00Z"
+                  permissions:
+                    owner: analyst
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: threat-actors.txt
+                  content: "CONFIDENTIAL - Threat Actor Profiles\n\nWHO ATTACKS US?\n\n1. NATION-STATE - sponsored by governments. High skill, high persistence.\n   Motive: espionage, sabotage, geopolitics.\n\n2. CYBERCRIMINALS - motivated by money. Ransomware gangs, carding.\n   Motive: financial gain.\n\n3. HACKTIVISTS - motivated by a cause or ideology.\n   Motive: political/social statements. Example: website defacement.\n\n4. INSIDER THREATS - current or former employees.\n   Motive: greed, revenge, or carelessness.\n\n5. SCRIPT KIDDIES - low skill, use tools written by others.\n   Motive: notoriety.\n\nFlag: CA{kn0w_y0ur_adversary}"
+                  size: 520
+                  modifiedAt: "2024-01-10T09:00:00Z"
+                  permissions:
+                    owner: analyst
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: security-domains.txt
+                  content: "CONFIDENTIAL - Security Domains\n\nA 'domain' is a category of security work. The Security+ exam covers:\n\n- ATTACKS, THREATS & VULNERABILITIES\n- ARCHITECTURE & DESIGN\n- IMPLEMENTATION (crypto, PKI, IAM)\n- OPERATIONS & INCIDENT RESPONSE\n- GOVERNANCE, RISK & COMPLIANCE\n\nAs you progress through the academy, you will train in each domain.\nRead the incidents file next."
+                  size: 380
+                  modifiedAt: "2024-01-10T09:00:00Z"
+                  permissions:
+                    owner: analyst
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: incidents.txt
+                  content: "CONFIDENTIAL - Incident Categorization\n\nRead each incident and identify its category:\n\nA) A competitor exfiltrated our customer database -> confidentiality\nB) A hacker modified product prices on our website -> integrity\nC) A DDoS attack took our store offline -> availability\n\nWhen you are ready, read the flag from your home directory."
+                  size: 300
+                  modifiedAt: "2024-01-10T09:00:00Z"
+                  permissions:
+                    owner: analyst
+                    group: analysts
+                    mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server

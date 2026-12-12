@@ -1,0 +1,10 @@
+- id: weak-perms
+  name: "Weak File Permissions"
+  description: "A file meant for staff is group/world readable, and the room demonstrates how mode 640/644 vs 600 changes who can read data."
+  severity: medium
+  category: misconfiguration
+  location: "/opt/shared, /announcements"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read files your group can access and chmod your own file."
+  flagId: flag-perms-group

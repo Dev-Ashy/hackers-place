@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Idle
+
+    Idle --> Scanning : student runs recon
+    Scanning --> Discovered : nmap/curl output parsed
+    Discovered --> Exploiting : student crafts attack
+    Exploiting --> FlagCaptured : sqli/vuln bypass succeeds
+    FlagCaptured --> Grading : roomEngine.checkTaskCompletion
+    Grading --> Scored : flag captured / objective done
+    Scored --> Completed : all tasks done
+    Completed --> [*]
+
+    FlagCaptured --> Exploiting : wrong path, keep trying
+    Discovered --> Exploiting
+    Scanning --> Scanning : more recon

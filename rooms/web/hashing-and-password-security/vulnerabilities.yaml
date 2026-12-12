@@ -1,0 +1,10 @@
+- id: missing-integrity-baseline
+  name: "Missing Integrity Baseline"
+  description: "The integrity directory documents an expected SHA-256 digest but no authoritative baseline is enforced, so file tampering would go undetected."
+  severity: low
+  category: cryptographic-issues
+  location: "/home/sec/integrity"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Modify data.txt; without a trusted baseline the change is invisible."
+  flagId: ""

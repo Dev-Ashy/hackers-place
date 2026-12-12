@@ -1,0 +1,13 @@
+- id: flag-privesc-user
+  name: "Web User Flag"
+  value: "CA{pr1v3sc_l4b_www_d4t4}"
+  type: user
+  points: 70
+  location: "/var/www/secret/user.txt"
+
+- id: flag-privesc-root
+  name: "Root Flag"
+  value: "CA{pr1v3sc_l4b_r00t_0wn3d}"
+  type: user
+  points: 120
+  location: "/root/root.txt"

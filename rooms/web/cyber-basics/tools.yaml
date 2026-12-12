@@ -1,0 +1,15 @@
+allowed:
+  - whoami
+  - cat
+  - ls
+  - cd
+  - pwd
+  - head
+  - tail
+  - grep
+  - echo
+  - clear
+restricted:
+  - rm
+  - dd
+  - shutdown

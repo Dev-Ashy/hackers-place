@@ -1,0 +1,47 @@
+- id: obj-whoami
+  title: "Identify yourself"
+  description: "Confirm the Windows account you are logged in as."
+  type: command-executed
+  target: "whoami"
+  points: 20
+  order: 1
+
+- id: obj-ver
+  title: "Check the OS version"
+  description: "Run ver to see the Windows build."
+  type: command-executed
+  target: "ver"
+  points: 20
+  order: 2
+
+- id: obj-systeminfo
+  title: "Pull system information"
+  description: "Run systeminfo to gather host and OS details."
+  type: command-executed
+  target: "systeminfo"
+  points: 25
+  order: 3
+
+- id: obj-dir
+  title: "List your profile"
+  description: "Use dir to explore your user profile."
+  type: command-executed
+  target: "dir /Users/tech"
+  points: 20
+  order: 4
+
+- id: obj-net
+  title: "List local accounts"
+  description: "Use net user to enumerate local accounts."
+  type: command-executed
+  target: "net user"
+  points: 20
+  order: 5
+
+- id: obj-flag
+  title: "Capture the flag"
+  description: "Read the flag file in your Documents folder."
+  type: flag-captured
+  target: "flag-win-fund"
+  points: 25
+  order: 6

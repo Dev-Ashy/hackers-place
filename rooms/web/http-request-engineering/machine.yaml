@@ -1,0 +1,69 @@
+id: machine-http-request-engineering
+name: "ShieldCorp Website"
+hostname: www-shieldcorp
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.50
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 80
+    protocol: tcp
+    state: open
+    service: http
+    version: "Apache/2.4.41"
+    banner: ""
+services:
+  - id: web
+    name: http
+    displayName: "Apache HTTP Server"
+    version: "2.4.41"
+    port: 80
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: webmaster
+    uid: 1004
+    gid: 1004
+    homeDirectory: /home/webmaster
+    shell: /bin/bash
+    password: "W3bM@st3r_2024"
+    isSudo: false
+    groups:
+      - www-data
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: webmaster
+          children:
+            - type: file
+              name: README.txt
+              content: "You are testing the ShieldCorp website on 10.10.10.50.\nUse curl to send HTTP requests and study the responses.\nStart with: curl http://10.10.10.50/"
+              size: 118
+              modifiedAt: "2024-02-08T09:00:00Z"
+              permissions:
+                owner: webmaster
+                group: www-data
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - apache2
+  - openssh-server

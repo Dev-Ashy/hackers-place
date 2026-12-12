@@ -1,0 +1,13 @@
+allowed:
+  - cat
+  - ls
+  - echo
+  - grep
+  - head
+  - tail
+  - wc
+  - clear
+  - help
+restricted:
+  - rm
+  - dd

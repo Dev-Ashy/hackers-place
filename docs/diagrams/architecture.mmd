@@ -1,0 +1,68 @@
+flowchart TD
+    subgraph Client["Student (Browser)"]
+        UI[Next.js Web App]
+        TERM[Terminal Component]
+        ROOMS[Room Browser / Dashboard / Profile]
+    end
+
+    subgraph API["Web-App API Layer"]
+        S[POST /api/rooms/:slug/start]
+        E[POST /api/rooms/:slug/exec]
+        H[POST /api/rooms/:slug/hint]
+        IM[lib/engine.ts in-memory manager]
+    end
+
+    subgraph Engine["simulation-engine"]
+        SE[SimulationEngine]
+        SS[SimulationSession]
+        CP[CommandProcessor]
+        RE[RoomEngine]
+        M[Machine]
+        PL[PluginRegistry]
+        EB[EventBus]
+        GC[Gamification: XP / Achievements / Paths / Leaderboard]
+        PERS[PersistenceAdapter / MemoryAdapter]
+    end
+
+    subgraph Virtual["Virtual Systems"]
+        FS[VirtualFileSystem]
+        NET[VirtualNetwork]
+        SVC[VirtualServices]
+        USR[VirtualUsers]
+        DB[VirtualDatabase]
+        WEB[VirtualWebApp]
+        VULN[Vulnerabilities]
+        FLAGS[Flags & Objectives]
+    end
+
+    UI --> TERM
+    UI --> ROOMS
+    TERM --> E
+    ROOMS --> S
+    UI --> H
+
+    E --> IM
+    S --> IM
+    H --> IM
+
+    IM --> SE
+    IM --> RE
+    SE --> SS
+    SS --> CP
+    CP --> PL
+    CP --> M
+    M --> FS
+    M --> NET
+    M --> SVC
+    M --> USR
+    M --> DB
+    M --> WEB
+    M --> VULN
+    M --> FLAGS
+    RE --> SS
+    RE --> EB
+    RE --> GC
+    SS -. events .-> EB
+    GC -. subscribe .-> EB
+    SS -- toDefinition() snapshot --> PERS
+    PERS -- restore --> SE

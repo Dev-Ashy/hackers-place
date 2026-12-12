@@ -1,0 +1,41 @@
+- id: obj-dom-ldap
+  title: "Enumerate the directory"
+  description: "Query for user objects with ldapsearch."
+  type: command-executed
+  target: "ldapsearch -x \"(objectClass=user)\""
+  points: 30
+
+- id: obj-dom-share
+  title: "Open the ops share"
+  description: "Connect to SharedOps."
+  type: command-executed
+  target: "smbclient //10.10.40.14/SharedOps"
+  points: 30
+
+- id: obj-dom-log
+  title: "Read the ops log"
+  description: "Download ops-log.txt."
+  type: command-executed
+  target: "smbclient //10.10.40.14/SharedOps -c \"get ops-log.txt\""
+  points: 30
+
+- id: obj-dom-backup
+  title: "Open the backup store"
+  description: "Connect to BackupStore using the backup account."
+  type: command-executed
+  target: "smbclient //10.10.40.14/BackupStore -U backup"
+  points: 60
+
+- id: obj-dom-backupget
+  title: "Extract the backup secret"
+  description: "Download backup.txt."
+  type: command-executed
+  target: "smbclient //10.10.40.14/BackupStore -U backup -c \"get backup.txt\""
+  points: 60
+
+- id: obj-dom-root
+  title: "Reach the admin flag"
+  description: "Become the Domain Admin and read AdminsOnly root.txt."
+  type: command-executed
+  target: "smbclient //10.10.40.14/AdminsOnly -U corpadmin -c \"get root.txt\""
+  points: 80

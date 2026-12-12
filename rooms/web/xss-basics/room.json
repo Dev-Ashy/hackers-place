@@ -1,0 +1,348 @@
+{
+  "id": "room-xss-basics",
+  "name": "XSS Basics",
+  "slug": "xss-basics",
+  "description": "Learn how Cross-Site Scripting (XSS) attacks work. Discover how unsanitized user input can execute JavaScript in victims' browsers, and learn to identify reflected and stored XSS vulnerabilities.",
+  "difficulty": "medium",
+  "category": "web",
+  "estimatedMinutes": 30,
+  "points": 250,
+  "author": "cyber-arena",
+  "requiredSkills": ["HTTP basics", "Linux command line", "JavaScript basics"],
+  "learningOutcomes": [
+    "Understand what Cross-Site Scripting (XSS) is",
+    "Identify reflected XSS vulnerabilities",
+    "Identify stored XSS vulnerabilities",
+    "Craft basic XSS payloads",
+    "Understand why input sanitization prevents XSS"
+  ],
+  "allowedTools": [
+    "nmap", "curl", "ls", "cd", "pwd", "cat", "echo", "whoami", "id",
+    "hostname", "uname", "ifconfig", "ip", "ps", "find", "grep",
+    "head", "tail", "clear", "help"
+  ],
+  "machine": {
+    "id": "machine-xss-basics",
+    "name": "XSS Vulnerable Web Server",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.19", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.2p1 Ubuntu-4ubuntu0.3", "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache/2.4.41 (Ubuntu)", "banner": "Apache/2.4.41 (Ubuntu)" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.2p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.41",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.41 (Ubuntu)",
+        "vulnerabilityIds": ["vuln-xss"]
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1625097600000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{xss_m4st3r_2024}",
+                  "size": 24,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin",
+              "size": 120,
+              "modifiedAt": 1625097600000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target",
+              "size": 6,
+              "modifiedAt": 1625097600000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1625097600000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome - XSS Lab</title></head>\n<body>\n<h1>Welcome to the XSS Lab</h1>\n<p>This application demonstrates Cross-Site Scripting vulnerabilities.</p>\n<ul>\n<li><a href=\"/search\">Search</a> - Search the site</li>\n<li><a href=\"/guestbook\">Guestbook</a> - Leave a message</li>\n<li><a href=\"/profile\">Profile</a> - View profile</li>\n</ul>\n</body>\n</html>",
+                      "size": 350,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "search.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Vulnerable search page - reflects user input without sanitization\n$query = isset($_GET['q']) ? $_GET['q'] : '';\necho '<!DOCTYPE html><html><head><title>Search Results</title></head><body>';\necho '<h1>Search Results</h1>';\necho '<p>You searched for: ' . $query . '</p>';\necho '<p><a href=\"/\">Back to Home</a></p>';\necho '</body></html>';\n?>",
+                      "size": 300,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "guestbook.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Vulnerable guestbook - stores and displays user input without sanitization\n$file = 'messages.txt';\nif ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['message'])) {\n    $message = $_POST['message'];\n    file_put_contents($file, $message . \"\\n\", FILE_APPEND | LOCK_EX);\n}\n$messages = file_exists($file) ? file($file, FILE_IGNORE_NEW_LINES) : [];\necho '<!DOCTYPE html><html><head><title>Guestbook</title></head><body>';\necho '<h1>Guestbook</h1>';\necho '<form method=\"POST\"><textarea name=\"message\" rows=\"4\" cols=\"50\"></textarea><br><input type=\"submit\" value=\"Submit\"></form>';\necho '<hr><h2>Messages:</h2>';\nforeach ($messages as $msg) {\n    echo '<p>' . $msg . '</p>';\n}\necho '<p><a href=\"/\">Back to Home</a></p>';\necho '</body></html>';\n?>",
+                      "size": 600,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "profile.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Simple profile page\necho '<!DOCTYPE html><html><head><title>User Profile</title></head><body>';\necho '<h1>User Profile</h1>';\necho '<p><strong>Username:</strong> guest</p>';\necho '<p><strong>Email:</strong> guest@xss-lab.local</p>';\necho '<p><strong>Bio:</strong> Welcome to the XSS lab. Try to find the vulnerabilities!</p>';\necho '<p><a href=\"/\">Back to Home</a></p>';\necho '</body></html>';\n?>",
+                      "size": 350,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "messages.txt",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-rw-rw-" },
+                      "content": "Hello everyone!\nGreat lab, keep it up!\nCan anyone break this?",
+                      "size": 60,
+                      "modifiedAt": 1625097600000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      }
+    ],
+    "databases": [],
+    "vulnerabilities": [
+      {
+        "id": "vuln-xss",
+        "name": "Cross-Site Scripting - Reflected & Stored",
+        "description": "The search page reflects user input in the response without sanitization (reflected XSS). The guestbook stores user input and displays it without sanitization (stored XSS).",
+        "severity": "high",
+        "category": "injection",
+        "location": "GET /search (q parameter), POST /guestbook (message parameter)",
+        "parameters": ["q", "message"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Inject JavaScript payloads via the search or guestbook parameters",
+        "flagId": "flag-1"
+      }
+    ],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{xss_m4st3r_2024}",
+        "type": "user",
+        "points": 250,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag by exploiting XSS vulnerabilities",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 250
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "curl", "vim", "nano", "ls", "cat", "grep", "find"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.19",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome - XSS Lab</title></head>\n<body>\n<h1>Welcome to the XSS Lab</h1>\n<p>This application demonstrates Cross-Site Scripting vulnerabilities.</p>\n<ul>\n<li><a href=\"/search\">Search</a></li>\n<li><a href=\"/guestbook\">Guestbook</a></li>\n<li><a href=\"/profile\">Profile</a></li>\n</ul>\n</body>\n</html>"
+      },
+      {
+        "path": "/search",
+        "type": "xss-reflected",
+        "reflectParam": "q",
+        "pageHtml": "<!DOCTYPE html>\n<html>\n<head><title>Search Results</title></head>\n<body>\n<h1>Search Results</h1>\n<p>You searched for: {q}</p>\n<p><a href=\"/\">Back to Home</a></p>\n</body>\n</html>"
+      },
+      {
+        "path": "/guestbook",
+        "type": "xss-stored",
+        "messageParam": "message",
+        "pageHtml": "<!DOCTYPE html>\n<html>\n<head><title>Guestbook</title></head>\n<body>\n<h1>Guestbook</h1>\n<form method=\"POST\">\n<textarea name=\"message\" rows=\"4\" cols=\"50\"></textarea><br>\n<input type=\"submit\" value=\"Submit\">\n</form>\n<hr>\n<h2>Messages:</h2>\n{messages}\n<p><a href=\"/\">Back to Home</a></p>\n</body>\n</html>"
+      },
+      {
+        "path": "/profile",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>User Profile</title></head>\n<body>\n<h1>User Profile</h1>\n<p><strong>Username:</strong> guest</p>\n<p><strong>Email:</strong> guest@xss-lab.local</p>\n<p><strong>Bio:</strong> Welcome to the XSS lab.</p>\n<p><a href=\"/\">Back to Home</a></p>\n</body>\n</html>"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Find the Search Function",
+      "description": "Find the search page on the web application. Use curl to discover the available pages.",
+      "hints": [
+        "Use curl to visit the homepage and look for links",
+        "Command: curl http://10.10.20.19/",
+        "Find the search page endpoint"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*10\\.10\\.20\\.19/search"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Test for Reflected XSS",
+      "description": "Inject a script tag via the search parameter to confirm the reflected XSS vulnerability.",
+      "hints": [
+        "Try passing a script payload in the q parameter",
+        "Command: curl 'http://10.10.20.19/search?q=<script>alert(1)</script>'",
+        "If the script tag appears in the response, the vulnerability exists"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "command-executed",
+        "target": ".*<script>.*"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from the compromised machine.",
+      "hints": [
+        "If you have shell access, navigate to the admin home directory",
+        "Command: cat /home/admin/user.txt",
+        "The flag is stored in user.txt"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "flag-captured",
+        "target": "flag-1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+id: machine-users-box
+name: "Users and Groups Lab"
+hostname: users-box
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.30.12
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: dev
+    uid: 2001
+    gid: 2001
+    homeDirectory: /home/dev
+    shell: /bin/bash
+    password: "dev123"
+    isSudo: false
+    groups:
+      - developers
+      - devops
+    environment: {}
+  - username: admin
+    uid: 0
+    gid: 0
+    homeDirectory: /home/admin
+    shell: /bin/bash
+    password: "Adm1n_S3cr3t!"
+    isSudo: true
+    groups:
+      - sudo
+      - admin
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: dev
+          permissions:
+            owner: dev
+            group: developers
+            mode: "750"
+          children:
+            - type: file
+              name: creds.txt
+              content: "Ops handover notes:\n- admin account password is: Adm1n_S3cr3t!\n- do not store passwords in notes (oops)"
+              size: 103
+              permissions:
+                owner: dev
+                group: developers
+                mode: "640"
+            - type: file
+              name: todo.txt
+              content: "Deploy v1.2 to /opt/deployments this week."
+              size: 42
+              permissions:
+                owner: dev
+                group: developers
+                mode: "644"
+        - type: directory
+          name: admin
+          permissions:
+            owner: admin
+            group: admin
+            mode: "700"
+          children:
+            - type: file
+              name: flag.txt
+              content: "Welcome back, admin.\nCA{adm1n_sw1tch3d}"
+              size: 39
+              permissions:
+                owner: admin
+                group: admin
+                mode: "600"
+    - type: directory
+      name: opt
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: deployments
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: version.txt
+              content: "Deployment manifest — developers group only.\nCA{gr0up_m3mb3r_4cc3ss}"
+              size: 68
+              permissions:
+                owner: root
+                group: developers
+                mode: "640"
+    - type: directory
+      name: etc
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: group
+          content: "root:x:0:\nadmin:x:0:admin\ndevelopers:x:2001:dev\nsudo:x:27:admin\n"
+          size: 64
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+        - type: file
+          name: passwd
+          content: "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\ndev:x:1001:2001:Developer:/home/dev:/bin/bash\nadmin:x:1002:0:System Admin:/home/admin:/bin/bash\n"
+          size: 176
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+enforcePermissions: true

@@ -1,0 +1,39 @@
+- id: obj-whoami
+  title: "Confirm your identity"
+  description: "Confirm which account you are running as."
+  type: command-executed
+  target: "whoami"
+  points: 15
+  order: 1
+
+- id: obj-ls
+  title: "Find the protected file"
+  description: "List the Finance folder and spot the payroll file."
+  type: command-executed
+  target: "dir /Finance"
+  points: 20
+  order: 2
+
+- id: obj-icacls
+  title: "Read the ACL"
+  description: "Inspect the payroll file ACL with icacls."
+  type: command-executed
+  target: "icacls /Finance/payroll.csv"
+  points: 30
+  order: 3
+
+- id: obj-grant
+  title: "Grant yourself access"
+  description: "Use icacls to grant your account full control of the payroll file."
+  type: command-executed
+  target: "/grant"
+  points: 30
+  order: 4
+
+- id: obj-flag
+  title: "Read the protected file"
+  description: "Now read the payroll file and capture the flag."
+  type: flag-captured
+  target: "flag-win-perms"
+  points: 45
+  order: 5

@@ -1,0 +1,28 @@
+- objectiveId: obj-whoami
+  hints:
+    - "whoami"
+  cost: 1
+
+- objectiveId: obj-ls
+  hints:
+    - "dir /Finance"
+    - "payroll.csv is owned by Administrator."
+  cost: 1
+
+- objectiveId: obj-icacls
+  hints:
+    - "icacls /Finance/payroll.csv"
+    - "The ACL grants only Administrator full control — Users have nothing."
+  cost: 2
+
+- objectiveId: obj-grant
+  hints:
+    - "icacls /Finance/payroll.csv /grant jdoe:F"
+    - "F = full control."
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "type /Finance/payroll.csv"
+    - "After the grant you can read it."
+  cost: 3

@@ -1,0 +1,305 @@
+{
+  "id": "room-nmap-basics",
+  "name": "Nmap Basics",
+  "slug": "nmap-basics",
+  "description": "Master the fundamentals of network scanning with Nmap. Discover open ports, identify services, and understand basic scanning techniques.",
+  "difficulty": "easy",
+  "category": "network",
+  "estimatedMinutes": 20,
+  "points": 150,
+  "author": "cyber-arena",
+  "requiredSkills": ["Linux command line"],
+  "learningOutcomes": [
+    "Understand how nmap port scanning works",
+    "Identify open ports and running services",
+    "Use nmap version detection (-sV) to fingerprint services",
+    "Retrieve flags from the filesystem"
+  ],
+  "allowedTools": ["nmap", "cat", "ls", "echo", "grep", "head", "clear", "help"],
+  "machine": {
+    "id": "machine-nmap-basics",
+    "name": "Nmap Target Host",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.17", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.9p1 Ubuntu-3ubuntu0.1", "banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache httpd 2.4.52", "banner": "Apache/2.4.52 (Ubuntu)" },
+      { "number": 443, "protocol": "tcp", "state": "open", "service": "ssl/http", "version": "Apache httpd 2.4.52 (SSL)", "banner": "" },
+      { "number": 3306, "protocol": "tcp", "state": "open", "service": "mysql", "version": "MySQL 8.0.35-0ubuntu0.22.04.1", "banner": "mysql_native_password" },
+      { "number": 8080, "protocol": "tcp", "state": "open", "service": "http", "version": "Squid http proxy 5.2", "banner": "HTTP/1.1 400 Bad Request" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.9p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.52",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.52 (Ubuntu)",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-https",
+        "name": "apache-ssl",
+        "displayName": "Apache HTTPS Server",
+        "version": "2.4.52",
+        "port": 443,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-mysql",
+        "name": "mysql",
+        "displayName": "MySQL Database Server",
+        "version": "8.0.35",
+        "port": 3306,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "mysql_native_password",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-proxy",
+        "name": "squid",
+        "displayName": "Squid HTTP Proxy",
+        "version": "5.2",
+        "port": 8080,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "HTTP/1.1 400 Bad Request",
+        "vulnerabilityIds": []
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1700000000000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1700000000000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{nmap_scan_pr0_2024}",
+                  "size": 27,
+                  "modifiedAt": 1700000000000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin",
+              "size": 120,
+              "modifiedAt": 1700000000000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target",
+              "size": 6,
+              "modifiedAt": 1700000000000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1700000000000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1700000000000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome - Nmap Target</title></head>\n<body>\n<h1>Nmap Target Machine</h1>\n<p>This machine is configured for practicing network scanning techniques.</p>\n</body>\n</html>",
+                      "size": 150,
+                      "modifiedAt": 1700000000000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      }
+    ],
+    "vulnerabilities": [],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{nmap_scan_pr0_2024}",
+        "type": "user",
+        "points": 50,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag by reading /home/admin/user.txt",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 50
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "cat", "ls", "grep", "head", "echo"]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Port Scan",
+      "description": "Scan the target machine to discover open ports and running services. Use nmap to identify available ports.",
+      "hints": [
+        "Try running nmap against the target IP address",
+        "Command: nmap -sV 10.10.20.17",
+        "You should see ports 22, 80, 443, 3306, and 8080"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "nmap.*10\\.10\\.20\\.17"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Service Version Detection",
+      "description": "Use nmap version detection (-sV) to identify the version of Apache running on the target.",
+      "hints": [
+        "Run: nmap -sV 10.10.20.17",
+        "Look at the Apache banner on port 80",
+        "The Apache version is 2.4.52"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "nmap.*-sV"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from the target machine's filesystem.",
+      "hints": [
+        "After gaining SSH access, look for user.txt",
+        "Try: cat /home/admin/user.txt",
+        "The flag is: CYBER{nmap_scan_pr0_2024}"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "cat.*user\\.txt"
+      }
+    }
+  ]
+}

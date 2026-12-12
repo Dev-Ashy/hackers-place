@@ -1,0 +1,6 @@
+- id: "flag-ir"
+  name: "IR result"
+  value: "CA{ir_result}"
+  type: user
+  points: 60
+  location: "flag.txt"

@@ -1,0 +1,127 @@
+id: machine-web-servers-and-apps
+name: "Storefront Server"
+hostname: storefront
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.60
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 80
+    protocol: tcp
+    state: open
+    service: http
+    version: "Apache/2.4.41"
+    banner: ""
+  - number: 3306
+    protocol: tcp
+    state: open
+    service: mysql
+    version: "MySQL 8.0"
+    banner: ""
+services:
+  - id: web
+    name: http
+    displayName: "Apache HTTP Server"
+    version: "2.4.41"
+    port: 80
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+  - id: db
+    name: mysql
+    displayName: "MySQL Database"
+    version: "8.0"
+    port: 3306
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: webdev
+    uid: 1005
+    gid: 1005
+    homeDirectory: /home/webdev
+    shell: /bin/bash
+    password: "W3bD3v_Pr0duct10n"
+    isSudo: false
+    groups:
+      - www-data
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: webdev
+          children:
+            - type: file
+              name: README.txt
+              content: "Study how the storefront web application is built.\nReference docs are in /etc/webapps/docs/."
+              size: 85
+              modifiedAt: "2024-02-10T09:00:00Z"
+              permissions:
+                owner: webdev
+                group: www-data
+                mode: "644"
+    - type: directory
+      name: etc
+      children:
+        - type: directory
+          name: webapps
+          children:
+            - type: directory
+              name: docs
+              children:
+                - type: file
+                  name: servers.txt
+                  content: "WEB SERVERS & APPLICATIONS\n\nWhat happens when you request a page?\n\n1. The browser sends an HTTP request to port 80 (or 443)\n2. The WEB SERVER (Apache/nginx) receives it\n3. The server hands the request to the APPLICATION (PHP, Python, Node)\n4. The application may query the DATABASE (MySQL)\n5. The app builds an HTML response and the server returns it\n\nThis is a typical LAMP stack:\n  L - Linux (operating system)\n  A - Apache (web server)\n  M - MySQL (database)\n  P - PHP (application language)\n\nThe important idea: the web server is only the front door.\nThe real logic lives in the application and the database,\nwhich is where most vulnerabilities are found."
+                  size: 520
+                  modifiedAt: "2024-02-10T09:00:00Z"
+                  permissions:
+                    owner: webdev
+                    group: www-data
+                    mode: "644"
+                - type: file
+                  name: sessions-cookies.txt
+                  content: "SESSIONS & COOKIES\n\nHTTP is stateless: every request is a stranger.\nTo remember you, the server uses sessions:\n\n1. You log in\n2. The server creates a session (a record on the server)\n3. It sends you a SESSION ID in a cookie (Set-Cookie header)\n4. Your browser sends the cookie back on every request\n5. The server looks up the session and knows who you are\n\nCookie headers to watch for:\n  Set-Cookie: session=abc123; HttpOnly; Secure\n    - HttpOnly  -> scripts cannot read it (blocks XSS theft)\n    - Secure    -> only sent over HTTPS\n    - SameSite  -> stops cross-site requests from carrying it\n\nSECURITY MINDSET: the session ID is the key to your account.\nIf an attacker steals it, they ARE you. This is why sessions\nare a prime attack target (session hijacking)."
+                  size: 520
+                  modifiedAt: "2024-02-10T09:00:00Z"
+                  permissions:
+                    owner: webdev
+                    group: www-data
+                    mode: "644"
+                - type: file
+                  name: flag.txt
+                  content: "CA{b3h1nd_th3_s3rv3r}"
+                  size: 23
+                  modifiedAt: "2024-02-10T09:00:00Z"
+                  permissions:
+                    owner: webdev
+                    group: www-data
+                    mode: "644"
+databases:
+  - engine: mysql
+    port: 3306
+    name: storefront
+    username: app_user
+    password: "Str0ng_P@ss"
+    tables: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - apache2
+  - mysql-server
+  - php7.4

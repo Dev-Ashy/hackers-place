@@ -1,0 +1,15 @@
+- id: obj-search
+  title: "Use the search feature"
+  description: "Submit a normal search term and see it reflected in the results page."
+  type: command-executed
+  target: 10.10.20.15/search
+  points: 40
+  order: 1
+
+- id: obj-xss
+  title: "Execute a script payload"
+  description: "Submit a script payload in the search parameter and capture the flag it unlocks."
+  type: flag-captured
+  target: flag-xss-refl
+  points: 80
+  order: 2

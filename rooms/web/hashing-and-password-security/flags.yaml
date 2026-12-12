@@ -1,0 +1,6 @@
+- id: flag-hash
+  name: "Hashing Flag"
+  value: "CA{h4sh1ng_n0t_3ncrypt10n}"
+  type: user
+  points: 20
+  location: "/home/sec/docs/flag.txt"

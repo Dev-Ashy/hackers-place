@@ -1,0 +1,120 @@
+id: machine-sqli-lab
+name: "SQL Injection (Basic) Lab"
+hostname: sqli-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.20.13
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 80
+    protocol: tcp
+    state: open
+    service: http
+    version: "Apache/2.4.41"
+    banner: ""
+services:
+  - id: web
+    name: http
+    displayName: "Apache HTTP Server"
+    version: "2.4.41"
+    port: 80
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users: []
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: var
+      children:
+        - type: directory
+          name: www
+          children:
+            - type: directory
+              name: html
+              children:
+                - type: file
+                  name: index.html
+                  content: "<h1>Cyber Arena Training Target</h1>"
+                  size: 40
+                  modifiedAt: "2024-01-15T10:00:00Z"
+                  permissions:
+                    owner: root
+                    group: root
+                    mode: "644"
+databases:
+  - engine: mysql
+    port: 3306
+    name: webapp
+    username: root
+    password: "toor"
+    tables:
+      - name: users
+        columns:
+          - id
+          - username
+          - password
+          - email
+          - role
+        rows:
+          - - 1
+            - admin
+            - "s3cur3_4dm1n_pw"
+            - admin@dev.local
+            - admin
+          - - 2
+            - bob
+            - "b0b_w34k_pw"
+            - bob@dev.local
+            - user
+          - - 3
+            - alice
+            - "a11ce_w34k_pw"
+            - alice@dev.local
+            - user
+      - name: products
+        columns:
+          - id
+          - name
+          - price
+        rows:
+          - - 1
+            - "Wireless Mouse"
+            - 29.99
+          - - 2
+            - "Mechanical Keyboard"
+            - 89.99
+          - - 3
+            - "27in Monitor"
+            - 219.99
+      - name: page_flags
+        columns:
+          - id
+          - title
+          - flag_value
+        rows:
+          - - 1
+            - "Admin Panel Secret"
+            - "CA{u_n10n_3xtr4ct10n_m4st3r}"
+          - - 2
+            - "API Key"
+            - "sk_test_invalid"
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - apache2
+  - mysql-server
+  - php7.4
+  - curl

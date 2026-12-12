@@ -1,0 +1,122 @@
+id: machine-linux-command-line
+name: "Acme Training Server"
+hostname: linux-box
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.30
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: "SSH-2.0-OpenSSH_8.2p1"
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: "SSH-2.0-OpenSSH_8.2p1"
+    vulnerabilityIds: []
+users:
+  - username: operator
+    uid: 1002
+    gid: 1002
+    homeDirectory: /home/operator
+    shell: /bin/bash
+    password: "Ch@ng3M3_N0w"
+    isSudo: false
+    groups:
+      - operators
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: operator
+          children:
+            - type: file
+              name: flag.txt
+              content: "CA{l1nux_f1l3syst3m_expl0rer}"
+              size: 30
+              modifiedAt: "2024-02-01T08:00:00Z"
+              permissions:
+                owner: operator
+                group: operators
+                mode: "644"
+            - type: file
+              name: notes.txt
+              content: "Ideas for the server migration:\n- set up monitoring on all hosts\n- review ssh keys monthly\n- the migration window is Feb 15 - Feb 19"
+              size: 111
+              modifiedAt: "2024-02-01T08:00:00Z"
+              permissions:
+                owner: operator
+                group: operators
+                mode: "644"
+            - type: directory
+              name: docs
+              children:
+                - type: file
+                  name: README.txt
+                  content: "This directory holds operational documentation.\nUse 'find' to locate files anywhere on the system."
+                  size: 92
+                  modifiedAt: "2024-02-01T08:00:00Z"
+                  permissions:
+                    owner: operator
+                    group: operators
+                    mode: "644"
+    - type: directory
+      name: etc
+      children:
+        - type: directory
+          name: shieldcorp
+          children:
+            - type: file
+              name: config.ini
+              content: "[app]\nhost=localhost\ndb_password=H4ckm3N0t!\n\n[debug]\nenabled=false\n\nFlag: CA{f1nd_y0ur_w4y_ar0und}"
+              size: 122
+              modifiedAt: "2024-02-01T08:00:00Z"
+              permissions:
+                owner: root
+                group: root
+                mode: "644"
+        - type: file
+          name: hostname
+          content: "linux-box"
+          size: 9
+          modifiedAt: "2024-02-01T08:00:00Z"
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+    - type: directory
+      name: var
+      children:
+        - type: directory
+          name: log
+          children:
+            - type: file
+              name: app.log
+              content: "INFO 08:00:01 service started\nINFO 08:00:05 health check passed\nWARNING 08:15:22 high memory usage\nERROR 08:17:40 database connection refused\nWARNING 08:30:11 retrying database connection\nINFO 08:31:02 database connection restored"
+              size: 217
+              modifiedAt: "2024-02-01T08:00:00Z"
+              permissions:
+                owner: root
+                group: adm
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server

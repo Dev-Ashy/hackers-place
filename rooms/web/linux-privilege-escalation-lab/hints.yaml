@@ -1,0 +1,17 @@
+- objectiveId: obj-enum
+  hints:
+    - "find / -name flag.txt"
+    - "Note the two flag locations: user.txt and root.txt."
+  cost: 2
+
+- objectiveId: obj-user
+  hints:
+    - "You are in the www-data group."
+    - "cat /var/www/secret/user.txt"
+  cost: 3
+
+- objectiveId: obj-sudo
+  hints:
+    - "Your account can run sudo without a password."
+    - "sudo cat /root/root.txt"
+  cost: 4

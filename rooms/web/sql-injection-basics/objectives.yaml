@@ -1,0 +1,23 @@
+- id: obj-enum
+  title: "Enumerate the target"
+  description: "Scan the target to find the open web service."
+  type: command-executed
+  target: nmap -sV 10.10.20.13
+  points: 30
+  order: 1
+
+- id: obj-explore
+  title: "Explore the web application"
+  description: "Fetch the homepage and find the login page."
+  type: command-executed
+  target: curl http://10.10.20.13/
+  points: 30
+  order: 2
+
+- id: obj-bypass
+  title: "Bypass login with SQL injection"
+  description: "Log in without a valid password and obtain the admin session flag."
+  type: flag-captured
+  target: flag-sqli
+  points: 80
+  order: 3

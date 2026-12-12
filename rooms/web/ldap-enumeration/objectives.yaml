@@ -1,0 +1,41 @@
+- id: obj-ldap-base
+  title: "Base query"
+  description: "Run ldapsearch against the base DN."
+  type: command-executed
+  target: "ldapsearch -x -b \"dc=ad,dc=shieldcorp,dc=local\""
+  points: 30
+
+- id: obj-ldap-users
+  title: "List user objects"
+  description: "Query for user objects."
+  type: command-executed
+  target: "ldapsearch -x \"(objectClass=user)\""
+  points: 30
+
+- id: obj-ldap-svc
+  title: "Find the service accounts"
+  description: "Query for the Service Accounts OU."
+  type: command-executed
+  target: "ldapsearch -x \"(ou=Service Accounts)\""
+  points: 30
+
+- id: obj-ldap-admin
+  title: "Enumerate a Domain Admin"
+  description: "Find which account is in Domain Admins."
+  type: command-executed
+  target: "ldapsearch -x \"(memberOf=cn=Domain Admins,cn=Users,dc=ad,dc=shieldcorp,dc=local)\""
+  points: 30
+
+- id: obj-ldap-capture
+  title: "Read the service clue"
+  description: "Pull the description of svc-ldap."
+  type: command-executed
+  target: "ldapsearch -x \"(sAMAccountName=svc-ldap)\""
+  points: 30
+
+- id: obj-ldap-flag
+  title: "Read your local flag"
+  description: "Read the analyst flag."
+  type: command-executed
+  target: "type /Users/analyst/Documents/flag.txt"
+  points: 30

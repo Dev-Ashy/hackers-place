@@ -1,0 +1,126 @@
+id: machine-privesc-lab
+name: "Linux Privilege Escalation Lab Lab"
+hostname: privesc-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.30.15
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: web
+    uid: 2003
+    gid: 2003
+    homeDirectory: /home/web
+    shell: /bin/bash
+    password: "web123"
+    isSudo: true
+    groups:
+      - www-data
+      - sudo
+    environment: {}
+  - username: root
+    uid: 0
+    gid: 0
+    homeDirectory: /root
+    shell: /bin/bash
+    password: "t00r"
+    isSudo: true
+    groups:
+      - root
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: web
+          permissions:
+            owner: web
+            group: www-data
+            mode: "750"
+          children:
+            - type: file
+              name: notes.txt
+              content: "You are the web service account (www-data).\nYou can run sudo without a password (NOPASSWD). What can you do with that?"
+              size: 118
+              permissions:
+                owner: web
+                group: www-data
+                mode: "644"
+    - type: directory
+      name: var
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: www
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: directory
+              name: secret
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: user.txt
+                  content: "Web application data — www-data group only.\nCA{pr1v3sc_l4b_www_d4t4}"
+                  size: 68
+                  permissions:
+                    owner: root
+                    group: www-data
+                    mode: "640"
+    - type: directory
+      name: root
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: root.txt
+          content: "You are root now.\nCA{pr1v3sc_l4b_r00t_0wn3d}"
+          size: 44
+          permissions:
+            owner: root
+            group: root
+            mode: "600"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - apache2
+enforcePermissions: true

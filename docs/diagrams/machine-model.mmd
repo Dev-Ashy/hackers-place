@@ -1,0 +1,107 @@
+classDiagram
+    class MachineDefinition {
+        +string id
+        +string name
+        +string hostname
+        +string os
+        +Interface[] interfaces
+        +Port[] ports
+        +Service[] services
+        +FileNode filesystem
+        +User[] users
+        +Database[] databases
+        +Vulnerability[] vulnerabilities
+        +Flag[] flags
+        +Objective[] objectives
+        +string[] installedApps
+        +toDefinition() MachineDefinition
+    }
+
+    class Machine {
+        +VirtualFileSystem fs
+        +VirtualNetwork network
+        +VirtualServices services
+        +VirtualUsers users
+        +VirtualDatabase database
+        +VirtualWebApp webApp
+        +Flag[] flags
+        +Objective[] objectives
+        +captureFlag(id) string
+        +completeObjective(id) boolean
+        +switchUser(username) void
+        +toDefinition() MachineDefinition
+    }
+
+    class VirtualFileSystem {
+        +readFile(path) FileNode
+        +writeFile(path, content) void
+        +listDir(path) FileNode[]
+        +permissions(path) Permission
+    }
+
+    class VirtualNetwork {
+        +Interface[] interfaces
+        +getPort(ip, port) Port
+        +getState() object
+    }
+
+    class VirtualServices {
+        +start(serviceId) void
+        +stop(serviceId) void
+        +list() Service[]
+    }
+
+    class VirtualUsers {
+        +User[] accounts
+        +switchUser(username) void
+        +getCurrentUsername() string
+        +checkSudo(user) boolean
+    }
+
+    class VirtualDatabase {
+        +engine string
+        +tables Table[]
+        +query(sql) ResultSet
+        +getAllCloned() DatabaseDefinition
+    }
+
+    class VirtualWebApp {
+        +handleRequest(req) Response
+        +serveStatic(path) Page
+        +login(payload) Result
+    }
+
+    class SimulationEngine {
+        +createSession(def, userId) SimulationSession
+        +getSession(id) SimulationSession
+        +destroy() void
+        +pluginRegistry PluginRegistry
+        +commandProcessor CommandProcessor
+    }
+
+    class SimulationSession {
+        -Machine machine
+        +executeCommand(cmd) CommandResult
+        +getState() SimulationState
+        +getMachine() Machine
+        +getCommandHistory() string[]
+    }
+
+    class RoomEngine {
+        +loadRoom(def) void
+        +startRoom(id, userId) RoomInstance
+        +checkTaskCompletion(sessionId, cmd) RoomTask[]
+        +getActiveRoom(sessionId) RoomProgress
+        +getHint(sessionId, taskId, i) string
+    }
+
+    SimulationEngine "1" --> "*" SimulationSession : owns
+    SimulationSession "1" *-- "1" Machine : contains
+    Machine *-- "1" VirtualFileSystem
+    Machine *-- "1" VirtualNetwork
+    Machine *-- "1" VirtualServices
+    Machine *-- "1" VirtualUsers
+    Machine *-- "1" VirtualDatabase
+    Machine *-- "1" VirtualWebApp
+    SimulationEngine "1" --> "1" RoomEngine : wires
+    Machine "1" --> "1" MachineDefinition : serialized to

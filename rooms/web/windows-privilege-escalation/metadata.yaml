@@ -1,0 +1,22 @@
+id: room-windows-privilege-escalation
+name: "Windows Privilege Escalation"
+slug: windows-privilege-escalation
+description: "The Windows capstone. Hunt for stored credentials, discover an administrator password in a script, switch to the admin account, and read the flag that was locked away."
+difficulty: hard
+category: windows
+tags:
+  - windows
+  - privesc
+  - credentials
+  - stored-credentials
+estimatedMinutes: 45
+points: 190
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Windows Services"
+learningOutcomes:
+  - "Hunt for stored credentials"
+  - "Find passwords in scripts and configs"
+  - "Elevate with a discovered password"
+  - "Explain the danger of hardcoded secrets"

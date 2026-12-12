@@ -1,0 +1,138 @@
+id: machine-linux-target
+name: "Linux Fundamentals Lab"
+hostname: linux-target
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.30.10
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: student
+    uid: 1000
+    gid: 1000
+    homeDirectory: /home/student
+    shell: /bin/bash
+    password: "student123"
+    isSudo: false
+    groups:
+      - students
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: student
+          permissions:
+            owner: student
+            group: students
+            mode: "750"
+          children:
+            - type: file
+              name: README.txt
+              content: "Welcome to the Linux Fundamentals lab.\nThe filesystem on Linux is one big tree starting at /\nBrowse around and run uname -a and cat /etc/os-release."
+              size: 148
+              permissions:
+                owner: student
+                group: students
+                mode: "644"
+            - type: file
+              name: flag.txt
+              content: "Nice! You found the user flag.\nCA{l1nux_syst3m_m4st3r}"
+              size: 54
+              permissions:
+                owner: student
+                group: students
+                mode: "644"
+    - type: directory
+      name: etc
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: os-release
+          content: "NAME=\"Ubuntu\"\nVERSION=\"20.04.6 LTS (Focal Fossa)\"\nID=ubuntu\nPRETTY_NAME=\"Ubuntu 20.04.6 LTS\""
+          size: 92
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+        - type: file
+          name: passwd
+          content: "root:x:0:0:root:/root:/bin/bash\nstudent:x:1000:1000:student:/home/student:/bin/bash\nsysadmin:x:2001:2001:System Admin:/home/sysadmin:/bin/bash"
+          size: 142
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+    - type: directory
+      name: var
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: log
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: system.log
+              content: "INFO 08:00:01 kernel booted\nINFO 08:00:03 sshd started\nWARNING 08:15:22 high memory usage\nERROR 08:17:40 cron job failed for user root"
+              size: 134
+              permissions:
+                owner: root
+                group: adm
+                mode: "644"
+    - type: directory
+      name: bin
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: bash
+          content: "ELF x86-64 executable (simulated)"
+          size: 33
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - bash

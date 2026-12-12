@@ -1,0 +1,28 @@
+{
+  "name": "cyber-arena",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.15.0",
+  "description": "Next-generation cybersecurity learning platform - Simulation Engine",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build:all": "turbo run build",
+    "test:all": "turbo run test",
+    "test": "cd packages/simulation-engine && npm test",
+    "test:engine": "cd packages/simulation-engine && npm test",
+    "test:engine:watch": "cd packages/simulation-engine && npm run test:watch",
+    "test:persistence": "cd packages/simulation-engine && node --import tsx --test tests/Persistence-Recovery-Audit.test.ts",
+    "test:persistence:profile": "cd packages/simulation-engine && node --import tsx --test tests/Persistence-Recovery-Audit.test.ts --test-name-pattern Performance",
+    "typecheck:all": "turbo run typecheck",
+    "typecheck": "turbo run typecheck",
+    "clean:all": "turbo run clean",
+    "dev": "cd packages/web-app && npx next dev --port 3000",
+    "dev:engine": "cd packages/simulation-engine && npm test",
+    "scaffold:room": "node --import tsx scripts/scaffold-room.mts"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0",
+    "bun": "^1.2.4"
+  }
+}

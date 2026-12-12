@@ -1,0 +1,16 @@
+allowed:
+  - hostname
+  - ip
+  - ifconfig
+  - cat
+  - ls
+  - grep
+  - head
+  - tail
+  - wc
+  - echo
+  - clear
+  - help
+restricted:
+  - rm
+  - dd

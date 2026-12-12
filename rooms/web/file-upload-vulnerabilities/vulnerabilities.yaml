@@ -1,0 +1,10 @@
+- id: unrestricted-file-upload
+  name: "Unrestricted File Upload Leading to RCE"
+  description: "The upload endpoint stores any filename without extension or content checks, and .php files are served and executed, giving an attacker remote code execution."
+  severity: critical
+  category: rce
+  location: "/upload"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Upload a .php file and request it with a cmd parameter to execute code and retrieve the flag."
+  flagId: flag-upload

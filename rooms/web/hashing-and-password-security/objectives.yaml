@@ -1,0 +1,39 @@
+- id: obj-sha256
+  title: "Compute a SHA-256 digest"
+  description: "Hash the data file and observe the fixed-length digest."
+  type: command-executed
+  target: "sha256sum /home/sec/integrity/data.txt"
+  points: 20
+  order: 1
+
+- id: obj-md5
+  title: "Compute an MD5 digest"
+  description: "Hash the sample file with MD5."
+  type: command-executed
+  target: "md5sum /home/sec/hash-demo/sample.txt"
+  points: 15
+  order: 2
+
+- id: obj-hashing-doc
+  title: "Read the hashing concept"
+  description: "Read the hashing concept document."
+  type: command-executed
+  target: "cat /home/sec/docs/hashing.txt"
+  points: 25
+  order: 3
+
+- id: obj-password-doc
+  title: "Read the password security guide"
+  description: "Read how passwords should be stored and how cracking works."
+  type: command-executed
+  target: "cat /home/sec/docs/password-security.txt"
+  points: 20
+  order: 4
+
+- id: obj-flag
+  title: "Capture the hashing flag"
+  description: "Read the flag file in the docs directory."
+  type: flag-captured
+  target: flag-hash
+  points: 20
+  order: 5

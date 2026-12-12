@@ -1,0 +1,22 @@
+id: room-xss-stored
+name: "Cross-Site Scripting (Stored)"
+slug: xss-stored
+description: "Stored XSS persists. Plant a script inside a guestbook comment, then wait for the admin review page to render it — and steal the admin session flag."
+difficulty: medium
+category: web
+tags:
+  - web
+  - xss
+  - stored-xss
+  - client-side
+  - owasp
+estimatedMinutes: 45
+points: 120
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain stored (persistent) XSS"
+  - "Post a payload that survives server-side"
+  - "Trigger the payload via an admin page"
+  - "Sanitize user content to prevent stored XSS"

@@ -1,0 +1,6 @@
+- id: flag-suid-root
+  name: "SUID Root Flag"
+  value: "CA{s3tu1d_2_r00t}"
+  type: user
+  points: 50
+  location: "/root/flag.txt (readable via the setuid binary)"

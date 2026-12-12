@@ -1,0 +1,6 @@
+- id: flag-win-perms
+  name: "Windows ACL Flag"
+  value: "CA{w1nd0ws_4cls}"
+  type: user
+  points: 45
+  location: "/Finance/payroll.csv (readable after granting yourself access)"

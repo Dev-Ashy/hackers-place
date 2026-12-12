@@ -1,0 +1,541 @@
+{
+  "id": "room-final-capstone",
+  "name": "Final Capstone",
+  "slug": "final-capstone",
+  "description": "Apply all your web security skills in this comprehensive challenge. Perform reconnaissance, find hidden endpoints, exploit multiple vulnerabilities, and capture the final flag. Combines skills from all previous rooms.",
+  "difficulty": "hard",
+  "category": "web",
+  "estimatedMinutes": 45,
+  "points": 500,
+  "author": "cyber-arena",
+  "requiredSkills": ["SQL injection", "XSS", "directory enumeration", "reconnaissance", "web exploitation"],
+  "learningOutcomes": [
+    "Perform comprehensive reconnaissance using multiple tools",
+    "Identify and exploit SQL injection vulnerabilities",
+    "Discover hidden directories and endpoints",
+    "Combine multiple vulnerabilities for full compromise"
+  ],
+  "allowedTools": [
+    "nmap", "curl", "gobuster", "nc", "netcat", "ping", "cat", "ls", "cd", "pwd",
+    "echo", "find", "grep", "head", "tail", "clear", "help", "whoami", "id",
+    "hostname", "ifconfig", "ip"
+  ],
+  "machine": {
+    "id": "machine-final-capstone",
+    "name": "Final Capstone Target",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.99", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.4p1 Ubuntu-6ubuntu2.1", "banner": "SSH-2.0-OpenSSH_8.4p1 Ubuntu-6ubuntu2.1" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache/2.4.48 (Ubuntu)", "banner": "Apache/2.4.48 (Ubuntu)" },
+      { "number": 8080, "protocol": "tcp", "state": "open", "service": "http-tomcat", "version": "Apache Tomcat/9.0.52", "banner": "Apache Tomcat/9.0.52" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.4p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.4p1 Ubuntu-6ubuntu2.1",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.48",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.48 (Ubuntu)",
+        "vulnerabilityIds": ["vuln-sqli", "vuln-xss"]
+      },
+      {
+        "id": "svc-tomcat",
+        "name": "tomcat",
+        "displayName": "Apache Tomcat",
+        "version": "9.0.52",
+        "port": 8080,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache Tomcat/9.0.52",
+        "vulnerabilityIds": []
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1625097600000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{c4pst0n3_c0mpl3t3_2024}",
+                  "size": 33,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\ntomcat:x:91:91:Tomcat User:/usr/share/tomcat9:/usr/sbin/nologin",
+              "size": 160,
+              "modifiedAt": 1625097600000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target-final-capstone",
+              "size": 20,
+              "modifiedAt": 1625097600000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1625097600000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Final Capstone - Home</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 0; }\nnav { background: #0f3460; padding: 15px 30px; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\nnav a:hover { color: #fff; }\n.hero { text-align: center; padding: 80px 20px; }\nh1 { color: #e94560; font-size: 2.5em; }\n.subtitle { color: #888; font-size: 1.2em; }\n.features { display: flex; justify-content: center; gap: 30px; padding: 40px 20px; flex-wrap: wrap; }\n.card { background: #16213e; padding: 25px; border-radius: 10px; width: 250px; text-align: center; }\n.card h3 { color: #0f3460; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<div class=\"hero\">\n<h1>Final Capstone Challenge</h1>\n<p class=\"subtitle\">Apply all your web security skills in this comprehensive challenge.</p>\n</div>\n<div class=\"features\">\n<div class=\"card\"><h3>Reconnaissance</h3><p>Find all open ports and services</p></div>\n<div class=\"card\"><h3>Enumeration</h3><p>Discover hidden endpoints</p></div>\n<div class=\"card\"><h3>Exploitation</h3><p>Bypass authentication and capture the flag</p></div>\n</div>\n</body>\n</html>",
+                      "size": 850,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "login.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Final Capstone - Vulnerable login page\n$username = $_POST['username'] ?? '';\n$password = $_POST['password'] ?? '';\n$query = \"SELECT * FROM users WHERE username='$username' AND password='$password'\";\n$conn = new mysqli('localhost', 'webapp_user', 'WebApp_P@ss!', 'final_capstone');\nif($conn->connect_error) { die('Connection failed'); }\n$result = $conn->query($query);\nif($result && $result->num_rows > 0) {\n  $row = $result->fetch_assoc();\n  if($row['role'] === 'admin') {\n    echo file_get_contents('dashboard_include.php');\n  } else {\n    echo '<h2>Welcome '.$row['username'].'</h2><p>Standard user access only.</p>';\n  }\n} else {\n  echo '<h2>Access Denied</h2><p>Invalid username or password</p>';\n}\n$conn->close();\n?>",
+                      "size": 620,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "dashboard_include.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Admin Dashboard</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.welcome { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.flag-box { background: #0a3d62; padding: 20px; border-radius: 10px; border-left: 4px solid #e94560; }\n.flag { font-family: monospace; color: #00ff88; font-size: 18px; }\n.links { margin-top: 20px; }\n.links a { color: #e94560; text-decoration: none; display: block; margin: 5px 0; }\n.links a:hover { color: #fff; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Dashboard</h1></div>\n<div class=\"welcome\">\n<h2>Welcome, Administrator!</h2>\n<p>You have successfully bypassed the authentication. You now have access to the admin panel.</p>\n</div>\n<div class=\"flag-box\">\n<h3>Congratulations! Here is your flag:</h3>\n<p class=\"flag\">CYBER{c4pst0n3_c0mpl3t3_2024}</p>\n</div>\n<div class=\"links\">\n<h3>Admin Links</h3>\n<a href=\"/admin\">Admin Panel</a>\n<a href=\"/backup\">Backup Directory</a>\n</div>\n</body>\n</html>",
+                      "size": 870,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "search.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Final Capstone - Search page (XSS vulnerable)\n?>\n<!DOCTYPE html>\n<html>\n<head><title>Search</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\nnav { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\n.search-box { background: #16213e; padding: 30px; border-radius: 10px; text-align: center; }\ninput { padding: 10px; width: 300px; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; }\nbutton { padding: 10px 20px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; }\n.result { margin-top: 20px; padding: 15px; background: #0a3d62; border-radius: 5px; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<h1>Search</h1>\n<div class=\"search-box\">\n<form method=\"GET\" action=\"/search\">\n<input type=\"text\" name=\"q\" placeholder=\"Search...\" />\n<button type=\"submit\">Go</button>\n</form>\n<?php\nif(isset($_GET['q']) && !empty($_GET['q'])) {\n  echo '<div class=\"result\">You searched for: ' . $_GET['q'] . '</div>';\n}\n?>\n</div>\n</body>\n</html>",
+                      "size": 980,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "admin.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Final Capstone - Hidden admin panel\nsession_start();\nif(!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {\n  header('Location: /login');\n  exit;\n}\n?>\n<!DOCTYPE html>\n<html>\n<head><title>Admin Panel</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.panel { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.success { color: #00ff88; }\n.info { background: #0a3d62; padding: 15px; border-radius: 5px; border-left: 4px solid #3498db; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Panel</h1></div>\n<div class=\"panel\">\n<h2>System Administration</h2>\n<div class=\"info\">\n<p>Welcome to the hidden admin panel. Only authenticated administrators should access this area.</p>\n<p class=\"success\">Session verified. You are logged in as administrator.</p>\n</div>\n</div>\n</body>\n</html>",
+                      "size": 920,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "robots.txt",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "User-agent: *\nDisallow: /admin\nDisallow: /backup\nDisallow: /config\n\n# TODO: Remove sensitive paths in production\n# Hidden directories:\n# /admin - Admin control panel\n# /backup - Database backups",
+                      "size": 180,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "config.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Database configuration\n$db_host = 'localhost';\n$db_name = 'final_capstone';\n$db_user = 'webapp_user';\n$db_pass = 'WebApp_P@ss!';\n$tomcat_url = 'http://localhost:8080/manager';\n?>\n",
+                      "size": 140,
+                      "modifiedAt": 1625097600000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "backups",
+              "type": "directory",
+              "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "db_backup.sql",
+                  "type": "file",
+                  "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+                  "content": "-- Database backup for final_capstone\n-- Generated: 2024-01-15\n\nCREATE DATABASE IF NOT EXISTS final_capstone;\nUSE final_capstone;\n\nCREATE TABLE users (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  username VARCHAR(50) NOT NULL,\n  password VARCHAR(255) NOT NULL,\n  email VARCHAR(100),\n  role VARCHAR(20) DEFAULT 'user'\n);\n\nINSERT INTO users (username, password, email, role) VALUES\n('admin', 'SuperSecretP@ss!', 'admin@target.cbr', 'admin'),\n('john', 'password123', 'john@target.cbr', 'user'),\n('guest', 'guest', 'guest@target.cbr', 'user');\n",
+                  "size": 450,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": []
+        },
+        {
+          "name": "backup",
+          "type": "directory",
+          "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "index.html",
+              "type": "file",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+              "content": "<!DOCTYPE html>\n<html>\n<head><title>Backup Directory</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\nh1 { color: #e94560; }\nul { list-style: none; padding: 0; }\nli { padding: 10px; background: #16213e; margin: 5px 0; border-radius: 5px; }\na { color: #0f3460; text-decoration: none; }\na:hover { color: #e94560; }\n</style>\n</head>\n<body>\n<h1>Backup Directory</h1>\n<p>This directory contains backup files. Unauthorized access is logged.</p>\n<ul>\n<li><a href=\"webapp_backup.tar.gz\">webapp_backup.tar.gz</a></li>\n<li><a href=\"db_dump.sql\">db_dump.sql</a></li>\n</ul>\n</body>\n</html>",
+              "size": 580,
+              "modifiedAt": 1625097600000
+            }
+          ]
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      },
+      {
+        "username": "tomcat",
+        "uid": 91,
+        "gid": 91,
+        "homeDirectory": "/usr/share/tomcat9",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["tomcat"],
+        "environment": {}
+      }
+    ],
+    "databases": [
+      {
+        "engine": "mysql",
+        "port": 3306,
+        "name": "final_capstone",
+        "username": "webapp_user",
+        "password": "WebApp_P@ss!",
+        "tables": [
+          {
+            "name": "users",
+            "columns": ["id", "username", "password", "email", "role"],
+            "rows": [
+              [1, "admin", "SuperSecretP@ss!", "admin@target.cbr", "admin"],
+              [2, "john", "password123", "john@target.cbr", "user"],
+              [3, "guest", "guest", "guest@target.cbr", "user"]
+            ]
+          }
+        ]
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "vuln-sqli",
+        "name": "SQL Injection - Login Bypass",
+        "description": "The login form at /login is vulnerable to SQL injection. User input is directly concatenated into the SQL query without sanitization.",
+        "severity": "critical",
+        "category": "injection",
+        "location": "POST /login",
+        "parameters": ["username", "password"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Bypass authentication by injecting SQL into the username field",
+        "flagId": "flag-1"
+      },
+      {
+        "id": "vuln-xss",
+        "name": "Reflected XSS - Search Page",
+        "description": "The search page at /search reflects user input in the response without sanitization, allowing cross-site scripting attacks.",
+        "severity": "medium",
+        "category": "xss",
+        "location": "GET /search?q=",
+        "parameters": ["q"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Inject JavaScript payload in the q parameter",
+        "flagId": null
+      }
+    ],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{c4pst0n3_c0mpl3t3_2024}",
+        "type": "user",
+        "points": 500,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag from /home/admin/user.txt",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 500
+      }
+    ],
+    "firewallRules": [
+      {
+        "description": "Allow SSH access",
+        "sourceIp": "0.0.0.0/0",
+        "destinationPort": 22,
+        "protocol": "tcp",
+        "action": "allow"
+      },
+      {
+        "description": "Allow HTTP access",
+        "sourceIp": "0.0.0.0/0",
+        "destinationPort": 80,
+        "protocol": "tcp",
+        "action": "allow"
+      },
+      {
+        "description": "Allow Tomcat access",
+        "sourceIp": "0.0.0.0/0",
+        "destinationPort": 8080,
+        "protocol": "tcp",
+        "action": "allow"
+      }
+    ],
+    "dns": [
+      {
+        "name": "target-final-capstone",
+        "ip": "10.10.20.99",
+        "type": "A"
+      }
+    ],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "curl", "gobuster", "vim", "nano", "netcat", "ping", "ls", "cat", "grep", "find", "whoami", "id", "hostname", "ifconfig", "ip"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.99",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Final Capstone - Home</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 0; }\nnav { background: #0f3460; padding: 15px 30px; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\nnav a:hover { color: #fff; }\n.hero { text-align: center; padding: 80px 20px; }\nh1 { color: #e94560; font-size: 2.5em; }\n.subtitle { color: #888; font-size: 1.2em; }\n.features { display: flex; justify-content: center; gap: 30px; padding: 40px 20px; flex-wrap: wrap; }\n.card { background: #16213e; padding: 25px; border-radius: 10px; width: 250px; text-align: center; }\n.card h3 { color: #0f3460; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<div class=\"hero\">\n<h1>Final Capstone Challenge</h1>\n<p class=\"subtitle\">Apply all your web security skills in this comprehensive challenge.</p>\n</div>\n<div class=\"features\">\n<div class=\"card\"><h3>Reconnaissance</h3><p>Find all open ports and services</p></div>\n<div class=\"card\"><h3>Enumeration</h3><p>Discover hidden endpoints</p></div>\n<div class=\"card\"><h3>Exploitation</h3><p>Bypass authentication and capture the flag</p></div>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/login",
+        "type": "sqli-login",
+        "loginQuery": "SELECT * FROM users WHERE username='{username}' AND password='{password}'",
+        "database": "final_capstone",
+        "table": "users",
+        "loginFormHtml": "<!DOCTYPE html>\n<html>\n<head><title>Login - Final Capstone</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }\nnav { background: #0f3460; padding: 15px 30px; position: fixed; top: 0; left: 0; right: 0; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\n.login-box { background: #16213e; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); width: 350px; }\nh1 { color: #e94560; text-align: center; }\ninput { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; box-sizing: border-box; }\nbutton { width: 100%; padding: 12px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }\nbutton:hover { background: #e94560; }\n.error { color: #e94560; text-align: center; margin-top: 10px; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<div class=\"login-box\">\n<h1>Admin Login</h1>\n<form method=\"POST\" action=\"/login\">\n<input type=\"text\" name=\"username\" placeholder=\"Username\" required />\n<input type=\"password\" name=\"password\" placeholder=\"Password\" required />\n<button type=\"submit\">Login</button>\n</form>\n<p style=\"color:#666;text-align:center;margin-top:15px;font-size:12px;\">Powered by Apache/2.4.48</p>\n</div>\n</body>\n</html>",
+        "failHtml": "<!DOCTYPE html>\n<html>\n<head><title>Login Failed</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }\nnav { background: #0f3460; padding: 15px 30px; position: fixed; top: 0; left: 0; right: 0; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\n.login-box { background: #16213e; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); width: 350px; }\nh1 { color: #e94560; text-align: center; }\ninput { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; box-sizing: border-box; }\nbutton { width: 100%; padding: 12px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }\nbutton:hover { background: #e94560; }\n.error { color: #e94560; text-align: center; margin-top: 10px; font-weight: bold; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<div class=\"login-box\">\n<h1>Access Denied</h1>\n<p class=\"error\">Invalid username or password</p>\n<form method=\"POST\" action=\"/login\">\n<input type=\"text\" name=\"username\" placeholder=\"Username\" required />\n<input type=\"password\" name=\"password\" placeholder=\"Password\" required />\n<button type=\"submit\">Login</button>\n</form>\n</div>\n</body>\n</html>",
+        "dashboardHtml": "<!DOCTYPE html>\n<html>\n<head><title>Admin Dashboard</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.welcome { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.flag-box { background: #0a3d62; padding: 20px; border-radius: 10px; border-left: 4px solid #e94560; }\n.flag { font-family: monospace; color: #00ff88; font-size: 18px; }\n.links { margin-top: 20px; }\n.links a { color: #e94560; text-decoration: none; display: block; margin: 5px 0; }\n.links a:hover { color: #fff; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Dashboard</h1></div>\n<div class=\"welcome\">\n<h2>Welcome, Administrator!</h2>\n<p>You have successfully bypassed the authentication. You now have access to the admin panel.</p>\n</div>\n<div class=\"flag-box\">\n<h3>Congratulations! Here is your flag:</h3>\n<p class=\"flag\">CYBER{c4pst0n3_c0mpl3t3_2024}</p>\n</div>\n<div class=\"links\">\n<h3>Admin Links</h3>\n<a href=\"/admin\">Admin Panel</a>\n<a href=\"/backup\">Backup Directory</a>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/search",
+        "type": "xss-reflected",
+        "searchHtml": "<!DOCTYPE html>\n<html>\n<head><title>Search</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\nnav { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\nnav a { color: #e94560; text-decoration: none; margin-right: 20px; font-weight: bold; }\n.search-box { background: #16213e; padding: 30px; border-radius: 10px; text-align: center; }\ninput { padding: 10px; width: 300px; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; }\nbutton { padding: 10px 20px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; }\n.result { margin-top: 20px; padding: 15px; background: #0a3d62; border-radius: 5px; }\n</style>\n</head>\n<body>\n<nav><a href=\"/\">Home</a><a href=\"/login\">Login</a><a href=\"/search\">Search</a></nav>\n<h1>Search</h1>\n<div class=\"search-box\">\n<form method=\"GET\" action=\"/search\">\n<input type=\"text\" name=\"q\" placeholder=\"Search...\" />\n<button type=\"submit\">Go</button>\n</form>\n<div class=\"result\">You searched for: {query}</div>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/dashboard",
+        "type": "authenticated",
+        "requiresAuth": true,
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Dashboard</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.welcome { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.info { background: #0a3d62; padding: 15px; border-radius: 5px; border-left: 4px solid #3498db; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Dashboard</h1></div>\n<div class=\"welcome\">\n<h2>Welcome to the Dashboard</h2>\n<p>You are logged in. You can access the <a href=\"/admin\">admin panel</a> from here.</p>\n</div>\n<div class=\"info\">\n<p>Session active. Use this dashboard to navigate to administrative functions.</p>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/admin",
+        "type": "authenticated",
+        "requiresAuth": true,
+        "hidden": true,
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Admin Panel</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.panel { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.success { color: #00ff88; }\n.info { background: #0a3d62; padding: 15px; border-radius: 5px; border-left: 4px solid #3498db; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Panel</h1></div>\n<div class=\"panel\">\n<h2>System Administration</h2>\n<div class=\"info\">\n<p>Welcome to the hidden admin panel. Only authenticated administrators should access this area.</p>\n<p class=\"success\">Session verified. You are logged in as administrator.</p>\n</div>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/backup",
+        "type": "static",
+        "hidden": true,
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Backup Directory</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\nh1 { color: #e94560; }\nul { list-style: none; padding: 0; }\nli { padding: 10px; background: #16213e; margin: 5px 0; border-radius: 5px; }\na { color: #0f3460; text-decoration: none; }\na:hover { color: #e94560; }\n</style>\n</head>\n<body>\n<h1>Backup Directory</h1>\n<p>This directory contains backup files. Unauthorized access is logged.</p>\n<ul>\n<li><a href=\"webapp_backup.tar.gz\">webapp_backup.tar.gz</a></li>\n<li><a href=\"db_dump.sql\">db_dump.sql</a></li>\n</ul>\n</body>\n</html>"
+      },
+      {
+        "path": "/robots.txt",
+        "type": "static",
+        "content": "User-agent: *\nDisallow: /admin\nDisallow: /backup\nDisallow: /config\n\n# TODO: Remove sensitive paths in production\n# Hidden directories:\n# /admin - Admin control panel\n# /backup - Database backups"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Reconnaissance",
+      "description": "Scan the target machine to discover all open ports and running services. Use nmap to perform a comprehensive scan against 10.10.20.99.",
+      "hints": [
+        "Run nmap with service version detection against the target IP",
+        "Command: nmap -sV 10.10.20.99",
+        "You should find at least 3 open ports: SSH (22), HTTP (80), and Tomcat (8080)"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "nmap.*10\\.10\\.20\\.99"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Discover Hidden Pages",
+      "description": "Find the robots.txt file and discover hidden directories. Check robots.txt and look for admin panels and backup directories.",
+      "hints": [
+        "Check robots.txt first: curl http://10.10.20.99/robots.txt",
+        "It reveals /admin and /backup directories",
+        "You can also use gobuster for directory enumeration: gobuster dir -u http://10.10.20.99 -w /usr/share/wordlists/dirb/common.txt"
+      ],
+      "points": 75,
+      "completion": {
+        "type": "command-executed",
+        "target": "robots\\.txt|gobuster|/admin|/backup"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "SQL Injection Login",
+      "description": "Bypass the login form at /login using SQL injection. The form is vulnerable to authentication bypass via SQL injection in the username field.",
+      "hints": [
+        "Visit http://10.10.20.99/login to see the login form",
+        "Try injecting: ' OR 1=1 -- as the username with any password",
+        "Command: curl -X POST -d \"username=' OR 1=1 --&password=anything\" http://10.10.20.99/login",
+        "The SQL query becomes: SELECT * FROM users WHERE username='' OR 1=1 --' AND password='anything'"
+      ],
+      "points": 125,
+      "completion": {
+        "type": "flag-captured",
+        "target": "flag-1"
+      }
+    },
+    {
+      "id": "task-4",
+      "title": "Directory Enumeration",
+      "description": "Perform thorough directory enumeration using gobuster to discover all available paths and hidden endpoints on the web server.",
+      "hints": [
+        "Use gobuster with a wordlist: gobuster dir -u http://10.10.20.99 -w /usr/share/wordlists/dirbuster/directory-list-2.3-small.txt",
+        "Look for common directories like /admin, /backup, /config",
+        "Try different extensions: -x php,html,txt"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "command-executed",
+        "target": "gobuster"
+      }
+    },
+    {
+      "id": "task-5",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from /home/admin/user.txt to complete the challenge. After SQL injection, you'll have access to the dashboard which reveals the flag.",
+      "hints": [
+        "After successful SQL injection, the dashboard displays the flag",
+        "The flag is also stored at /home/admin/user.txt on the machine",
+        "If you have shell access: cat /home/admin/user.txt",
+        "The flag format is: CYBER{...}"
+      ],
+      "points": 150,
+      "completion": {
+        "type": "flag-captured",
+        "target": "flag-1"
+      }
+    }
+  ]
+}

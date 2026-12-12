@@ -1,0 +1,28 @@
+- objectiveId: obj-home
+  hints:
+    - "Fetch the page with: curl http://10.10.10.60/"
+  cost: 3
+
+- objectiveId: obj-headers
+  hints:
+    - "Use curl -I to see only the response headers."
+    - "Look at the Server header to see the web server version."
+  cost: 3
+
+- objectiveId: obj-servers
+  hints:
+    - "Docs are in /etc/webapps/docs/."
+    - "Use: cat /etc/webapps/docs/servers.txt"
+  cost: 3
+
+- objectiveId: obj-sessions
+  hints:
+    - "Use: cat /etc/webapps/docs/sessions-cookies.txt"
+    - "Look for the HttpOnly, Secure, and SameSite attributes."
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in the docs directory."
+    - "Use: cat /etc/webapps/docs/flag.txt"
+  cost: 5

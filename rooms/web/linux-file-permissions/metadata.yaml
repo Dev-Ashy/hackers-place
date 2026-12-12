@@ -1,0 +1,23 @@
+id: room-linux-file-permissions
+name: "Linux File Permissions"
+slug: linux-file-permissions
+description: "Every file has an owner, a group, and three sets of r/w/x bits. Read data meant only for one group, deny yourself access, fix it with chmod, and capture both flags."
+difficulty: easy
+category: linux
+tags:
+  - linux
+  - permissions
+  - chmod
+  - acl
+  - ownership
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Linux Fundamentals"
+learningOutcomes:
+  - "Read an ls -l permission string"
+  - "Interpret owner/group/other read bits"
+  - "Use chmod to change permissions"
+  - "Understand why world-readable files are dangerous"

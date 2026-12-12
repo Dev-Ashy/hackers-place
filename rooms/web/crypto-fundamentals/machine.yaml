@@ -1,0 +1,103 @@
+id: machine-crypto-fundamentals
+name: "Crypto Lab"
+hostname: crypto-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.110
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: crypto
+    uid: 1010
+    gid: 1010
+    homeDirectory: /home/crypto
+    shell: /bin/bash
+    password: "Cr7pt0_L4b_2024"
+    isSudo: false
+    groups:
+      - analysts
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: crypto
+          children:
+            - type: file
+              name: encoded.txt
+              content: "Cyber Arena Academy rocks!"
+              size: 25
+              modifiedAt: "2024-02-22T09:00:00Z"
+              permissions:
+                owner: crypto
+                group: analysts
+                mode: "644"
+            - type: file
+              name: flag.enc
+              content: "Q0F7c3ltbTN0cjFjX2FuZF80c3ltbTN0cjFjfQ=="
+              size: 32
+              modifiedAt: "2024-02-22T09:00:00Z"
+              permissions:
+                owner: crypto
+                group: analysts
+                mode: "644"
+            - type: directory
+              name: docs
+              children:
+                - type: file
+                  name: crypto-basics.txt
+                  content: "TWO KINDS OF ENCRYPTION\n\nSYMMETRIC - one key encrypts and decrypts.\n  Example: AES, DES, ChaCha20.\n  Fast, but both sides must share the secret key.\n  The challenge: how to share the key safely?\n\nASYMMETRIC - two keys: a PUBLIC key and a PRIVATE key.\n  - encrypt with public key  -> only private key can decrypt\n  - sign with private key    -> anyone can verify with public key\n  Examples: RSA, ECC.\n  Slower, but no key-sharing problem.\n\nREAL WORLD: they are combined (hybrid crypto).\nTLS uses asymmetric crypto to agree on a shared secret,\nthen switches to symmetric crypto for speed."
+                  size: 500
+                  modifiedAt: "2024-02-22T09:00:00Z"
+                  permissions:
+                    owner: crypto
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: tls.txt
+                  content: "TLS - TRANSPORT LAYER SECURITY\n\nHTTPS = HTTP + TLS. TLS provides:\n1. CONFIDENTIALITY - traffic is encrypted\n2. INTEGRITY - data cannot be modified in transit\n3. AUTHENTICATION - you know who the server is\n\nHOW IT STARTS (simplified):\n1. Client says hello, offers cipher suites\n2. Server responds with its CERTIFICATE\n3. The certificate proves the server's identity and carries\n   its PUBLIC KEY (signed by a trusted Certificate Authority)\n4. Client and server agree on a session key (asymmetric phase)\n5. All data flows encrypted with that session key (symmetric)\n\nATTACKER VIEW: sniffing TLS traffic shows only ciphertext.\nAttacks focus on the edges: stolen certificates, weak suites,\nand forcing the connection back to plain HTTP (SSL stripping)."
+                  size: 520
+                  modifiedAt: "2024-02-22T09:00:00Z"
+                  permissions:
+                    owner: crypto
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: base64.txt
+                  content: "BASE64\n\nBase64 is NOT encryption - it is ENCODING.\nIt represents binary data as readable ASCII.\n\n  0F9A! -> QTBGQSE=\n\n- Deterministic and reversible (decode it with -d)\n- Used everywhere: emails (MIME), JWT tokens, inline images\n\nSecurity note: people sometimes mistake base64 for encryption\nand put secrets in it. Decoding takes milliseconds.\nAttackers look for base64-looking strings in source code."
+                  size: 350
+                  modifiedAt: "2024-02-22T09:00:00Z"
+                  permissions:
+                    owner: crypto
+                    group: analysts
+                    mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - coreutils
+  - openssl

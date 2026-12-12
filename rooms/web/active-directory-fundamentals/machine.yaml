@@ -1,0 +1,119 @@
+id: "machine-dc01"
+name: "Active Directory Fundamentals Lab"
+hostname: dc01
+os: windows
+interfaces:
+  - name: Ethernet0
+    ip: "10.10.40.10"
+    netmask: "255.255.255.0"
+ports:
+  - number: 389
+    protocol: tcp
+    state: open
+    service: ldap
+    version: "389"
+  - number: 445
+    protocol: tcp
+    state: open
+    service: "microsoft-ds"
+    version: ""
+  - number: 88
+    protocol: tcp
+    state: open
+    service: kerberos
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: Users
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: "Domain Users"
+          mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              owner: analyst
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "ad-notes.txt"
+                  content: "Active Directory (AD) is Microsoft's directory service. It stores users, computers, groups, and policies as OBJECTS in a tree called the domain. The domain controller (DC) authenticates logons and enforces group scilber.\n\nRun whoami, hostname, systeminfo, and net user to orient yourself, then read the flag file."
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+                - type: file
+                  name: "flag.txt"
+                  content: "You are on the corporate domain.\nCA{ad_fundamentals}"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/analyst"
+    shell: cmd
+    password: "Analyst123!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: corpadmin
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/corpadmin"
+    shell: cmd
+    password: "C0rp_Adm1n!"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+    environment: {}
+  - username: Administrator
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/Administrator"
+    shell: cmd
+    password: "P@ssw0rd_2019"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+      - Administrators
+    environment: {}
+databases: []
+firewallRules: []
+dns:
+  - hostname: "dc01.ad.shieldcorp.local"
+    ip: "10.10.40.10"
+    recordType: A
+  - hostname: "ad.shieldcorp.local"
+    ip: "10.10.40.10"
+    recordType: A
+environment:
+  PATH: "C:\\Windows\\System32;C:\\Windows"
+installedApps:
+  - "openssh-server"
+  - vim
+enforcePermissions: false
+domain:
+  fqdn: "ad.shieldcorp.local"
+  netbios: SHIELDCORP
+  realm: "AD.SHIELDCORP.LOCAL"
+  dnsServers:
+    - "10.10.40.10"
+    - "10.10.40.11"
+  domainController: "10.10.40.10"
+  forestLevel: "Windows Server 2016"
+  functionalLevel: "Windows Server 2016"

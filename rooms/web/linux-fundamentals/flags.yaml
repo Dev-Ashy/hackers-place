@@ -1,0 +1,6 @@
+- id: flag-linux-fund
+  name: "Linux Fundamentals Flag"
+  value: "CA{l1nux_syst3m_m4st3r}"
+  type: user
+  points: 45
+  location: "/home/student/flag.txt"

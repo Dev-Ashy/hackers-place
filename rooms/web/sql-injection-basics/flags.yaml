@@ -1,0 +1,6 @@
+- id: flag-sqli
+  name: "Login Bypass Flag"
+  value: "CA{sql1_l0g1n_byp4ss_0wn3d}"
+  type: user
+  points: 80
+  location: "Returned after a successful SQLi login bypass as admin"

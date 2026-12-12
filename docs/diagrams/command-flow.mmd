@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor S as Student
+    participant T as Terminal UI
+    participant R as API Route (/exec)
+    participant E as SimulationEngine
+    participant SS as SimulationSession
+    participant CP as CommandProcessor
+    participant M as Machine
+    participant RE as RoomEngine
+    participant GC as Gamification
+
+    S->>T: types "nmap -sV 10.10.20.15"
+    T->>R: POST /api/rooms/sqli-basics/exec
+    R->>E: getSession(sessionId)
+    E-->>R: session
+    R->>SS: executeCommand("nmap -sV ...")
+    SS->>CP: route & parse
+    CP->>M: scan ports / services
+    M-->>CP: output text
+    CP-->>SS: { success, output, exitCode }
+    SS->>M: update state (lastActivityAt, commandsRun)
+    SS-->>R: result
+    R->>RE: checkTaskCompletion(sessionId, cmd)
+    RE->>M: read flags / objectives / files
+    alt Task completed
+        RE->>GC: award points (task completed)
+        GC-->>R: newTasks + score
+    end
+    R-->>T: { output, exitCode, newTasks?, score? }
+    T-->>S: render output

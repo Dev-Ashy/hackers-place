@@ -1,0 +1,23 @@
+id: room-authentication-and-authorization
+name: "Authentication & Authorization"
+slug: authentication-and-authorization
+description: "Authentication proves who you are; authorization decides what you may do. Break both: guess default admin credentials, read another user's profile through IDOR, and escalate privileges."
+difficulty: easy
+category: web
+tags:
+  - web
+  - authentication
+  - authorization
+  - idor
+  - privilege-escalation
+  - owasp
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Distinguish authentication from authorization"
+  - "Exploit an IDOR to access another user's object"
+  - "Perform vertical privilege escalation"
+  - "Apply the principle of least privilege"

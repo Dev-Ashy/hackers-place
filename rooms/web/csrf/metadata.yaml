@@ -1,0 +1,21 @@
+id: room-csrf
+name: "Cross-Site Request Forgery"
+slug: csrf
+description: "CSRF tricks the browser into sending forged requests with the victim's cookies. Forge a money transfer that the server accepts because it never checks where the request came from."
+difficulty: medium
+category: web
+tags:
+  - web
+  - csrf
+  - request-forgery
+  - owasp
+estimatedMinutes: 45
+points: 120
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain how CSRF abuses ambient browser credentials"
+  - "Replay a victim session cookie in a forged request"
+  - "Identify missing CSRF defenses (tokens, SameSite, origin checks)"
+  - "Implement anti-CSRF protections"

@@ -1,0 +1,10 @@
+- id: suid-misconfig
+  name: "SUID Root Binary Exposing Root Data"
+  description: "A world-executable binary with the setuid bit owned by root allows any user to read root-only data (the flag)."
+  severity: high
+  category: privilege-escalation
+  location: "/usr/bin/secret_admin_tool"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Execute the setuid binary to read the root flag."
+  flagId: flag-suid-root

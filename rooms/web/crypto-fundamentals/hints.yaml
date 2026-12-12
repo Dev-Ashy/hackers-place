@@ -1,0 +1,23 @@
+- objectiveId: obj-encode
+  hints:
+    - "Encode a file with: base64 /home/crypto/encoded.txt"
+    - "The output is a base64 string ending in = padding."
+  cost: 3
+
+- objectiveId: obj-decode
+  hints:
+    - "Decode with the -d flag: base64 -d /home/crypto/flag.enc"
+    - "The decoded text is the flag."
+  cost: 5
+
+- objectiveId: obj-crypto-basics
+  hints:
+    - "Docs are in /home/crypto/docs/."
+    - "Use: cat /home/crypto/docs/crypto-basics.txt"
+  cost: 3
+
+- objectiveId: obj-tls
+  hints:
+    - "Use: cat /home/crypto/docs/tls.txt"
+    - "Look for the certificate handshake and session keys."
+  cost: 3

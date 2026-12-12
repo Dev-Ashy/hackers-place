@@ -1,0 +1,13 @@
+- id: "flag-kerb-basic"
+  name: "Kerberos basics"
+  value: "CA{kerberos_basic}"
+  type: user
+  points: 40
+  location: "/Users/analyst/Documents/flag.txt"
+
+- id: "flag-kerb-vault"
+  name: "Sealed vault"
+  value: "CA{kerberos_vault}"
+  type: user
+  points: 60
+  location: "SecretVault vault-seal.txt"

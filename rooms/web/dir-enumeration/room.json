@@ -1,0 +1,296 @@
+{
+  "id": "room-dir-enumeration",
+  "name": "Directory Enumeration",
+  "slug": "dir-enumeration",
+  "description": "Learn how to discover hidden directories and files on web servers using gobuster and other enumeration techniques.",
+  "difficulty": "easy",
+  "category": "web",
+  "estimatedMinutes": 20,
+  "points": 150,
+  "author": "cyber-arena",
+  "requiredSkills": ["HTTP basics", "Linux command line"],
+  "learningOutcomes": [
+    "Understand how directory enumeration works",
+    "Use curl to explore web applications",
+    "Use gobuster to discover hidden paths",
+    "Identify common web directories and files"
+  ],
+  "allowedTools": ["nmap", "curl", "gobuster", "cat", "ls", "echo", "grep", "find", "clear", "help"],
+  "machine": {
+    "id": "machine-dir-enumeration",
+    "name": "Directory Enumeration Target",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.18", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.9p1 Ubuntu-3ubuntu0.1", "banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache httpd 2.4.52", "banner": "Apache/2.4.52 (Ubuntu)" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.9p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.1",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.52",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.52 (Ubuntu)",
+        "vulnerabilityIds": []
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1700000000000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1700000000000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{d1r_3num3r4t10n_k1ng}",
+                  "size": 29,
+                  "modifiedAt": 1700000000000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin",
+              "size": 120,
+              "modifiedAt": 1700000000000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target",
+              "size": 6,
+              "modifiedAt": 1700000000000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1700000000000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1700000000000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome</title></head>\n<body>\n<h1>Welcome to the Directory Enumeration Lab</h1>\n<p>This web server has hidden directories and files. Can you find them all?</p>\n</body>\n</html>",
+                      "size": 180,
+                      "modifiedAt": 1700000000000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1700000000000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      }
+    ],
+    "vulnerabilities": [],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{d1r_3num3r4t10n_k1ng}",
+        "type": "user",
+        "points": 50,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag by reading /home/admin/user.txt",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 50
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "curl", "gobuster", "cat", "ls", "grep", "find", "echo"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.18",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome</title></head>\n<body>\n<h1>Welcome to the Directory Enumeration Lab</h1>\n<p>This web server has hidden directories and files. Can you find them all?</p>\n</body>\n</html>"
+      },
+      {
+        "path": "/admin",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Admin Panel</title></head>\n<body>\n<h1>Admin Panel</h1>\n<p>This is the admin panel. Only authorized users should be here.</p>\n</body>\n</html>"
+      },
+      {
+        "path": "/backup",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Backup Files</title></head>\n<body>\n<h1>Backup Directory Listing</h1>\n<pre>\nbackup.sql  2024-01-15 12:30  2.4K\nconfig.old  2024-01-15 12:30  1.1K\nnotes.txt   2024-01-15 12:30  0.5K\nflag_reference.txt  2024-01-15 12:30  0.1K\n</pre>\n<p>The flag is located at /home/admin/user.txt on the server.</p>\n</body>\n</html>"
+      },
+      {
+        "path": "/robots.txt",
+        "type": "static",
+        "content": "User-agent: *\nDisallow: /admin\nDisallow: /backup\nDisallow: /config\nDisallow: /api\n"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Explore the Website",
+      "description": "Use curl to access the root page of the web server and see what the application looks like.",
+      "hints": [
+        "Use curl to fetch the main page",
+        "Command: curl http://10.10.20.18/",
+        "Look at the HTML content for hints"
+      ],
+      "points": 25,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*10\\.10\\.20\\.18"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Discover Hidden Paths",
+      "description": "Find hidden directories on the web server. Try common paths like /admin, /backup, /robots.txt, or use gobuster for directory busting.",
+      "hints": [
+        "Check /robots.txt for disallowed paths",
+        "Command: curl http://10.10.20.18/robots.txt",
+        "Try using gobuster: gobuster dir -u http://10.10.20.18 -w /usr/share/wordlists/dirb/common.txt",
+        "Look for /admin and /backup"
+      ],
+      "points": 75,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*admin|curl.*backup"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from the target machine's filesystem to complete the room.",
+      "hints": [
+        "After gaining SSH access, look for user.txt",
+        "Try: cat /home/admin/user.txt",
+        "The flag is: CYBER{d1r_3num3r4t10n_k1ng}"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "cat.*user\\.txt"
+      }
+    }
+  ]
+}

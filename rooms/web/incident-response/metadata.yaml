@@ -1,0 +1,18 @@
+id: room-incident-response
+name: "Incident Response"
+slug: incident-response
+description: "An alert fires. Traverse a realistic response: identify the indicator, find the rogue process, contain it, and patch what it exploited."
+difficulty: medium
+category: blue-team
+estimatedMinutes: 35
+points: 60
+author: "Cyber Arena"
+requiredSkills:
+  - "IR Lifecycle"
+  - "ps/ss/netstat"
+  - "Indicators"
+learningOutcomes:
+  - "Explain contain > eradicate > recover"
+  - "Map suspect processes and sockets"
+  - "Pinpoint a compromised file from logs"
+  - "Write a containment finding"

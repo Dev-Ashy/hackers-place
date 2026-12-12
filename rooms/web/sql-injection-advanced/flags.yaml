@@ -1,0 +1,6 @@
+- id: flag-union
+  name: "UNION Extraction Flag"
+  value: "CA{u_n10n_3xtr4ct10n_m4st3r}"
+  type: user
+  points: 80
+  location: "Stored in the page_flags table of the shop database"

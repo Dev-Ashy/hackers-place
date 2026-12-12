@@ -1,0 +1,573 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   F SOCIETY — Design tokens
+   Visual foundation: Mr. Robot-inspired underground collective
+   Style: blood-red terminal / CRT noir / rebellious dark
+   ============================================================ */
+
+:root {
+  /* ---- Surface tiers (near-black, red-tinted) ---- */
+  --surface: #0d0d0f;
+  --surface-dim: #060606;
+  --surface-bright: #2a2023;
+  --surface-container-lowest: #050505;
+  --surface-container-low: #141416;
+  --surface-container: #1a1416;
+  --surface-container-high: #241c1f;
+  --surface-container-highest: #2f262a;
+  --surface-variant: #2f262a;
+
+  /* ---- Brand: F Society / blood red ---- */
+  --primary: #c41e3a;
+  --primary-container: #8f1028;
+  --on-primary: #ffffff;
+  --secondary: #ff4d6a;
+  --secondary-dim: #ffb0bd;
+  --on-secondary: #2a0309;
+  --error: #ff6b6b;
+  --error-container: #5a000f;
+  --warning: #f5d90a;
+  --accent-red: #ff003c;
+
+  /* ---- Glass + texture (red-tinged black glass) ---- */
+  --glass-bg: rgba(16, 7, 9, 0.6);
+  --glass-active: rgba(20, 8, 10, 0.78);
+  --grid-line: rgba(196, 30, 58, 0.05);
+  --scanline: rgba(0, 0, 0, 0.22);
+
+  /* ---- Typography (mono / terminal, colder & aggressive) ---- */
+  --font-body: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", "Courier New", monospace;
+  --font-mono: "JetBrains Mono", "Fira Code", "Ubuntu Mono", "Cascadia Code", "Consolas", monospace;
+
+  /* ---- Radius ---- */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* ---- Spacing ---- */
+  --space-unit: 4px;
+  --gutter: 24px;
+  --panel-gap: 16px;
+  --margin-safe: 32px;
+
+  /* ---- Elevation ---- */
+  --elevation-0: none;
+  --elevation-1: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --elevation-2: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --elevation-3: 0 24px 70px rgba(0, 0, 0, 0.7);
+
+  /* ---- Legacy aliases (kept so existing components keep working) ---- */
+  --bg-primary: var(--surface-dim);
+  --bg-secondary: var(--surface-container-low);
+  --bg-card: var(--surface-container);
+  --bg-card-hover: var(--surface-container-high);
+  --bg-elevated: var(--surface-container-high);
+  --bg-inset: var(--surface-container-lowest);
+  --accent: var(--primary);
+  --accent-dim: var(--primary-container);
+  --accent-red: #ff003c;
+  --accent-blue: #4da3ff;
+  --accent-yellow: var(--warning);
+  --accent-purple: #ff5c8a;
+  --accent-cyan: #5ee7ff;
+  --text-primary: #f0f0f2;
+  --text-secondary: #b3a7aa;
+  --text-muted: #6d6064;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: var(--surface-container-highest);
+  --shadow: var(--elevation-2);
+  --terminal-bg: var(--surface-container-lowest);
+  --terminal-green: var(--primary);
+  --terminal-red: #ff003c;
+  --terminal-yellow: var(--warning);
+  --terminal-blue: #4da3ff;
+  color-scheme: dark;
+}
+
+/* F Society never goes light — the "light" variant is a slightly lifted
+   red-black so the toggle still exists but the mood never breaks. */
+[data-theme="light"] {
+  --surface: #111112;
+  --surface-dim: #0a0a0b;
+  --surface-container-lowest: #070708;
+  --surface-container-low: #171719;
+  --surface-container: #1e1719;
+  --surface-container-high: #292024;
+  --surface-container-highest: #362c30;
+  --primary: #e02444;
+  --primary-container: #a3122e;
+  --on-primary: #ffffff;
+  --secondary: #ff6b87;
+  --secondary-dim: #ffc3cd;
+  --on-secondary: #2a0309;
+  --error: #ff6b6b;
+  --error-container: #5a000f;
+  --warning: #f5d90a;
+  --glass-bg: rgba(16, 8, 10, 0.6);
+  --glass-active: rgba(22, 10, 12, 0.8);
+  --grid-line: rgba(196, 30, 58, 0.06);
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #171719;
+  --bg-card: #1e1719;
+  --bg-card-hover: #292024;
+  --bg-inset: #070708;
+  --accent: #e02444;
+  --accent-dim: #a3122e;
+  --accent-red: #ff003c;
+  --accent-blue: #4da3ff;
+  --accent-yellow: #f5d90a;
+  --accent-purple: #ff5c8a;
+  --accent-cyan: #5ee7ff;
+  --text-primary: #f2f2f4;
+  --text-secondary: #b9aaae;
+  --text-muted: #726468;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --elevation-2: 0 8px 32px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-dim);
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+code,
+pre,
+.mono,
+.terminal-font {
+  font-family: var(--font-mono);
+}
+
+/* Terminal keeps a dark background in both themes for authenticity */
+.terminal-surface {
+  background: var(--terminal-bg);
+  color: #d4dce6;
+}
+
+/* ============================================================
+   Stitch utilities
+   ============================================================ */
+
+/* Glass panels — elevation levels 1 & 2 */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-active {
+  background: var(--glass-active);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--elevation-2);
+}
+
+.glass-hover:hover {
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* CRT grid background (40px) */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+/* CRT scanline overlay */
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.06) 3px 4px
+  );
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* Technical / military label */
+.mono-caps {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.glow-text {
+  text-shadow: 0 0 12px rgba(196, 30, 58, 0.55), 0 0 2px rgba(255, 0, 60, 0.4);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px rgba(255, 0, 60, 0.6), 0 0 2px rgba(255, 0, 60, 0.5);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.45);
+}
+
+/* Corner accent brackets */
+.corner-accent {
+  position: relative;
+}
+
+.corner-accent::before,
+.corner-accent::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.corner-accent::before {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--secondary);
+  border-right: 2px solid var(--secondary);
+  opacity: 0.55;
+}
+
+.corner-accent::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  opacity: 0.55;
+}
+
+/* Minimal underline input with glow focus */
+.glow-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.5);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glow-input:focus {
+  border-bottom-color: var(--primary);
+  box-shadow: 0 1px 0 0 var(--primary);
+}
+
+/* ============================================================
+   F SOCIETY — atmosphere layers (grain, CRT, glitch)
+   ============================================================ */
+
+/* Film grain (SVG noise, pointer-events off) */
+.fs-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: fsGrainShift 0.9s steps(4) infinite;
+}
+
+/* Heavy CRT scanlines */
+.fs-crt {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0 2px,
+    rgba(0, 0, 0, 0.28) 2px 3px,
+    rgba(0, 0, 0, 0) 3px 5px
+  );
+}
+
+/* Persistent glitch text (dual RGB ghosting) */
+.fs-glitch {
+  position: relative;
+  display: inline-block;
+}
+.fs-glitch::before,
+.fs-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.fs-glitch::before {
+  color: rgba(255, 0, 60, 0.8);
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 55% 0);
+  animation: fsGlitchA 3.2s infinite steps(2);
+}
+.fs-glitch::after {
+  color: rgba(77, 163, 255, 0.7);
+  transform: translate(2px, 0);
+  clip-path: inset(55% 0 0 0);
+  animation: fsGlitchB 3.7s infinite steps(2);
+}
+
+/* Red corner-bracket "encrypted" frame */
+.fs-frame {
+  position: relative;
+}
+.fs-frame::before,
+.fs-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+.fs-frame::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--accent-red);
+  border-left: 2px solid var(--accent-red);
+}
+.fs-frame::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid var(--accent-red);
+  border-right: 2px solid var(--accent-red);
+}
+
+/* "Encrypted" / status pill */
+.fs-status-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(196, 30, 58, 0.14);
+  border: 1px solid rgba(255, 0, 60, 0.4);
+  border-radius: 999px;
+  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.fs-status-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 8px rgba(255, 0, 60, 0.8);
+  animation: cyberPulse 1.8s infinite;
+}
+
+/* Subtle red grid used on hero */
+.bg-grid-red {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(196, 30, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 30, 58, 0.06) 1px, transparent 1px);
+}
+
+/* Mask element utility (centered, softly glowed) */
+.fs-mask-glow {
+  filter: drop-shadow(0 0 22px rgba(255, 0, 60, 0.45)) drop-shadow(0 0 4px rgba(196, 30, 58, 0.5));
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fsGrainShift {
+  0% { background-position: 0 0; }
+  25% { background-position: -12% 6%; }
+  50% { background-position: 8% -8%; }
+  75% { background-position: -6% -12%; }
+  100% { background-position: 12% 10%; }
+}
+
+@keyframes fsGlitchA {
+  0%, 88%, 100% { clip-path: inset(0 0 55% 0); transform: translate(-2px, 0); }
+  90% { clip-path: inset(20% 0 40% 0); transform: translate(-4px, 0); }
+  93% { clip-path: inset(0 0 85% 0); transform: translate(1px, 0); }
+  96% { clip-path: inset(60% 0 5% 0); transform: translate(-3px, 0); }
+}
+
+@keyframes fsGlitchB {
+  0%, 84%, 100% { clip-path: inset(55% 0 0 0); transform: translate(2px, 0); }
+  86% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 0); }
+  90% { clip-path: inset(80% 0 0 0); transform: translate(-1px, 0); }
+  94% { clip-path: inset(10% 0 60% 0); transform: translate(3px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-grain, .fs-glitch::before, .fs-glitch::after { animation: none !important; }
+  .fs-glitch::before, .fs-glitch::after { display: none; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(60px); opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  80%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes cyberPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(255, 0, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 60, 0); }
+}
+
+@keyframes cyberToastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.pulse-dot {
+  animation: cyberPulse 1.8s infinite;
+}
+
+.status-ring {
+  position: relative;
+  display: inline-flex;
+}
+
+.status-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ============================================================
+   CYBER ARENA OS — Simulated desktop environment
+   ============================================================ */
+
+.os-wallpaper-svg {
+  transition: opacity 0.4s ease;
+}
+
+@keyframes osWallpaperDrift {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.05) translate(-1.2%, -0.8%); }
+}
+
+@keyframes osBootLine {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes osPanelIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes osToastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes osLockFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* xterm cursor + selection theming hooks */
+.os-xterm-shell .xterm {
+  font-variant-ligatures: none;
+}
+
+.os-xterm-shell .xterm .xterm-viewport {
+  background-color: transparent !important;
+}
+
+.os-xterm-shell .xterm .xterm-screen canvas {
+  border-radius: 0;
+}
+
+/* Desktop selection rectangle */
+.os-marquee {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+/* Range sliders in the tray */
+.os-tray input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.os-tray input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}

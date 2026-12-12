@@ -1,0 +1,29 @@
+- objectiveId: obj-find
+  hints:
+    - "find / -perm -4000 lists setuid binaries."
+    - "The -4000 means \"setuid bit set\"."
+  cost: 2
+
+- objectiveId: obj-ls
+  hints:
+    - "ls -la /usr/bin/secret_admin_tool"
+    - "The mode shows an s in the owner execute position: rwsr-xr-x."
+  cost: 2
+
+- objectiveId: obj-denied
+  hints:
+    - "You should see: Permission denied."
+    - "Only root (or a setuid tool) can read /root."
+  cost: 1
+
+- objectiveId: obj-exec
+  hints:
+    - "Just run the binary: /usr/bin/secret_admin_tool"
+    - "Because it is setuid root, it can read the root flag for you."
+  cost: 3
+
+- objectiveId: obj-summary
+  hints:
+    - "cat /home/kyle/note.txt"
+    - "The tool is meant to be restricted but exposes root access."
+  cost: 1

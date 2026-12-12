@@ -1,0 +1,1 @@
+export type { PersistenceAdapter, StorageBackend } from './PersistenceAdapter.js';

@@ -1,0 +1,30 @@
+allowed:
+  - ls
+  - cd
+  - pwd
+  - cat
+  - echo
+  - whoami
+  - id
+  - groups
+  - su
+  - sudo
+  - chmod
+  - chown
+  - touch
+  - mkdir
+  - crontab
+  - run-cron
+  - find
+  - grep
+  - head
+  - tail
+  - uname
+  - hostname
+  - clear
+  - help
+restricted:
+  - rm
+  - dd
+  - shutdown
+  - reboot

@@ -1,0 +1,35 @@
+- objectiveId: obj-passwd
+  hints:
+    - "cat /etc/passwd"
+    - "Accounts: dev, admin, system daemons."
+  cost: 1
+
+- objectiveId: obj-groups
+  hints:
+    - "groups shows your groups."
+    - "id also shows uid/gid and groups."
+  cost: 1
+
+- objectiveId: obj-group-file
+  hints:
+    - "You are in the developers group."
+    - "cat /opt/deployments/version.txt — owned by root, group developers, mode 640."
+  cost: 2
+
+- objectiveId: obj-creds
+  hints:
+    - "Check /home/dev/ for handover notes."
+    - "cat /home/dev/creds.txt"
+  cost: 2
+
+- objectiveId: obj-su
+  hints:
+    - "su admin <password>"
+    - "su admin Adm1n_S3cr3t!"
+  cost: 2
+
+- objectiveId: obj-flag
+  hints:
+    - "As admin: cat /home/admin/flag.txt"
+    - "whoami should now say admin."
+  cost: 2

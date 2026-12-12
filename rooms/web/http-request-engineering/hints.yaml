@@ -1,0 +1,30 @@
+- objectiveId: obj-home
+  hints:
+    - "Use curl to fetch a page: curl http://10.10.10.50/"
+    - "The response starts with the status line, then headers, then the body."
+  cost: 3
+
+- objectiveId: obj-robots
+  hints:
+    - "robots.txt tells search engines what not to index — and it tells attackers where secrets hide."
+    - "Fetch it with: curl http://10.10.10.50/robots.txt"
+  cost: 5
+
+- objectiveId: obj-headers
+  hints:
+    - "curl -I sends a HEAD request that returns only headers."
+    - "Try: curl -I http://10.10.10.50/"
+  cost: 3
+
+- objectiveId: obj-method
+  hints:
+    - "POST submits data. Use the -X flag to choose the method and -d to send data."
+    - "Try: curl -X POST -d \"name=alice\" http://10.10.10.50/contact"
+  cost: 5
+
+- objectiveId: obj-hidden
+  hints:
+    - "robots.txt listed paths you should explore."
+    - "Try fetching each disallowed path, starting with /hidden."
+    - "Use: curl http://10.10.10.50/hidden"
+  cost: 5

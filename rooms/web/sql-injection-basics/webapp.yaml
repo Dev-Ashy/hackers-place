@@ -1,0 +1,7 @@
+hostname: 10.10.20.13
+port: 80
+template: vuln-sqli
+templateConfig:
+  title: "Vulnerable Corp"
+  database: webapp
+  flag: "CA{sql1_l0g1n_byp4ss_0wn3d}"

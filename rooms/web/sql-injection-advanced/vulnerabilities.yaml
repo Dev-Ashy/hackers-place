@@ -1,0 +1,10 @@
+- id: sqli-union-extraction
+  name: "UNION-based SQL Injection"
+  description: "The product search interpolates the id parameter into the WHERE clause, and UNION is not blocked, allowing data extraction from other tables."
+  severity: critical
+  category: injection
+  location: "/products"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Use ORDER BY to find the column count, then UNION SELECT the flag_value column from page_flags."
+  flagId: flag-union

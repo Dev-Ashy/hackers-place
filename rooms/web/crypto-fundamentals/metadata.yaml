@@ -1,0 +1,25 @@
+id: room-crypto-fundamentals
+name: "Crypto Fundamentals"
+slug: crypto-fundamentals
+description: "Encryption protects everything you do online. Learn the difference between symmetric and asymmetric encryption, how TLS secures HTTPS, and the role of certificates — and practice with base64 encoding."
+difficulty: easy
+category: fundamentals
+tags:
+  - cryptography
+  - symmetric
+  - asymmetric
+  - tls
+  - certificates
+  - base64
+  - pki
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Hashing and password security"
+learningOutcomes:
+  - "Explain symmetric and asymmetric encryption"
+  - "Describe how TLS protects HTTPS traffic"
+  - "Understand certificates and the public key infrastructure"
+  - "Use base64 to encode and decode data"

@@ -1,0 +1,10 @@
+- id: csrf-transfer
+  name: "Cross-Site Request Forgery on Transfer"
+  description: "The transfer endpoint trusts the session cookie and performs state changes without a CSRF token, SameSite flag, or origin check."
+  severity: high
+  category: csrf
+  location: "/transfer"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Send a forged transfer request carrying the victim session cookie to capture the flag."
+  flagId: flag-csrf

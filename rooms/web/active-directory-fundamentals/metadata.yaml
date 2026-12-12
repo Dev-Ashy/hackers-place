@@ -1,0 +1,16 @@
+id: room-active-directory-fundamentals
+name: "Active Directory Fundamentals"
+slug: active-directory-fundamentals
+description: "Meet the directory service that runs most corporate networks. Learn about domains, forests, the domain controller, objects, and how organizational units structure a domain, then read your first AD flag."
+difficulty: easy
+category: windows
+estimatedMinutes: 30
+points: 130
+author: "Cyber Arena"
+requiredSkills:
+  - "None — a Windows intro"
+learningOutcomes:
+  - "Explain what Active Directory is and why it exists"
+  - "Identify domain objects and the domain controller"
+  - "Use core Windows / domain tools"
+  - "Locate and read files on a domain member"

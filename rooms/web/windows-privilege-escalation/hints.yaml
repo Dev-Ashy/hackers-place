@@ -1,0 +1,28 @@
+- objectiveId: obj-whoami
+  hints:
+    - "whoami"
+  cost: 1
+
+- objectiveId: obj-dir
+  hints:
+    - "dir /Users/bob"
+    - "Look at the scripts folder."
+  cost: 1
+
+- objectiveId: obj-creds
+  hints:
+    - "type /Users/bob/scripts/backup.cmd"
+    - "The ADMIN_PASSWORD variable contains the Administrator password."
+  cost: 3
+
+- objectiveId: obj-su
+  hints:
+    - "su Administrator P@ssw0rd_Adm1n"
+    - "Then verify with whoami."
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "type /Users/Administrator/Desktop/flag.txt"
+    - "Only Administrator can read it."
+  cost: 3

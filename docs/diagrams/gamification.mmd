@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant EB as EventBus
+    participant X as XpSystem
+    participant A as AchievementSystem
+    participant LB as Leaderboard
+    participant PT as ProgressTracker
+
+    EB-->>X: event: flag.captured
+    X-->>X: addXp(userId, points, 'flag-captured')
+    X-->>EB: event: xp.awarded
+
+    EB-->>A: event: flag.captured
+    A-->>A: evaluate criteria
+    alt Criteria met
+        A-->>A: unlock achievement + reward XP
+        A-->>EB: event: achievement.unlocked
+    end
+
+    EB-->>LB: event: task.completed
+    LB-->>LB: addScore(userId, task.points)
+    LB-->>EB: event: leaderboard.updated
+
+    EB-->>PT: event: objective.completed
+    PT-->>PT: record room progress
+    PT-->>EB: event: progress.updated

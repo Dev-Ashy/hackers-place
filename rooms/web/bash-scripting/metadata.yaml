@@ -1,0 +1,22 @@
+id: room-bash-scripting
+name: "Bash Scripting for Security"
+slug: bash-scripting
+description: "Automate everything. Learn bash variables, loops, and conditionals by reading and analyzing real operator scripts, and practice the automation mindset that powers both attacks and defenses."
+difficulty: easy
+category: linux
+tags:
+  - bash
+  - scripting
+  - automation
+  - linux
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Linux command line"
+learningOutcomes:
+  - "Explain bash variables, loops, and conditionals"
+  - "Read and analyze shell scripts for bugs and security issues"
+  - "Recognize dangerous script patterns like eval and unsafe rm"
+  - "Understand why automation is essential in security work"

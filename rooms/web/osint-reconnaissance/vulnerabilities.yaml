@@ -1,0 +1,10 @@
+- id: exposed-employee-data
+  name: "Exposed Employee Information"
+  description: "Public paste dumps and forums expose corporate email addresses, enabling targeted phishing and credential-stuffing attacks against the organization."
+  severity: medium
+  category: information-disclosure
+  location: "public sources"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Correlate public emails with accounts to attempt credential reuse."
+  flagId: ""

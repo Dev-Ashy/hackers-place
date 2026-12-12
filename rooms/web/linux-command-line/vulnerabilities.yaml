@@ -1,0 +1,10 @@
+- id: world-readable-config
+  name: "World-Readable Configuration File"
+  description: "The application config file at /etc/shieldcorp/config.ini is world-readable and contains a database password in plaintext. Any local user can read it."
+  severity: high
+  category: security-misconfiguration
+  location: "/etc/shieldcorp/config.ini"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read the file to obtain plaintext credentials."
+  flagId: flag-config

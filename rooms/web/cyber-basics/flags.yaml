@@ -1,0 +1,13 @@
+- id: flag-actors
+  name: "Threat Actor Flag"
+  value: "CA{kn0w_y0ur_adversary}"
+  type: user
+  points: 25
+  location: "Embedded in /etc/shieldcorp/briefings/threat-actors.txt"
+
+- id: flag-onboarding
+  name: "Onboarding Flag"
+  value: "CA{w31c0me_t0_cyb3r_s3cur1ty}"
+  type: user
+  points: 30
+  location: "/home/analyst/flag.txt"

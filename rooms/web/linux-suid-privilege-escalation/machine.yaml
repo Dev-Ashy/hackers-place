@@ -1,0 +1,107 @@
+id: machine-suid-box
+name: "SUID Privilege Escalation Lab"
+hostname: suid-box
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.30.13
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: kyle
+    uid: 1001
+    gid: 1001
+    homeDirectory: /home/kyle
+    shell: /bin/bash
+    password: "kyle123"
+    isSudo: false
+    groups:
+      - staff
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: kyle
+          permissions:
+            owner: kyle
+            group: staff
+            mode: "750"
+          children:
+            - type: file
+              name: note.txt
+              content: "The IT team left a helper binary at /usr/bin/secret_admin_tool.\nIt is setuid root so staff can reset their own passwords. Or can it do more?"
+              size: 140
+              permissions:
+                owner: kyle
+                group: staff
+                mode: "644"
+    - type: directory
+      name: usr
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: bin
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: secret_admin_tool
+              content: "Resetting password for current user...\n[ok] credentials updated\nSince this tool runs as root it can also reach root-only files:\nCA{s3tu1d_2_r00t}"
+              size: 145
+              permissions:
+                owner: root
+                group: root
+                mode: "4755"
+    - type: directory
+      name: root
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: flag.txt
+          content: "Only root may read this.\nCA{s3tu1d_2_r00t}"
+          size: 42
+          permissions:
+            owner: root
+            group: root
+            mode: "600"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+enforcePermissions: true

@@ -1,0 +1,6 @@
+- id: flag-crypto
+  name: "Crypto Flag"
+  value: "CA{symm3tr1c_and_4symm3tr1c}"
+  type: user
+  points: 30
+  location: "Decoded from /home/crypto/flag.enc"

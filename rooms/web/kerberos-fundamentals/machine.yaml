@@ -1,0 +1,120 @@
+id: "machine-auth01"
+name: "Kerberos Fundamentals Lab"
+hostname: auth01
+os: windows
+interfaces:
+  - name: Ethernet0
+    ip: "10.10.40.13"
+    netmask: "255.255.255.0"
+ports:
+  - number: 88
+    protocol: tcp
+    state: open
+    service: kerberos
+    version: "Kerberos 5"
+  - number: 389
+    protocol: tcp
+    state: open
+    service: ldap
+  - number: 445
+    protocol: tcp
+    state: open
+    service: "microsoft-ds"
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: Users
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: "Domain Users"
+          mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              owner: analyst
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "krb-notes.txt"
+                  content: "Kerberos: a user requests a Ticket-Granting Ticket (TGT) from the Authentication Server, then exchanges it for a service ticket from the Ticket-Granting Service. kinit principal requests a TGT (prompts for the password); klist shows your cache. The service ticket proves who you are.\n"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+                - type: file
+                  name: "flag.txt"
+                  content: "Tickets are the currency of the domain.\nCA{kerberos_basic}"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/analyst"
+    shell: cmd
+    password: "Analyst123!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: corpadmin
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/corpadmin"
+    shell: cmd
+    password: "C0rp_Adm1n!"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+    environment: {}
+databases: []
+firewallRules: []
+dns:
+  - hostname: auth01
+    ip: "10.10.40.13"
+    recordType: A
+  - hostname: dc01
+    ip: "10.10.40.10"
+    recordType: A
+environment:
+  PATH: "C:\\Windows\\System32;C:\\Windows"
+installedApps:
+  - "openssh-server"
+  - vim
+enforcePermissions: false
+domain:
+  fqdn: "ad.shieldcorp.local"
+  netbios: SHIELDCORP
+  realm: "AD.SHIELDCORP.LOCAL"
+  dnsServers:
+    - "10.10.40.10"
+    - "10.10.40.11"
+  domainController: "10.10.40.10"
+  forestLevel: "Windows Server 2016"
+  functionalLevel: "Windows Server 2016"
+ldapEntries: []
+smbShares:
+  - name: SecretVault
+    host: auth01
+    access:
+      - protected
+    files:
+      - name: "vault-seal.txt"
+        content: "The seal opens only with a valid ticket.\nCA{kerberos_vault}"
+kerberos:
+  realm: "AD.SHIELDCORP.LOCAL"
+  kdc: dc01
+  ticketLifetime: "8h"

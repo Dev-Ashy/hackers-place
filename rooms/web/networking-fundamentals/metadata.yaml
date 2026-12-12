@@ -1,0 +1,24 @@
+id: room-networking-fundamentals
+name: "Networking Fundamentals"
+slug: networking-fundamentals
+description: "Understand the invisible layer that connects everything: the network. Learn the OSI model, IP addressing, TCP/UDP, ports, and DNS while inspecting a network server's configuration and reference material."
+difficulty: easy
+category: networking
+tags:
+  - networking
+  - osi-model
+  - tcp-ip
+  - ports
+  - dns
+  - security-plus
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Basic Linux command line"
+learningOutcomes:
+  - "Describe the OSI model and where security controls operate"
+  - "Explain IP addressing and how TCP and UDP differ"
+  - "Understand ports and how they map to network services"
+  - "Explain how DNS translates names to IP addresses"

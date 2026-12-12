@@ -1,0 +1,21 @@
+- id: hardcoded-creds
+  name: "Hardcoded Credentials in Notes"
+  description: "The admin password is stored in plaintext in a developer note, allowing horizontal-to-vertical escalation."
+  severity: high
+  category: credential-leak
+  location: "/home/dev/creds.txt"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read the note, then su admin with the discovered password."
+  flagId: flag-users-admin
+
+- id: group-readable-secret
+  name: "Group-Readable Deployment Data"
+  description: "A deployment manifest containing a flag is group-readable by developers."
+  severity: medium
+  category: misconfiguration
+  location: "/opt/deployments/version.txt"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read it as a developers-group member."
+  flagId: flag-users-group

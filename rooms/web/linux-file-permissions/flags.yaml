@@ -1,0 +1,13 @@
+- id: flag-perms-group
+  name: "Group Read Flag"
+  value: "CA{gr0up_r34d_fl4g}"
+  type: user
+  points: 40
+  location: "/opt/shared/team-project.txt"
+
+- id: flag-perms-other
+  name: "World Read Flag"
+  value: "CA{w0rld_r34d_fl4g}"
+  type: user
+  points: 25
+  location: "/home/alice/shared.txt"

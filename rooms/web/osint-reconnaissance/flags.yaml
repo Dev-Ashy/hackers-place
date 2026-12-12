@@ -1,0 +1,6 @@
+- id: flag-osint
+  name: "OSINT Flag"
+  value: "CA{0s1nt_1s_th3_f1rst_ph4s3}"
+  type: user
+  points: 35
+  location: "/home/recon/flag.txt"

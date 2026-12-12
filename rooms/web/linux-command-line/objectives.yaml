@@ -1,0 +1,55 @@
+- id: obj-whoami
+  title: "Verify your user"
+  description: "Confirm which user you are logged in as."
+  type: command-executed
+  target: "whoami"
+  points: 10
+  order: 1
+
+- id: obj-pwd
+  title: "Know where you are"
+  description: "Print your current working directory."
+  type: command-executed
+  target: "pwd"
+  points: 10
+  order: 2
+
+- id: obj-ls
+  title: "List your home directory"
+  description: "List all files in your home directory, including hidden ones, with details."
+  type: command-executed
+  target: "ls -la /home/operator"
+  points: 15
+  order: 3
+
+- id: obj-grep
+  title: "Search the application log"
+  description: "Use grep to find every WARNING line in the application log."
+  type: command-executed
+  target: "grep WARNING /var/log/app.log"
+  points: 20
+  order: 4
+
+- id: obj-find
+  title: "Locate the configuration file"
+  description: "Use find to search the whole filesystem for a file named config.ini."
+  type: command-executed
+  target: "find / -name config.ini"
+  points: 15
+  order: 5
+
+- id: obj-flag-config
+  title: "Capture the config flag"
+  description: "Read the configuration file and capture the flag hidden inside."
+  type: flag-captured
+  target: flag-config
+  points: 15
+  order: 6
+
+- id: obj-flag-home
+  title: "Capture the home flag"
+  description: "Read the flag file in your home directory."
+  type: flag-captured
+  target: flag-home
+  points: 15
+  order: 7

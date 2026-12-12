@@ -1,0 +1,33 @@
+- objectiveId: obj-nmap
+  hints:
+    - "Try running nmap with default settings against the target IP."
+    - "Use: nmap 10.10.10.10 — this will scan the most common ports."
+  cost: 5
+
+- objectiveId: obj-curl-home
+  hints:
+    - "Use curl to fetch the web page: curl http://10.10.10.10/"
+    - "Look for links in the HTML response — there should be a login page."
+  cost: 5
+
+- objectiveId: obj-curl-login
+  hints:
+    - "Try: curl http://10.10.10.10/login"
+    - "Look at the form action and input field names in the HTML."
+  cost: 5
+
+- objectiveId: obj-sqli-login
+  hints:
+    - "Try entering a single quote (') in the username field."
+    - "SQL injection works by breaking out of the string context."
+    - "Classic bypass: username = ' OR '1'='1' -- and any password."
+    - "The '--' comments out the rest of the SQL query."
+    - "The payload is: ' OR '1'='1' --"
+  cost: 10
+
+- objectiveId: obj-flag
+  hints:
+    - "After login, the server should show you the admin's home directory."
+    - "Look for a file called flag.txt."
+    - "Use: cat /home/admin/flag.txt"
+  cost: 5

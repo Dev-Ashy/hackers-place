@@ -1,0 +1,8 @@
+hostname: 10.10.20.12
+port: 80
+template: vuln-authz
+templateConfig:
+  appName: "Employee Portal"
+  flagIdor: "CA{1d0r_br0k3n_acc3ss_ctrl}"
+  flagAdmin: "CA{v3rt1c4l_pr1v_3sc4lat10n}"
+  database: webapp

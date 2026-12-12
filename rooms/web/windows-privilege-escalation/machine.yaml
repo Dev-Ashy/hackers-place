@@ -1,0 +1,146 @@
+id: machine-WINLAB4
+name: "Windows Privilege Escalation Lab"
+hostname: WINLAB4
+os: windows
+interfaces:
+  - name: eth0
+    ip: 10.10.30.19
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: bob
+    uid: 1003
+    gid: 1003
+    homeDirectory: /Users/bob
+    shell: cmd.exe
+    password: "bob123"
+    isSudo: false
+    groups:
+      - Users
+    environment: {}
+  - username: Administrator
+    uid: 500
+    gid: 500
+    homeDirectory: /Users/Administrator
+    shell: cmd.exe
+    password: "P@ssw0rd_Adm1n"
+    isSudo: true
+    groups:
+      - Administrators
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: Users
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: bob
+          permissions:
+            owner: bob
+            group: Users
+            mode: "755"
+          children:
+            - type: directory
+              name: scripts
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: backup.cmd
+                  content: "@echo off\nset ADMIN_PASSWORD=P@ssw0rd_Adm1n\nnet use Z: \\\\file\\share /user:Administrator %ADMIN_PASSWORD%\necho backup complete"
+                  size: 125
+                  permissions:
+                    owner: bob
+                    group: Users
+                    mode: "644"
+            - type: directory
+              name: Documents
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: todo.txt
+                  content: "Clean up the backup script — it still contains the admin password."
+                  size: 66
+                  permissions:
+                    owner: bob
+                    group: Users
+                    mode: "644"
+        - type: directory
+          name: Administrator
+          permissions:
+            owner: Administrator
+            group: Administrators
+            mode: "700"
+          children:
+            - type: directory
+              name: Desktop
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: flag.txt
+                  content: "Welcome, Administrator.\nCA{w1nd0ws_pr1v3sc_0wn3d}"
+                  size: 49
+                  permissions:
+                    owner: Administrator
+                    group: Administrators
+                    mode: "600"
+    - type: directory
+      name: Windows
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: Temp
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: install.log
+              content: "2019-11-02 install of backup scripts completed."
+              size: 47
+              permissions:
+                owner: SYSTEM
+                group: SYSTEM
+                mode: "666"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+enforcePermissions: true

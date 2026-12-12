@@ -1,0 +1,20 @@
+- id: obj-log-auth
+  title: "Review authentication logs"
+  description: "Read /var/log/auth.log and identify the failed logins."
+  type: command-executed
+  target: "cat /var/log/auth.log"
+  points: 20
+
+- id: obj-log-access
+  title: "Review the web log"
+  description: "Read the web access log."
+  type: command-executed
+  target: "cat /var/log/web-access.log"
+  points: 15
+
+- id: obj-log-flag
+  title: "Record your finding"
+  description: "Read the analyst flag."
+  type: command-executed
+  target: "cat /home/analyst/flag.txt"
+  points: 25

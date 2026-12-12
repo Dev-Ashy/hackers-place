@@ -1,0 +1,39 @@
+- id: obj-find
+  title: "Find setuid binaries"
+  description: "Search the system for files with the setuid bit set."
+  type: command-executed
+  target: "find / -perm -4000"
+  points: 30
+  order: 1
+
+- id: obj-ls
+  title: "Confirm the suid bit"
+  description: "List the helper binary and inspect its permission string."
+  type: command-executed
+  target: "ls -la /usr/bin/secret_admin_tool"
+  points: 25
+  order: 2
+
+- id: obj-denied
+  title: "Try to read the root flag"
+  description: "Attempt to read /root/flag.txt as a normal user."
+  type: command-executed
+  target: "cat /root/flag.txt"
+  points: 15
+  order: 3
+
+- id: obj-exec
+  title: "Run the setuid binary"
+  description: "Execute the setuid tool and watch it run with root privileges."
+  type: flag-captured
+  target: "flag-suid-root"
+  points: 50
+  order: 4
+
+- id: obj-summary
+  title: "Identify the misconfiguration"
+  description: "Understand that the tool reads root-only data, which is the vulnerability."
+  type: command-executed
+  target: "cat /home/kyle/note.txt"
+  points: 30
+  order: 5

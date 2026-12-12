@@ -1,0 +1,19 @@
+id: room-domain-enumeration-challenge
+name: "Domain Enumeration Challenge"
+slug: domain-enumeration-challenge
+description: "A guided domain assessment. Enumerate the directory, map users and groups, examine shares, and pivot from a regular user to a backup account to reach the admin flag."
+difficulty: hard
+category: windows
+estimatedMinutes: 45
+points: 290
+author: "Cyber Arena"
+requiredSkills:
+  - "LDAP"
+  - "SMB"
+  - "Kerberos"
+  - "Pivoting"
+learningOutcomes:
+  - "Chain LDAP, SMB, and Kerberos enumeration"
+  - "Triangulate an account from multiple sources"
+  - "Pivot between accounts with new credentials"
+  - "Synthesize a full domain picture"

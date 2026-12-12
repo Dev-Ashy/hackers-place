@@ -1,0 +1,20 @@
+allowed:
+  - whoami
+  - dir
+  - type
+  - ver
+  - systeminfo
+  - net
+  - sc
+  - icacls
+  - tasklist
+  - hostname
+  - ipconfig
+  - su
+  - echo
+  - clear
+  - help
+restricted:
+  - taskkill
+  - format
+  - diskpart

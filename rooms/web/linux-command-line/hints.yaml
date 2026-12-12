@@ -1,0 +1,39 @@
+- objectiveId: obj-whoami
+  hints:
+    - "Run: whoami — it prints the current user's name."
+  cost: 3
+
+- objectiveId: obj-pwd
+  hints:
+    - "Run: pwd — it prints the current working directory."
+  cost: 3
+
+- objectiveId: obj-ls
+  hints:
+    - "Run: ls -la /home/operator"
+    - "-l means long format, -a means include hidden files."
+  cost: 3
+
+- objectiveId: obj-grep
+  hints:
+    - "grep takes a pattern and a file: grep WARNING /var/log/app.log"
+    - "grep prints every line that contains the pattern."
+  cost: 5
+
+- objectiveId: obj-find
+  hints:
+    - "find searches by name: find / -name config.ini"
+    - "The -name flag uses patterns like *.ini"
+  cost: 5
+
+- objectiveId: obj-flag-config
+  hints:
+    - "Once you find config.ini, read it with cat."
+    - "Try: cat /etc/shieldcorp/config.ini"
+  cost: 5
+
+- objectiveId: obj-flag-home
+  hints:
+    - "There is a flag.txt in your home directory."
+    - "Use: cat /home/operator/flag.txt"
+  cost: 5

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" aria-hidden="true">
+  <!-- Stylized F-Society-inspired mask (original rendering). -->
+  <defs>
+    <linearGradient id="faceShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f4f6"/>
+      <stop offset="1" stop-color="#d9d9e0"/>
+    </linearGradient>
+    <radialGradient id="lensGlow" cx="0.4" cy="0.35" r="1">
+      <stop offset="0" stop-color="#4a0d16"/>
+      <stop offset="1" stop-color="#0c0507"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Top hat -->
+  <g>
+    <rect x="196" y="96" width="120" height="150" rx="6" fill="#111114"/>
+    <rect x="196" y="96" width="120" height="150" rx="6" fill="url(#faceShade)" opacity="0.06"/>
+    <rect x="186" y="238" width="140" height="30" rx="4" fill="#161619"/>
+    <rect x="186" y="238" width="140" height="14" rx="4" fill="#c41e3a"/>
+  </g>
+
+  <!-- Face -->
+  <path d="M256 210
+           C 150 210 112 262 112 330
+           C 112 400 168 452 256 452
+           C 344 452 400 400 400 330
+           C 400 262 362 210 256 210 Z"
+        fill="url(#faceShade)"/>
+
+  <!-- Lens bar (sunglasses frame) -->
+  <path d="M122 300 Q 190 272 256 300 Q 322 272 390 300 L 386 356 Q 322 330 256 356 Q 190 330 122 356 Z"
+        fill="#0d0507"/>
+
+  <!-- Lenses -->
+  <circle cx="192" cy="330" r="44" fill="url(#lensGlow)" stroke="#1c0c10" stroke-width="4"/>
+  <circle cx="320" cy="330" r="44" fill="url(#lensGlow)" stroke="#1c0c10" stroke-width="4"/>
+  <!-- Lens glints -->
+  <circle cx="182" cy="316" r="7" fill="#ffffff" opacity="0.55"/>
+  <circle cx="310" cy="316" r="7" fill="#ffffff" opacity="0.55"/>
+
+  <!-- Handlebar mustache -->
+  <path d="M178 408
+           Q 150 386 128 398
+           Q 142 402 146 414
+           Q 128 406 120 424
+           Q 150 410 176 420
+           Q 190 400 256 402
+           Q 322 400 336 420
+           Q 362 410 392 424
+           Q 384 406 366 414
+           Q 370 402 384 398
+           Q 362 386 334 408
+           Q 302 396 256 398
+           Q 210 396 178 408 Z"
+        fill="#17171c"/>
+
+  <!-- Chin highlight -->
+  <ellipse cx="256" cy="428" rx="56" ry="12" fill="#ffffff" opacity="0.10"/>
+</svg>

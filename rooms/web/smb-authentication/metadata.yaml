@@ -1,0 +1,18 @@
+id: room-smb-authentication
+name: "SMB Authentication & Shares"
+slug: smb-authentication
+description: "SMB shares are the lifeblood of corporate file sharing — and a goldmine when misconfigured. Enumerate shares, connect as a user, download restricted files, and hunt for the admin share."
+difficulty: medium
+category: windows
+estimatedMinutes: 40
+points: 180
+author: "Cyber Arena"
+requiredSkills:
+  - "SMB"
+  - "Share Enumeration"
+  - "Access Controls"
+learningOutcomes:
+  - "Enumerate SMB shares with smbclient and smbmap"
+  - "Authenticate to shares as a domain user"
+  - "Understand access-control restrictions on shares"
+  - "Use privileged credentials to read protected shares"

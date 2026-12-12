@@ -1,0 +1,22 @@
+id: room-sql-injection-basics
+name: "SQL Injection (Basic)"
+slug: sql-injection-basics
+description: "The classic web bug. A login form builds its SQL query by concatenating your input, letting you comment out the password check and log in as the first user in the database."
+difficulty: medium
+category: web
+tags:
+  - web
+  - sqli
+  - injection
+  - database
+  - owasp
+estimatedMinutes: 45
+points: 140
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain how string concatenation creates SQL injection"
+  - "Break an authentication query with an OR payload"
+  - "Understand comment syntax to neutralize the rest of the query"
+  - "Describe parameterized queries as the fix"

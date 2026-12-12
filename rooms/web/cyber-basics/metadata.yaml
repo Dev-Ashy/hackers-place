@@ -1,0 +1,22 @@
+id: room-cyber-basics
+name: "Cyber Security Basics"
+slug: cyber-basics
+description: "Your first day as a ShieldCorp security analyst. Learn the CIA triad, threat actors, security domains, and how incidents are categorized while reading your onboarding briefings on a training workstation."
+difficulty: easy
+category: fundamentals
+tags:
+  - cia-triad
+  - security-fundamentals
+  - threat-actors
+  - security-plus
+  - onboarding
+estimatedMinutes: 30
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain the CIA triad and why it drives security decisions"
+  - "Identify common threat actor types and their motivations"
+  - "Recognize the main security domains found in the Security+ framework"
+  - "Navigate a Linux filesystem to locate documentation and flags"

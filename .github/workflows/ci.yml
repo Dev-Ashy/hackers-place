@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Test & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (npm)
+        run: npm ci
+
+      - name: Install web-app dependencies (optional bun)
+        run: bun install --cwd packages/web-app || echo "bun not available, using npm"
+
+      - name: Typecheck all
+        run: npm run typecheck:all
+
+      - name: Test all packages
+        run: npm run test:all
+
+      - name: Run persistence audit
+        run: npm run test:persistence

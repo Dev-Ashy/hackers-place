@@ -1,0 +1,24 @@
+id: room-network-discovery
+name: "Network Discovery"
+slug: network-discovery
+description: "Take the first active step in any engagement: discover what is on the network. Learn host discovery, ICMP, ARP, and how to map a network before scanning it."
+difficulty: easy
+category: networking
+tags:
+  - network-discovery
+  - host-discovery
+  - icmp
+  - arp
+  - ping-sweep
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Networking fundamentals"
+  - "Basic Linux command line"
+learningOutcomes:
+  - "Explain the difference between passive and active reconnaissance"
+  - "Describe ICMP and ARP and how they help discovery"
+  - "Understand ping sweeps and host discovery techniques"
+  - "Read a network map and identify interesting hosts"

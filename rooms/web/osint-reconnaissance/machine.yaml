@@ -1,0 +1,89 @@
+id: machine-osint-reconnaissance
+name: "OSINT Lab"
+hostname: osint-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.70
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: recon
+    uid: 1006
+    gid: 1006
+    homeDirectory: /home/recon
+    shell: /bin/bash
+    password: "R3c0n_0per4t0r"
+    isSudo: false
+    groups:
+      - analysts
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: recon
+          children:
+            - type: file
+              name: methodology.txt
+              content: "OSINT METHODOLOGY\n\nPassive reconnaissance = gathering information about a target\nWITHOUT interacting directly with it.\n\n1. DEFINE the target - organization, domain, key people\n2. COLLECT public data - websites, search engines, registries\n3. CORRELATE - join pieces into a picture of the target\n4. DOCUMENT - save evidence for the report\n\nAlways operate within legal boundaries. Only collect what is\npublicly available, and know the rules of engagement for the\ntest you are allowed to run."
+                  size: 400
+                  modifiedAt: "2024-02-12T09:00:00Z"
+                  permissions:
+                    owner: recon
+                    group: analysts
+                    mode: "644"
+            - type: file
+              name: dork-cheatsheet.txt
+              content: "GOOGLE DORK CHEATSHEET\n\nDorks are search operators that narrow results:\n\n  site:target.com          - only that domain\n  inurl:admin               - URLs containing 'admin'\n  intitle:\"index of\"       - open directory listings\n  filetype:pdf              - only PDF files\n  ext:sql                   - SQL files\n  \"@shieldcorp.com\"        - exact match emails\n  intext:password           - pages containing 'password'\n  inurl:php?type=           - parameters in the URL\n\nCombo example:\n  site:shieldcorp.com inurl:admin\n\nThese same operators work in the search tool you will use.\nThe goal is exposure discovery: public info a company forgot."
+                  size: 430
+                  modifiedAt: "2024-02-12T09:00:00Z"
+                  permissions:
+                    owner: recon
+                    group: analysts
+                    mode: "644"
+            - type: file
+              name: sample-results.txt
+              content: "Paste-dump search results for 'shieldcorp':\n\n[1] https://forum.example/thread/4421  dev.erik@shieldcorp.com\n[2] https://paste.example/raw/8aF2  alice.chen@shieldcorp.com\n[3] https://docs.example/design.pdf  project: VPN migration\n[4] https://intranet.example/login  (redirect: no index)\n[5] https://blog.example/post/117     backup2019.zip mentioned\n\nUsernames that look like corporate emails are a goldmine\nfor credential-stuffing later. Document everything."
+                  size: 420
+                  modifiedAt: "2024-02-12T09:00:00Z"
+                  permissions:
+                    owner: recon
+                    group: analysts
+                    mode: "644"
+            - type: file
+              name: flag.txt
+              content: "CA{0s1nt_1s_th3_f1rst_ph4s3}"
+              size: 29
+              modifiedAt: "2024-02-12T09:00:00Z"
+              permissions:
+                owner: recon
+                group: analysts
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server

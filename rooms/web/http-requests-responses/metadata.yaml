@@ -1,0 +1,23 @@
+id: room-http-requests-responses
+name: "HTTP Requests & Responses"
+slug: http-requests-responses
+description: "HTTP is the vocabulary of the web. Learn every request method, status code, header, and redirect while probing a purposely verbose web server."
+difficulty: easy
+category: web
+tags:
+  - web
+  - http
+  - requests
+  - status-codes
+  - headers
+  - owasp
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Send requests with different HTTP methods"
+  - "Interpret HTTP status codes"
+  - "Read and send request headers"
+  - "Follow and reason about redirects"

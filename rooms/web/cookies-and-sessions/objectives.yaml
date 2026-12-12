@@ -1,0 +1,23 @@
+- id: obj-login
+  title: "Log in and capture your session"
+  description: "Log in as the admin user and watch the server set a session cookie."
+  type: command-executed
+  target: 10.10.20.11/login
+  points: 30
+  order: 1
+
+- id: obj-profile
+  title: "Replay your session cookie"
+  description: "Present the session cookie to /profile so the server recognizes you."
+  type: command-executed
+  target: curl -b "session=sess_admin" http://10.10.20.11/profile
+  points: 30
+  order: 2
+
+- id: obj-admin
+  title: "Reach the admin panel"
+  description: "Use the admin session to access a protected area."
+  type: flag-captured
+  target: flag-session
+  points: 60
+  order: 3

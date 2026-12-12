@@ -1,0 +1,23 @@
+- id: obj-enum
+  title: "Enumerate the box"
+  description: "Search the filesystem for flag files to map the target."
+  type: command-executed
+  target: "find / -name flag.txt"
+  points: 30
+  order: 1
+
+- id: obj-user
+  title: "Capture the web-user flag"
+  description: "Read the flag readable by the www-data group."
+  type: flag-captured
+  target: "flag-privesc-user"
+  points: 70
+  order: 2
+
+- id: obj-sudo
+  title: "Abuse the sudo misconfiguration"
+  description: "Use sudo to run a command as root and read the root flag."
+  type: flag-captured
+  target: "flag-privesc-root"
+  points: 120
+  order: 3

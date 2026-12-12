@@ -1,0 +1,6 @@
+- id: flag-netdisc
+  name: "Discovery Flag"
+  value: "CA{d1sc0v3r_t0_kn0w_th3_n3t}"
+  type: user
+  points: 15
+  location: "/etc/netdisc/flag.txt"

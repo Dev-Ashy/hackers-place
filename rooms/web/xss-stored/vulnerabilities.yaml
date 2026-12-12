@@ -1,0 +1,10 @@
+- id: xss-stored
+  name: "Stored Cross-Site Scripting"
+  description: "Guestbook comments are stored and later rendered unescaped on the admin review page, so a script payload persists and executes for the admin."
+  severity: high
+  category: xss
+  location: "/guestbook"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Post a comment containing <script>, then visit /admin to capture the flag."
+  flagId: flag-xss-stored

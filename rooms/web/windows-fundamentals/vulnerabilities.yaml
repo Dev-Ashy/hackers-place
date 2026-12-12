@@ -1,0 +1,10 @@
+- id: n/a
+  name: "N/A"
+  description: "Fundamentals room — no intentional vulnerability."
+  severity: low
+  category: informational
+  location: "whole machine"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Explore the machine and capture the flag."
+  flagId: flag-win-fund

@@ -1,0 +1,31 @@
+- id: obj-encode
+  title: "Encode with base64"
+  description: "Encode the sample file with base64."
+  type: command-executed
+  target: "base64 /home/crypto/encoded.txt"
+  points: 20
+  order: 1
+
+- id: obj-decode
+  title: "Decode the flag"
+  description: "Decode the flag file to reveal its plaintext."
+  type: flag-captured
+  target: flag-crypto
+  points: 30
+  order: 2
+
+- id: obj-crypto-basics
+  title: "Read the crypto concepts"
+  description: "Read about symmetric and asymmetric encryption."
+  type: command-executed
+  target: "cat /home/crypto/docs/crypto-basics.txt"
+  points: 25
+  order: 3
+
+- id: obj-tls
+  title: "Understand TLS"
+  description: "Read how TLS secures HTTPS connections."
+  type: command-executed
+  target: "cat /home/crypto/docs/tls.txt"
+  points: 25
+  order: 4

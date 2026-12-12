@@ -1,0 +1,13 @@
+- id: flag-config
+  name: "Config Flag"
+  value: "CA{f1nd_y0ur_w4y_ar0und}"
+  type: user
+  points: 15
+  location: "Embedded in /etc/shieldcorp/config.ini"
+
+- id: flag-home
+  name: "Home Flag"
+  value: "CA{l1nux_f1l3syst3m_expl0rer}"
+  type: user
+  points: 15
+  location: "/home/operator/flag.txt"

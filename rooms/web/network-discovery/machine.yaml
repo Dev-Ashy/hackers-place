@@ -1,0 +1,124 @@
+id: machine-network-discovery
+name: "Discovery Lab"
+hostname: netdisc-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.80
+    netmask: 255.255.255.0
+  - name: lo
+    ip: 127.0.0.1
+    netmask: 255.0.0.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 443
+    protocol: tcp
+    state: open
+    service: https
+    version: "nginx 1.18"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: scout
+    uid: 1007
+    gid: 1007
+    homeDirectory: /home/scout
+    shell: /bin/bash
+    password: "Sc0ut_M@pp3r"
+    isSudo: false
+    groups:
+      - scouts
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: scout
+          children:
+            - type: file
+              name: README.txt
+              content: "Discovery reference docs are in /etc/netdisc/.\nThis lab host is 10.10.10.80 on the 10.10.10.0/24 network."
+              size: 97
+              modifiedAt: "2024-02-15T09:00:00Z"
+              permissions:
+                owner: scout
+                group: scouts
+                mode: "644"
+    - type: directory
+      name: etc
+      children:
+        - type: file
+          name: hosts
+          content: "127.0.0.1   localhost\n10.10.10.80 netdisc-lab\n10.10.10.81 web-srv\n10.10.10.82 db-srv\n10.10.10.83 mail-srv\n10.10.10.84 nas-srv"
+          size: 129
+          modifiedAt: "2024-02-15T09:00:00Z"
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+        - type: directory
+          name: netdisc
+          children:
+            - type: file
+              name: discovery-techniques.txt
+              content: "HOST DISCOVERY TECHNIQUES\n\nAfter OSINT, the first ACTIVE step is finding live hosts.\n\n1. PING SWEEP - send ICMP echo requests to every address\n   in a subnet and note who answers.\n   Example: for 1..254, ping 10.10.10.$i\n\n2. ARP SCANS - ask the local network 'who has 10.10.10.x?'\n   Fast and reliable on the local subnet (tools like arp-scan).\n\n3. PORT PROBES - send a TCP packet to a common port; a reply\n   means a host is alive even if it blocks ICMP.\n   (Tools like nmap -sn and masscan do this.)\n\nRule of thumb: hosts may block ping, so combine techniques."
+              size: 470
+              modifiedAt: "2024-02-15T09:00:00Z"
+              permissions:
+                owner: scout
+                group: scouts
+                mode: "644"
+            - type: file
+              name: icmp-arp.txt
+              content: "ICMP & ARP\n\nICMP (Internet Control Message Protocol) is used for diagnostics:\n  - echo request / reply  -> the classic 'ping'\n  - TTL exceeded          -> how traceroute maps hops\n  - destination unreachable -> host or port down\n\nARP (Address Resolution Protocol) maps IP to MAC on the local\nnetwork by broadcasting 'who has <IP>?'\n\n  IP 10.10.10.82  -->  MAC 08:00:27:4b:1c:2d\n\nThe ARP cache (see `ip neigh`) lists neighbors you already spoke to.\n\nSecurity angle: ARP has no authentication, so it can be spoofed.\nThat is the basis of man-in-the-middle attacks you will meet later."
+              size: 480
+              modifiedAt: "2024-02-15T09:00:00Z"
+              permissions:
+                owner: scout
+                group: scouts
+                mode: "644"
+            - type: file
+              name: network-map.txt
+              content: "10.10.10.0/24 - SHIELDCORP TRAINING NETWORK\n\n.80  netdisc-lab   (this host, SSH + HTTPS)\n.81  web-srv       (Apache, likely interesting)\n.82  db-srv        (MySQL, high value)\n.83  mail-srv      (SMTP + IMAP)\n.84  nas-srv       (file shares)\n.85  firewall      (management interface)\n\nHigh-value targets: .82 (database) and .85 (firewall)."
+              size: 280
+              modifiedAt: "2024-02-15T09:00:00Z"
+              permissions:
+                owner: scout
+                group: scouts
+                mode: "644"
+            - type: file
+              name: flag.txt
+              content: "CA{d1sc0v3r_t0_kn0w_th3_n3t}"
+              size: 29
+              modifiedAt: "2024-02-15T09:00:00Z"
+              permissions:
+                owner: scout
+                group: scouts
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - nginx
+  - iproute2

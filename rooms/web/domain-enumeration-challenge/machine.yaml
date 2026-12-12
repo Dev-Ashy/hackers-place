@@ -1,0 +1,180 @@
+id: "machine-ops01"
+name: "Domain Enumeration Challenge Lab"
+hostname: ops01
+os: windows
+interfaces:
+  - name: Ethernet0
+    ip: "10.10.40.14"
+    netmask: "255.255.255.0"
+ports:
+  - number: 445
+    protocol: tcp
+    state: open
+    service: "microsoft-ds"
+  - number: 389
+    protocol: tcp
+    state: open
+    service: ldap
+  - number: 88
+    protocol: tcp
+    state: open
+    service: kerberos
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: Users
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: ops
+          owner: ops
+          group: "Domain Users"
+          mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              owner: ops
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "domain-notes.txt"
+                  content: "Enumerate the domain: LDAP for names and groups, SMB for shares, Kerberos for tickets. The backup service account appears in both LDAP and the ops log.\n"
+                  owner: ops
+                  group: "Domain Users"
+                  mode: "644"
+            - type: directory
+              name: Desktop
+              owner: ops
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "flag.txt"
+                  content: "Domain enumeration complete.\nCA{domain_user}"
+                  owner: ops
+                  group: "Domain Users"
+                  mode: "644"
+users:
+  - username: ops
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/ops"
+    shell: cmd
+    password: "Ops2026!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: backup
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/backup"
+    shell: cmd
+    password: "b4ckup_Pw!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: corpadmin
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/corpadmin"
+    shell: cmd
+    password: "C0rp_Adm1n!"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+    environment: {}
+databases: []
+firewallRules: []
+dns:
+  - hostname: ops01
+    ip: "10.10.40.14"
+    recordType: A
+  - hostname: dc01
+    ip: "10.10.40.10"
+    recordType: A
+environment:
+  PATH: "C:\\Windows\\System32;C:\\Windows"
+installedApps:
+  - "openssh-server"
+  - vim
+enforcePermissions: false
+domain:
+  fqdn: "ad.shieldcorp.local"
+  netbios: SHIELDCORP
+  realm: "AD.SHIELDCORP.LOCAL"
+  dnsServers:
+    - "10.10.40.10"
+    - "10.10.40.11"
+  domainController: "10.10.40.10"
+  forestLevel: "Windows Server 2016"
+  functionalLevel: "Windows Server 2016"
+ldapEntries:
+  - dn: "CN=ops,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: ops
+      memberof: "CN=Domain Users,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+  - dn: "CN=backup,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: backup
+      description: "Nightly archive automation. Access to BackupStore."
+  - dn: "CN=corpadmin,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: corpadmin
+      memberof: "CN=Domain Admins,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+  - dn: "CN=Domain Admins,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - group
+    attributes:
+      cn: "Domain Admins"
+      member: "CN=corpadmin,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+smbShares:
+  - name: SharedOps
+    host: ops01
+    access:
+      - "Domain Users"
+    files:
+      - name: "ops-log.txt"
+        content: "Ops log. The backup service account (username backup) manages the nightly archive and can read the BackupStore.\n"
+  - name: BackupStore
+    host: ops01
+    access:
+      - backup
+    files:
+      - name: "backup.txt"
+        content: "Backup account secret: CA{domain_backup}"
+  - name: AdminsOnly
+    host: ops01
+    access:
+      - "Domain Admins"
+    files:
+      - name: "root.txt"
+        content: "Domain admin flag.\nCA{domain_root}"
+kerberos:
+  realm: "AD.SHIELDCORP.LOCAL"
+  kdc: dc01
+  ticketLifetime: "8h"

@@ -1,0 +1,9 @@
+- objectiveId: obj-smb-list
+  hints:
+    - "smbclient -L //10.10.40.12"
+  cost: 1
+
+- objectiveId: obj-smb-admin
+  hints:
+    - "The admin share is restricted to Domain Admins. Connect as corpadmin: smbclient //10.10.40.12/AdminShare -U corpadmin"
+  cost: 2

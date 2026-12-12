@@ -1,0 +1,22 @@
+id: room-file-upload-vulnerabilities
+name: "File Upload Vulnerabilities"
+slug: file-upload-vulnerabilities
+description: "The upload feature does not filter file types. Upload a PHP webshell, then call it with a command parameter to execute code on the server and read the flag."
+difficulty: medium
+category: web
+tags:
+  - web
+  - file-upload
+  - webshell
+  - rce
+  - owasp
+estimatedMinutes: 45
+points: 120
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Identify unrestricted file upload"
+  - "Upload a webshell payload"
+  - "Execute commands through the uploaded file"
+  - "Apply extension allowlists and content validation"

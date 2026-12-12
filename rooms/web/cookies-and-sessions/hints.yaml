@@ -1,0 +1,17 @@
+- objectiveId: obj-login
+  hints:
+    - "The admin password is in the database (admin / s3cur3_4dm1n_pw)."
+    - "curl -X POST -d \"username=admin&password=s3cur3_4dm1n_pw\" http://10.10.20.11/login"
+  cost: 3
+
+- objectiveId: obj-profile
+  hints:
+    - "The server told you your session id: sess_admin."
+    - "Replay it with: curl -b \"session=sess_admin\" http://10.10.20.11/profile"
+  cost: 3
+
+- objectiveId: obj-admin
+  hints:
+    - "The admin page requires an authenticated admin session."
+    - "Try: curl -b \"session=sess_admin\" http://10.10.20.11/admin"
+  cost: 4

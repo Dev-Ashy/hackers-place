@@ -1,0 +1,6 @@
+- id: flag-xss-refl
+  name: "Reflected XSS Flag"
+  value: "CA{r3fl3ct3d_xss_p0p}"
+  type: user
+  points: 80
+  location: "Returned by the search results page when a script payload executes"

@@ -1,0 +1,31 @@
+- id: obj-method
+  title: "Learn the OSINT process"
+  description: "Read the OSINT methodology document."
+  type: command-executed
+  target: "cat /home/recon/methodology.txt"
+  points: 20
+  order: 1
+
+- id: obj-dorks
+  title: "Study the dork cheatsheet"
+  description: "Read the Google dorking cheatsheet to learn search operators."
+  type: command-executed
+  target: "cat /home/recon/dork-cheatsheet.txt"
+  points: 20
+  order: 2
+
+- id: obj-grep
+  title: "Extract corporate emails"
+  description: "Search the sample results for all shieldcorp.com email addresses."
+  type: command-executed
+  target: "grep shieldcorp.com /home/recon/sample-results.txt"
+  points: 25
+  order: 3
+
+- id: obj-flag
+  title: "Capture the recon flag"
+  description: "Read the flag file in the recon home directory."
+  type: flag-captured
+  target: flag-osint
+  points: 35
+  order: 4

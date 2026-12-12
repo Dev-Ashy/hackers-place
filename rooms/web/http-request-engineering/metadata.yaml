@@ -1,0 +1,24 @@
+id: room-http-request-engineering
+name: "HTTP Request Engineering"
+slug: http-request-engineering
+description: "Take HTTP apart by hand. Learn request and response anatomy, methods, headers, and status codes by sending real requests to a small company website with curl."
+difficulty: easy
+category: web
+tags:
+  - http
+  - request-methods
+  - headers
+  - status-codes
+  - curl
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Basic Linux command line"
+  - "Basic networking concepts"
+learningOutcomes:
+  - "Read and write raw HTTP requests"
+  - "Explain the main HTTP methods and when each is used"
+  - "Interpret HTTP status codes and headers"
+  - "Use curl to make different kinds of requests"

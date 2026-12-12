@@ -1,0 +1,17 @@
+- objectiveId: obj-login
+  hints:
+    - "The docs say admin credentials were left at defaults."
+    - "admin / s3cur3_4dm1n_pw"
+  cost: 3
+
+- objectiveId: obj-idor
+  hints:
+    - "Profile pages use an id parameter: /profile?id=N."
+    - "Profile id=1 is the System Administrator."
+  cost: 4
+
+- objectiveId: obj-privesc
+  hints:
+    - "Your role is stored in the session."
+    - "Log in as admin, then GET /admin with the session cookie."
+  cost: 4

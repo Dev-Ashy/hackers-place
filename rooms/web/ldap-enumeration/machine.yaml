@@ -1,0 +1,190 @@
+id: "machine-dc01"
+name: "LDAP Enumeration Lab"
+hostname: dc01
+os: windows
+interfaces:
+  - name: Ethernet0
+    ip: "10.10.40.11"
+    netmask: "255.255.255.0"
+ports:
+  - number: 389
+    protocol: tcp
+    state: open
+    service: ldap
+    version: "389"
+  - number: 445
+    protocol: tcp
+    state: open
+    service: "microsoft-ds"
+  - number: 88
+    protocol: tcp
+    state: open
+    service: kerberos
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: Users
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: "Domain Users"
+          mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              owner: analyst
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "ldap-notes.txt"
+                  content: "LDAP organizes AD objects in a tree. Base DN example: dc=ad,dc=shieldcorp,dc=local. Filters like (objectClass=user), (sAMAccountName=*), (memberOf=CN=Domain Admins,...) select objects. Service accounts can hide clues in the description attribute.\n"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+                - type: file
+                  name: "flag.txt"
+                  content: "Directory spelunking pays.\nCA{ldap_enumeration}"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/analyst"
+    shell: cmd
+    password: "Analyst123!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: "svc-ldap"
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/svc-ldap"
+    shell: cmd
+    password: Ldap_Svc_2024
+    isSudo: false
+    groups:
+      - "Service Accounts"
+    environment: {}
+  - username: "db-svc"
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/db-svc"
+    shell: cmd
+    password: Db_2024
+    isSudo: false
+    groups:
+      - "Service Accounts"
+    environment: {}
+  - username: corpadmin
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/corpadmin"
+    shell: cmd
+    password: "C0rp_Adm1n!"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+    environment: {}
+  - username: webapp
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/webapp"
+    shell: cmd
+    password: Web_App_2024
+    isSudo: false
+    groups:
+      - "Service Accounts"
+    environment: {}
+databases: []
+firewallRules: []
+dns:
+  - hostname: dc01
+    ip: "10.10.40.11"
+    recordType: A
+  - hostname: "ad.shieldcorp.local"
+    ip: "10.10.40.11"
+    recordType: A
+environment:
+  PATH: "C:\\Windows\\System32;C:\\Windows"
+installedApps:
+  - "openssh-server"
+  - vim
+enforcePermissions: false
+domain:
+  fqdn: "ad.shieldcorp.local"
+  netbios: SHIELDCORP
+  realm: "AD.SHIELDCORP.LOCAL"
+  dnsServers:
+    - "10.10.40.10"
+    - "10.10.40.11"
+  domainController: "10.10.40.10"
+  forestLevel: "Windows Server 2016"
+  functionalLevel: "Windows Server 2016"
+ldapEntries:
+  - dn: "CN=analyst,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: analyst
+      memberof: "CN=Domain Users,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+  - dn: "CN=svc-ldap,OU=Service Accounts,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: "svc-ldap"
+      description: "Service account for directory sync. Backup secret: CA{ldap_service}"
+  - dn: "CN=db-svc,OU=Service Accounts,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: "db-svc"
+      description: "DB service. Secret in note: endpoint local:5432."
+  - dn: "CN=corpadmin,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - person
+      - user
+    attributes:
+      samaccountname: corpadmin
+      memberof: "CN=Domain Admins,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+      description: "Domain administrator. High privilege account."
+  - dn: "CN=Domain Admins,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - group
+    attributes:
+      cn: "Domain Admins"
+      member: "CN=corpadmin,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+  - dn: "CN=WebTeam,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+    objectClass:
+      - top
+      - group
+    attributes:
+      cn: WebTeam
+      member: "CN=analyst,CN=Users,DC=ad,DC=shieldcorp,DC=local"
+smbShares: []
+kerberos:
+  realm: "AD.SHIELDCORP.LOCAL"
+  kdc: dc01
+  ticketLifetime: "8h"

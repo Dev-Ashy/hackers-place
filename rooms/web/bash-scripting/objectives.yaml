@@ -1,0 +1,39 @@
+- id: obj-echo
+  title: "Print your first message"
+  description: "Use echo to print a greeting to the terminal."
+  type: command-executed
+  target: "echo \"Hello, Cyber Arena\""
+  points: 10
+  order: 1
+
+- id: obj-read-backup
+  title: "Analyze the backup script"
+  description: "Read backup.sh and identify its variables and loop."
+  type: command-executed
+  target: "cat /home/dev/scripts/backup.sh"
+  points: 25
+  order: 2
+
+- id: obj-read-usercheck
+  title: "Analyze the user check script"
+  description: "Read usercheck.sh and study its conditional logic."
+  type: command-executed
+  target: "cat /home/dev/scripts/usercheck.sh"
+  points: 20
+  order: 3
+
+- id: obj-read-risky
+  title: "Spot the dangerous pattern"
+  description: "Read risky.sh and understand why eval is dangerous."
+  type: command-executed
+  target: "cat /home/dev/scripts/risky.sh"
+  points: 20
+  order: 4
+
+- id: obj-flag
+  title: "Capture the scripting flag"
+  description: "Read the flag file in the scripts directory."
+  type: flag-captured
+  target: flag-bash
+  points: 25
+  order: 5

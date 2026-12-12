@@ -1,0 +1,29 @@
+- objectiveId: obj-sha256
+  hints:
+    - "Run: sha256sum /home/sec/integrity/data.txt"
+    - "The output is a 64-character hex digest — that is the hash."
+  cost: 3
+
+- objectiveId: obj-md5
+  hints:
+    - "Run: md5sum /home/sec/hash-demo/sample.txt"
+    - "MD5 is 32 hex characters — note it is shorter and weaker than SHA-256."
+  cost: 3
+
+- objectiveId: obj-hashing-doc
+  hints:
+    - "Docs are in /home/sec/docs/."
+    - "Use: cat /home/sec/docs/hashing.txt"
+  cost: 3
+
+- objectiveId: obj-password-doc
+  hints:
+    - "Use: cat /home/sec/docs/password-security.txt"
+    - "Look for the explanation of salts and rainbow tables."
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in the docs directory."
+    - "Use: cat /home/sec/docs/flag.txt"
+  cost: 5

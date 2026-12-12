@@ -1,0 +1,39 @@
+- id: obj-enum
+  title: "Enumerate services"
+  description: "List the services running on the machine."
+  type: command-executed
+  target: "sc query"
+  points: 20
+  order: 1
+
+- id: obj-qc
+  title: "Inspect the service path"
+  description: "Query the UpdateSvc configuration and read its binary path."
+  type: command-executed
+  target: "sc qc UpdateSvc"
+  points: 30
+  order: 2
+
+- id: obj-notes
+  title: "Read the service notes"
+  description: "Read the notes left for the service account."
+  type: command-executed
+  target: "type /Users/svc_acc/Documents/notes.txt"
+  points: 15
+  order: 3
+
+- id: obj-plant
+  title: "Plant the payload"
+  description: "Create a file the unquoted path will execute at C:\\Program.exe."
+  type: command-executed
+  target: "/Program.exe"
+  points: 30
+  order: 4
+
+- id: obj-start
+  title: "Restart the service"
+  description: "Restart UpdateSvc so it runs your planted binary as SYSTEM."
+  type: flag-captured
+  target: "flag-system"
+  points: 55
+  order: 5

@@ -1,0 +1,6 @@
+- id: flag-web
+  name: "Web App Flag"
+  value: "CA{b3h1nd_th3_s3rv3r}"
+  type: user
+  points: 20
+  location: "/etc/webapps/docs/flag.txt"

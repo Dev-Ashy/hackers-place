@@ -1,0 +1,22 @@
+id: room-windows-permissions
+name: "Windows Permissions"
+slug: windows-permissions
+description: "Windows protects files with ACLs, not simple rwx bits. Inspect ACLs with icacls, find a file your user can't read, grant yourself access, and grab the flag."
+difficulty: medium
+category: windows
+tags:
+  - windows
+  - permissions
+  - acls
+  - icacls
+estimatedMinutes: 45
+points: 140
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Windows Fundamentals"
+learningOutcomes:
+  - "Read an NTFS ACL with icacls"
+  - "Identify why access is denied"
+  - "Modify an ACL with icacls /grant"
+  - "Apply the principle of least privilege to shares"

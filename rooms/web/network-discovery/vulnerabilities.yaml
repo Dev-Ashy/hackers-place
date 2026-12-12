@@ -1,0 +1,10 @@
+- id: host-list-disclosed
+  name: "Host Inventory Disclosed"
+  description: "The network hosts file and a training network map expose the full host inventory (web, database, mail, NAS, firewall) and highlight high-value targets."
+  severity: medium
+  category: information-disclosure
+  location: "/etc/hosts, /etc/netdisc/network-map.txt"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read the host inventory to prioritize targets for later phases."
+  flagId: ""

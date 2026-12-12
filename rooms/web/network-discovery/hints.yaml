@@ -1,0 +1,32 @@
+- objectiveId: obj-ip
+  hints:
+    - "Run: ip addr — it shows all interfaces with their addresses."
+  cost: 3
+
+- objectiveId: obj-techniques
+  hints:
+    - "Docs are in /etc/netdisc/."
+    - "Use: cat /etc/netdisc/discovery-techniques.txt"
+  cost: 3
+
+- objectiveId: obj-icmp
+  hints:
+    - "Use: cat /etc/netdisc/icmp-arp.txt"
+  cost: 3
+
+- objectiveId: obj-hosts
+  hints:
+    - "Use: cat /etc/hosts"
+    - "The hosts file maps names to IPs on this box."
+  cost: 3
+
+- objectiveId: obj-map
+  hints:
+    - "Use: cat /etc/netdisc/network-map.txt"
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in the netdisc directory."
+    - "Use: cat /etc/netdisc/flag.txt"
+  cost: 5

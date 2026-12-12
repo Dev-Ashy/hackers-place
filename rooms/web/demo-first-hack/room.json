@@ -1,0 +1,252 @@
+{
+  "id": "room-demo-first-hack",
+  "name": "Demo: Your First Hack",
+  "slug": "demo-first-hack",
+  "description": "A guided tour of the Cyber Arena experience. Recon a target with nmap, discover a vulnerable web app with curl, and bypass its login using SQL injection to capture your first flag — in under 10 minutes.",
+  "difficulty": "easy",
+  "category": "web",
+  "estimatedMinutes": 10,
+  "points": 150,
+  "author": "cyber-arena",
+  "requiredSkills": [],
+  "learningOutcomes": [
+    "Scan a target to discover open ports and services",
+    "Use curl to interact with a web application",
+    "Recognize a SQL injection in a login form",
+    "Bypass authentication with a simple payload",
+    "Capture a flag to complete objectives"
+  ],
+  "allowedTools": [
+    "nmap", "curl", "ls", "cd", "pwd", "cat", "echo", "whoami", "id",
+    "hostname", "uname", "ifconfig", "ip", "ps", "find", "grep",
+    "head", "tail", "clear", "help"
+  ],
+  "machine": {
+    "id": "machine-demo-target",
+    "name": "Demo Target",
+    "hostname": "demo-target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.10", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.2p1", "banner": "SSH-2.0-OpenSSH_8.2p1" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache/2.4.41", "banner": "Apache/2.4.41 (Ubuntu)" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.2p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.2p1",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.41",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.41 (Ubuntu)",
+        "vulnerabilityIds": ["vuln-demo-sqli"]
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1625097600000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "flag.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{d3m0_f1rst_h4ck_0k}",
+                  "size": 29,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      }
+    ],
+    "databases": [
+      {
+        "engine": "mysql",
+        "port": 3306,
+        "name": "demoapp",
+        "username": "root",
+        "password": "demo_pass",
+        "tables": [
+          {
+            "name": "users",
+            "columns": ["id", "username", "password", "email", "role"],
+            "rows": [
+              [1, "admin", "SuperSecret123!", "admin@demo.local", "admin"],
+              [2, "jane", "winter2024", "jane@demo.local", "user"]
+            ]
+          }
+        ]
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "vuln-demo-sqli",
+        "name": "SQL Injection - Login Bypass",
+        "description": "The login form at /login interpolates user input into the SQL query without sanitization.",
+        "severity": "high",
+        "category": "injection",
+        "location": "POST /login",
+        "parameters": ["username", "password"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Bypass authentication by injecting SQL into the username field",
+        "flagId": "flag-demo-1"
+      }
+    ],
+    "flags": [
+      {
+        "id": "flag-demo-1",
+        "name": "flag.txt",
+        "value": "CYBER{d3m0_f1rst_h4ck_0k}",
+        "type": "user",
+        "points": 150,
+        "location": "/home/admin/flag.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the flag by exploiting SQL injection on the login form",
+        "target": "flag-demo-1",
+        "isCompleted": false,
+        "points": 150
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": { "LANG": "en_US.UTF-8", "TERM": "xterm-256color" },
+    "installedApps": ["nmap", "curl", "vim", "ls", "cat", "grep"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.10",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Demo App</title></head>\n<body style=\"font-family:monospace;background:#111;color:#eee;padding:40px\">\n<h1>Welcome to Demo App</h1>\n<p>This is a <b>vulnerable</b> application for learning.</p>\n<p>Check out the <a href=\"/login\">login</a> page.</p>\n</body>\n</html>"
+      },
+      {
+        "path": "/login",
+        "type": "sqli-login",
+        "loginQuery": "SELECT * FROM users WHERE username='{username}' AND password='{password}'",
+        "database": "demoapp",
+        "table": "users",
+        "loginFormHtml": "<!DOCTYPE html>\n<html>\n<head><title>Login</title></head>\n<body style=\"font-family:monospace;background:#111;color:#eee;padding:40px\">\n<h1>Demo App Login</h1>\n<form method=\"POST\" action=\"/login\">\n<input name=\"username\" placeholder=\"Username\" required/><br/><br/>\n<input name=\"password\" type=\"password\" placeholder=\"Password\" required/><br/><br/>\n<button type=\"submit\">Login</button>\n</form>\n</body>\n</html>",
+        "failHtml": "<!DOCTYPE html>\n<html>\n<head><title>Access Denied</title></head>\n<body style=\"font-family:monospace;background:#111;color:#eee;padding:40px\">\n<h1 style=\"color:#ff3366\">Access Denied</h1>\n<p>Invalid username or password.</p>\n<form method=\"POST\" action=\"/login\">\n<input name=\"username\" placeholder=\"Username\" required/><br/><br/>\n<input name=\"password\" type=\"password\" placeholder=\"Password\" required/><br/><br/>\n<button type=\"submit\">Login</button>\n</form>\n</body>\n</html>",
+        "dashboardHtml": "<!DOCTYPE html>\n<html>\n<head><title>Admin Dashboard</title></head>\n<body style=\"font-family:monospace;background:#111;color:#eee;padding:40px\">\n<h1 style=\"color:#00ff88\">Welcome, Admin!</h1>\n<p>You bypassed authentication. The flag is: <b style=\"color:#ffcc00\">CYBER{d3m0_f1rst_h4ck_0k}</b></p>\n</body>\n</html>"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Recon the Target",
+      "description": "Scan the target to discover open ports and services.",
+      "hints": [
+        "Run: nmap -sV 10.10.20.10",
+        "Two services should be visible: ssh and http"
+      ],
+      "points": 25,
+      "completion": { "type": "command-executed", "target": "nmap.*10\\.10\\.20\\.10" }
+    },
+    {
+      "id": "task-2",
+      "title": "Explore the Web App",
+      "description": "Use curl to load the website and find the login page.",
+      "hints": [
+        "Run: curl http://10.10.20.10/",
+        "The page links to /login"
+      ],
+      "points": 25,
+      "completion": { "type": "command-executed", "target": "curl.*10\\.10\\.20\\.10" }
+    },
+    {
+      "id": "task-3",
+      "title": "Bypass the Login",
+      "description": "Log in with normal credentials first, then try SQL injection to bypass authentication.",
+      "hints": [
+        "Try: curl -X POST -d \"username=' OR 1=1 --&password=x\" http://10.10.20.10/login",
+        "The query becomes: SELECT * FROM users WHERE username='' OR 1=1 --' AND password='x'"
+      ],
+      "points": 50,
+      "completion": { "type": "flag-captured", "target": "flag-demo-1" }
+    },
+    {
+      "id": "task-4",
+      "title": "Capture the Flag",
+      "description": "Grab the flag from the dashboard.",
+      "hints": [
+        "The dashboard reveals the flag after a successful bypass"
+      ],
+      "points": 50,
+      "completion": { "type": "flag-captured", "target": "flag-demo-1" }
+    }
+  ]
+}

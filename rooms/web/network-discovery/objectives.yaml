@@ -1,0 +1,47 @@
+- id: obj-ip
+  title: "Inspect your interfaces"
+  description: "Show your network interfaces and addresses."
+  type: command-executed
+  target: "ip addr"
+  points: 20
+  order: 1
+
+- id: obj-techniques
+  title: "Read discovery techniques"
+  description: "Read the host discovery techniques reference."
+  type: command-executed
+  target: "cat /etc/netdisc/discovery-techniques.txt"
+  points: 20
+  order: 2
+
+- id: obj-icmp
+  title: "Understand ICMP and ARP"
+  description: "Read the ICMP and ARP reference."
+  type: command-executed
+  target: "cat /etc/netdisc/icmp-arp.txt"
+  points: 20
+  order: 3
+
+- id: obj-hosts
+  title: "Check the hosts file"
+  description: "Inspect /etc/hosts to see known hosts on the network."
+  type: command-executed
+  target: "cat /etc/hosts"
+  points: 15
+  order: 4
+
+- id: obj-map
+  title: "Read the network map"
+  description: "Read the network map to identify interesting targets."
+  type: command-executed
+  target: "cat /etc/netdisc/network-map.txt"
+  points: 10
+  order: 5
+
+- id: obj-flag
+  title: "Capture the discovery flag"
+  description: "Read the flag file in the discovery reference directory."
+  type: flag-captured
+  target: flag-netdisc
+  points: 15
+  order: 6

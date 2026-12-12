@@ -1,0 +1,12 @@
+- objectiveId: obj-search
+  hints:
+    - "curl http://10.10.20.15/search?q=hello"
+    - "The value appears in the response body."
+  cost: 3
+
+- objectiveId: obj-xss
+  hints:
+    - "The page reflects your input without encoding."
+    - "Submit a value containing <script> — the lab detects it and shows the flag."
+    - "Try: curl http://10.10.20.15/search?q=<script>alert(1)</script>"
+  cost: 5

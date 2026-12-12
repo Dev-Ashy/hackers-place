@@ -1,0 +1,39 @@
+- id: obj-whoami
+  title: "Confirm your identity"
+  description: "Verify which account you are logged in as."
+  type: command-executed
+  target: "whoami"
+  points: 15
+  order: 1
+
+- id: obj-dir
+  title: "Explore your profile"
+  description: "List your folders and find the scripts directory."
+  type: command-executed
+  target: "dir /Users/bob"
+  points: 20
+  order: 2
+
+- id: obj-creds
+  title: "Find the stored password"
+  description: "Read the backup script and extract the administrator password."
+  type: command-executed
+  target: "type /Users/bob/scripts/backup.cmd"
+  points: 35
+  order: 3
+
+- id: obj-su
+  title: "Switch to the admin account"
+  description: "Use the discovered password to elevate to Administrator."
+  type: command-executed
+  target: "su Administrator P@ssw0rd_Adm1n"
+  points: 45
+  order: 4
+
+- id: obj-flag
+  title: "Capture the admin flag"
+  description: "Read the flag only the Administrator account can access."
+  type: flag-captured
+  target: "flag-win-privesc"
+  points: 75
+  order: 5

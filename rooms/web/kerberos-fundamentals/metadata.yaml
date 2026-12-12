@@ -1,0 +1,18 @@
+id: room-kerberos-fundamentals
+name: "Kerberos Fundamentals"
+slug: kerberos-fundamentals
+description: "Kerberos is the authentication protocol behind every AD domain. Request a ticket, inspect it with klist, and use your valid ticket to access a protected vault."
+difficulty: medium
+category: windows
+estimatedMinutes: 35
+points: 180
+author: "Cyber Arena"
+requiredSkills:
+  - "Kerberos"
+  - "Tickets"
+  - "KDC"
+learningOutcomes:
+  - "Explain the roles of the KDC, TGT, and service tickets"
+  - "Request tickets with kinit"
+  - "Inspect the cache with klist"
+  - "Use a valid ticket to reach a protected share"

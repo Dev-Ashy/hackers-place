@@ -1,0 +1,24 @@
+id: room-linux-privilege-escalation-lab
+name: "Linux Privilege Escalation Lab"
+slug: linux-privilege-escalation-lab
+description: "The Linux capstone: from an unprivileged web account to root. Enumerate the box, capture the web-user flag, abuse a sudo misconfiguration, and read the root flag."
+difficulty: hard
+category: linux
+tags:
+  - linux
+  - privesc
+  - sudo
+  - capstone
+  - privilege-escalation
+estimatedMinutes: 45
+points: 220
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "SUID Privilege Escalation"
+  - "Cron Job Exploitation"
+learningOutcomes:
+  - "Run a full enumeration pass"
+  - "Capture a low-privilege user flag"
+  - "Spot a sudo misconfiguration"
+  - "Escalate to root and capture the root flag"

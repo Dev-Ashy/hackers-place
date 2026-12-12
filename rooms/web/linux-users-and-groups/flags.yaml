@@ -1,0 +1,13 @@
+- id: flag-users-group
+  name: "Group Flag"
+  value: "CA{gr0up_m3mb3r_4cc3ss}"
+  type: user
+  points: 40
+  location: "/opt/deployments/version.txt"
+
+- id: flag-users-admin
+  name: "Admin Flag"
+  value: "CA{adm1n_sw1tch3d}"
+  type: user
+  points: 30
+  location: "/home/admin/flag.txt"

@@ -1,0 +1,23 @@
+- id: obj-probe
+  title: "Probe the product search"
+  description: "Fetch a product by id and observe how the id is reflected in the SQL query."
+  type: command-executed
+  target: 10.10.20.14/products
+  points: 40
+  order: 1
+
+- id: obj-columns
+  title: "Enumerate the column count"
+  description: "Use ORDER BY to discover how many columns the query returns."
+  type: command-executed
+  target: ORDER BY 1
+  points: 40
+  order: 2
+
+- id: obj-union
+  title: "Extract data with UNION"
+  description: "Use a UNION SELECT to read the flag from another table."
+  type: flag-captured
+  target: flag-union
+  points: 80
+  order: 3

@@ -1,0 +1,140 @@
+id: machine-sqli-basics
+name: "SQLi Target"
+hostname: sqli-target
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.10
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 80
+    protocol: tcp
+    state: open
+    service: http
+    version: "Apache/2.4.41"
+    banner: ""
+services:
+  - id: web
+    name: http
+    displayName: "Apache HTTP Server"
+    version: "2.4.41"
+    port: 80
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds:
+      - sqli-login
+users:
+  - username: admin
+    uid: 1000
+    gid: 1000
+    homeDirectory: /home/admin
+    shell: /bin/bash
+    password: "admin123"
+    isSudo: true
+    groups:
+      - admin
+      - sudo
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: admin
+          children:
+            - type: file
+              name: flag.txt
+              content: "CA{fl4g_f0und_1n_h0m3}"
+              size: 25
+              modifiedAt: "2024-01-15T10:00:00Z"
+              permissions:
+                owner: admin
+                group: admin
+                mode: "644"
+            - type: file
+              name: .bash_history
+              content: "cat /etc/passwd\nls -la\n"
+              size: 21
+              modifiedAt: "2024-01-15T10:00:00Z"
+              permissions:
+                owner: admin
+                group: admin
+                mode: "600"
+    - type: directory
+      name: var
+      children:
+        - type: directory
+          name: www
+          children:
+            - type: directory
+              name: html
+              children:
+                - type: file
+                  name: index.html
+                  content: "<html><body><h1>Welcome to Vulnerable Corp</h1><a href='/login'>Login</a></body></html>"
+                  size: 89
+                  modifiedAt: "2024-01-15T10:00:00Z"
+                  permissions:
+                    owner: root
+                    group: root
+                    mode: "644"
+databases:
+  - engine: mysql
+    port: 3306
+    name: vulnerable_app
+    username: root
+    password: "toor"
+    tables:
+      - name: users
+        columns:
+          - id
+          - username
+          - password
+          - email
+          - role
+        rows:
+          - - 1
+            - admin
+            - "s3cur3_p4ssw0rd"
+            - admin@vulnerable.com
+            - admin
+          - - 2
+            - john
+            - "j0hn_d03"
+            - john@example.com
+            - user
+          - - 3
+            - jane
+            - "j4n3_s3cur3"
+            - jane@example.com
+            - user
+      - name: secrets
+        columns:
+          - id
+          - title
+          - content
+        rows:
+          - - 1
+            - "Database Credentials"
+            - "Root password is toor"
+          - - 2
+            - "API Key"
+            - "CA{sup3r_s3cr3t_k3y}"
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - apache2
+  - mysql-server
+  - php7.4

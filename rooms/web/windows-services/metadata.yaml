@@ -1,0 +1,22 @@
+id: room-windows-services
+name: "Windows Services"
+slug: windows-services
+description: "Services run at startup as SYSTEM. Inspect service configuration with sc, find the unquoted service path, drop a planted binary in its path, and restart the service to run as SYSTEM."
+difficulty: medium
+category: windows
+tags:
+  - windows
+  - services
+  - unquoted-path
+  - privesc
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Windows Permissions"
+learningOutcomes:
+  - "Enumerate services with sc query"
+  - "Inspect a service binary path with sc qc"
+  - "Identify an unquoted service path"
+  - "Plant a binary and trigger execution as SYSTEM"

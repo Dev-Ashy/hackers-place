@@ -1,0 +1,13 @@
+- id: obj-ir-suspect
+  title: "Inspect the suspicious script"
+  description: "Read the PHP file under /var/lib/www."
+  type: command-executed
+  target: "cat /var/lib/www/php-rev.php"
+  points: 20
+
+- id: obj-ir-flag
+  title: "Document the finding"
+  description: "Read the IR flag."
+  type: command-executed
+  target: "cat /home/analyst/flag.txt"
+  points: 40

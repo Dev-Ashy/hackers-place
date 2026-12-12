@@ -1,0 +1,29 @@
+- objectiveId: obj-explore
+  hints:
+    - "curl http://10.10.20.10/"
+    - "The homepage links to the other endpoints."
+  cost: 2
+
+- objectiveId: obj-headers
+  hints:
+    - "curl -i prints status line and headers."
+    - "Compare with curl -I which sends HEAD."
+  cost: 3
+
+- objectiveId: obj-500
+  hints:
+    - "Visit /crash to force a 500."
+    - "The stack trace leaks config.lock - that is the flag."
+  cost: 4
+
+- objectiveId: obj-method
+  hints:
+    - "Use -X POST to change the method."
+    - "POST /notes with -d note=hello."
+  cost: 3
+
+- objectiveId: obj-debug
+  hints:
+    - "Try curl http://10.10.20.10/debug and read the hint it gives."
+    - "Send: curl -H \"X-Debug: on\" http://10.10.20.10/debug"
+  cost: 4

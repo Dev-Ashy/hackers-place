@@ -1,0 +1,22 @@
+id: room-linux-suid-privilege-escalation
+name: "SUID Privilege Escalation"
+slug: linux-suid-privilege-escalation
+description: "A setuid binary runs with the file owner's privileges. Find the misconfigured root-owned binary, confirm its suid bit, and run it to read the root flag you were never allowed to open."
+difficulty: medium
+category: linux
+tags:
+  - linux
+  - suid
+  - privesc
+  - privilege-escalation
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Users and Groups"
+learningOutcomes:
+  - "Recognise the setuid bit in ls -l"
+  - "Find suid binaries with find"
+  - "Explain why setuid root binaries are dangerous"
+  - "Execute a suid binary to read root-only files"

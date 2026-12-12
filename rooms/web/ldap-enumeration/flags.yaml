@@ -1,0 +1,13 @@
+- id: "flag-ldap-std"
+  name: "LDAP standards"
+  value: "CA{ldap_enumeration}"
+  type: user
+  points: 45
+  location: "/Users/analyst/Documents/flag.txt"
+
+- id: "flag-ldap-svc"
+  name: "Service account clue"
+  value: "CA{ldap_service}"
+  type: user
+  points: 45
+  location: "LDAP svc-ldap description"

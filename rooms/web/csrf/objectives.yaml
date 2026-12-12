@@ -1,0 +1,15 @@
+- id: obj-bank
+  title: "Explore the banking app"
+  description: "Fetch the transfer page and learn the victim session cookie from its debug output."
+  type: command-executed
+  target: curl http://10.10.20.17/
+  points: 40
+  order: 1
+
+- id: obj-csrf
+  title: "Forge a transfer as the victim"
+  description: "Submit a transfer request carrying the victim's session cookie and capture the flag."
+  type: flag-captured
+  target: flag-csrf
+  points: 80
+  order: 2

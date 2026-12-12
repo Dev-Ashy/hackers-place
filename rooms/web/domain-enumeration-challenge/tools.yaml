@@ -1,0 +1,27 @@
+allowed:
+  - whoami
+  - hostname
+  - type
+  - dir
+  - ver
+  - systeminfo
+  - net
+  - tasklist
+  - ldapsearch
+  - smbclient
+  - smbmap
+  - klist
+  - kinit
+  - su
+  - echo
+  - find
+  - grep
+  - strings
+  - file
+  - cat
+  - clear
+  - help
+restricted:
+  - rm
+  - format
+  - diskpart

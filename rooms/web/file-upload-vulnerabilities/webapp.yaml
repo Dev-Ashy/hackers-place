@@ -1,0 +1,6 @@
+hostname: 10.10.20.18
+port: 80
+template: vuln-file-upload
+templateConfig:
+  appName: "Upload Center"
+  flag: "CA{w3bsh3ll_up10ad_rce}"

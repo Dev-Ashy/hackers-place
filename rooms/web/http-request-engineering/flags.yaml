@@ -1,0 +1,6 @@
+- id: flag-hidden
+  name: "Hidden Resource Flag"
+  value: "CA{h1dd3n_in_pl41n_s1ght}"
+  type: user
+  points: 30
+  location: "Page served at /hidden"

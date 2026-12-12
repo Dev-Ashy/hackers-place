@@ -1,0 +1,6 @@
+- id: flag-win-privesc
+  name: "Windows Privesc Flag"
+  value: "CA{w1nd0ws_pr1v3sc_0wn3d}"
+  type: user
+  points: 75
+  location: "/Users/Administrator/Desktop/flag.txt"

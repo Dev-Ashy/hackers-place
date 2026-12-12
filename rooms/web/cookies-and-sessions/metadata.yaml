@@ -1,0 +1,23 @@
+id: room-cookies-and-sessions
+name: "Cookies and Sessions"
+slug: cookies-and-sessions
+description: "HTTP is stateless, so servers use cookies and sessions to remember you. Learn how Set-Cookie works, how to replay a cookie, and how predictable session ids enable session fixation."
+difficulty: easy
+category: web
+tags:
+  - web
+  - cookies
+  - sessions
+  - authentication
+  - session-fixation
+  - owasp
+estimatedMinutes: 45
+points: 120
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain how cookies persist state over HTTP"
+  - "Use curl to set, read, and replay cookies"
+  - "Identify predictable session identifiers"
+  - "Understand session fixation and how to prevent it"

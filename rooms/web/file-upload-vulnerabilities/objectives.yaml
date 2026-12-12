@@ -1,0 +1,15 @@
+- id: obj-upload
+  title: "Upload a file"
+  description: "Upload a PHP file through the upload form."
+  type: command-executed
+  target: 10.10.20.18/upload
+  points: 40
+  order: 1
+
+- id: obj-rce
+  title: "Execute code via the webshell"
+  description: "Fetch the uploaded file with a command parameter to execute it and capture the flag."
+  type: flag-captured
+  target: flag-upload
+  points: 80
+  order: 2

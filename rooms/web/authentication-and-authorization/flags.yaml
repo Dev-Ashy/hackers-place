@@ -1,0 +1,13 @@
+- id: flag-idor
+  name: "IDOR Flag"
+  value: "CA{1d0r_br0k3n_acc3ss_ctrl}"
+  type: user
+  points: 60
+  location: "Hidden inside employee profile id=1"
+
+- id: flag-admin
+  name: "Privilege Escalation Flag"
+  value: "CA{v3rt1c4l_pr1v_3sc4lat10n}"
+  type: user
+  points: 60
+  location: "Returned by the /admin console"

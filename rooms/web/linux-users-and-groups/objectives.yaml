@@ -1,0 +1,47 @@
+- id: obj-passwd
+  title: "Enumerate the users"
+  description: "Read /etc/passwd and list the accounts on the system."
+  type: command-executed
+  target: "cat /etc/passwd"
+  points: 20
+  order: 1
+
+- id: obj-groups
+  title: "Check your groups"
+  description: "Run the groups command to see which groups you belong to."
+  type: command-executed
+  target: "groups dev"
+  points: 15
+  order: 2
+
+- id: obj-group-file
+  title: "Read the group-protected file"
+  description: "Read the deployment file your group can access."
+  type: flag-captured
+  target: "flag-users-group"
+  points: 40
+  order: 3
+
+- id: obj-creds
+  title: "Find the leaked password"
+  description: "Read the handover notes for credentials."
+  type: command-executed
+  target: "cat /home/dev/creds.txt"
+  points: 20
+  order: 4
+
+- id: obj-su
+  title: "Switch to the admin account"
+  description: "Use su to become the admin user with the password you found."
+  type: command-executed
+  target: "su admin Adm1n_S3cr3t!"
+  points: 25
+  order: 5
+
+- id: obj-flag
+  title: "Capture the admin flag"
+  description: "Read the admin flag file now that you are admin."
+  type: flag-captured
+  target: "flag-users-admin"
+  points: 30
+  order: 6

@@ -1,0 +1,6 @@
+- id: flag-xss-stored
+  name: "Stored XSS Flag"
+  value: "CA{st0r3d_xss_4dm1n_c00k}"
+  type: user
+  points: 80
+  location: "Returned by the /admin review page when a stored comment contains a script"

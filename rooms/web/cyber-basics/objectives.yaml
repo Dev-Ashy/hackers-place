@@ -1,0 +1,39 @@
+- id: obj-whoami
+  title: "Verify your identity"
+  description: "Confirm you are logged in as the analyst user."
+  type: command-executed
+  target: "whoami"
+  points: 10
+  order: 1
+
+- id: obj-list
+  title: "Explore your home directory"
+  description: "List the contents of your home directory to see the files you will work with."
+  type: command-executed
+  target: "ls -la /home/analyst"
+  points: 15
+  order: 2
+
+- id: obj-cia
+  title: "Read the CIA triad briefing"
+  description: "Read the CIA triad briefing to learn the three core security properties."
+  type: command-executed
+  target: "cat /etc/shieldcorp/briefings/cia-triad.txt"
+  points: 20
+  order: 3
+
+- id: obj-actors
+  title: "Identify threat actors"
+  description: "Read the threat actor profiles and find the embedded flag."
+  type: flag-captured
+  target: flag-actors
+  points: 25
+  order: 4
+
+- id: obj-flag
+  title: "Capture the onboarding flag"
+  description: "Find and read the flag file in your home directory."
+  type: flag-captured
+  target: flag-onboarding
+  points: 30
+  order: 5

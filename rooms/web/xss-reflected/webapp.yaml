@@ -1,0 +1,6 @@
+hostname: 10.10.20.15
+port: 80
+template: vuln-xss-reflected
+templateConfig:
+  appName: "SearchReflect"
+  flag: "CA{r3fl3ct3d_xss_p0p}"

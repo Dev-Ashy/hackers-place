@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/simulation-engine" },
+    { "path": "./packages/browser-simulator" },
+    { "path": "./packages/tool-sdk" },
+    { "path": "./packages/vulnerability-sdk" },
+    { "path": "./packages/web-app" }
+  ]
+}

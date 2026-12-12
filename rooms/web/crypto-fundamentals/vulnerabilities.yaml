@@ -1,0 +1,10 @@
+- id: base64-obfuscation
+  name: "Secrets Obfuscated with Base64"
+  description: "A flag and other data are hidden using base64 encoding rather than encryption, giving a false sense of security since decoding is trivial."
+  severity: low
+  category: cryptographic-issues
+  location: "/home/crypto/flag.enc"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Decode the base64 data to recover the plaintext."
+  flagId: flag-crypto

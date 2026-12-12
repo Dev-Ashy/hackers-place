@@ -1,0 +1,10 @@
+- id: sqli-login-bypass
+  name: "SQL Injection in Login"
+  description: "The login query concatenates raw input: SELECT * FROM users WHERE username=... AND password=..., allowing authentication bypass."
+  severity: critical
+  category: injection
+  location: "/login"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Inject an OR 1=1 payload and comment out the password check to log in as the first user."
+  flagId: flag-sqli

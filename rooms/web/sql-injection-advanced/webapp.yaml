@@ -1,0 +1,6 @@
+hostname: 10.10.20.14
+port: 80
+template: vuln-sqli-union
+templateConfig:
+  appName: "MegaShop Search"
+  database: shop

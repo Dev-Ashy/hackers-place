@@ -1,0 +1,6 @@
+- id: "flag-traffic"
+  name: "Traffic finding"
+  value: "CA{traffic_flag}"
+  type: user
+  points: 60
+  location: "flag.txt"

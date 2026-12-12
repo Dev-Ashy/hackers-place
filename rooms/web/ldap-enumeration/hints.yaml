@@ -1,0 +1,14 @@
+- objectiveId: obj-ldap-base
+  hints:
+    - "ldapsearch -x -b \"dc=ad,dc=shieldcorp,dc=local\""
+  cost: 1
+
+- objectiveId: obj-ldap-svc
+  hints:
+    - "ldapsearch -x \"(ou=Service Accounts)\""
+  cost: 1
+
+- objectiveId: obj-ldap-admin
+  hints:
+    - "Filter with memberOf CN=Domain Admins."
+  cost: 1

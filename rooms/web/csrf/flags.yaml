@@ -1,0 +1,6 @@
+- id: flag-csrf
+  name: "CSRF Flag"
+  value: "CA{csrf_f0rg3d_tr4nsf3r}"
+  type: user
+  points: 80
+  location: "Returned by /transfer when a forged request succeeds with the victim session"

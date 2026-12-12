@@ -1,0 +1,39 @@
+- id: obj-explore
+  title: "Fetch the homepage"
+  description: "Send a first request to the web server and read the response."
+  type: command-executed
+  target: curl http://10.10.20.10/
+  points: 25
+  order: 1
+
+- id: obj-headers
+  title: "Read the raw headers"
+  description: "Use the -i flag to print the HTTP response headers together with the body."
+  type: command-executed
+  target: curl -i http://10.10.20.10/
+  points: 25
+  order: 2
+
+- id: obj-500
+  title: "Trigger an error that leaks data"
+  description: "Force a 500 Internal Server Error that spills application configuration."
+  type: flag-captured
+  target: flag-http
+  points: 50
+  order: 3
+
+- id: obj-method
+  title: "Send a POST request"
+  description: "Write data to the /notes resource using the POST method."
+  type: command-executed
+  target: 10.10.20.10/notes
+  points: 25
+  order: 4
+
+- id: obj-debug
+  title: "Use a custom header"
+  description: "Send the X-Debug: on header to unlock the /debug endpoint."
+  type: flag-captured
+  target: flag-http-debug
+  points: 25
+  order: 5

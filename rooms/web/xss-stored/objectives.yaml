@@ -1,0 +1,15 @@
+- id: obj-comment
+  title: "Post a guestbook comment"
+  description: "Submit a comment to the guestbook so it is stored server-side."
+  type: command-executed
+  target: 10.10.20.16/guestbook
+  points: 40
+  order: 1
+
+- id: obj-stored
+  title: "Make the admin execute your payload"
+  description: "Plant a script payload in a comment and view the admin review page that renders it."
+  type: flag-captured
+  target: flag-xss-stored
+  points: 80
+  order: 2

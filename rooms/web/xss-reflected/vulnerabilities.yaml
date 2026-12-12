@@ -1,0 +1,10 @@
+- id: xss-reflected
+  name: "Reflected Cross-Site Scripting"
+  description: "The search term is reflected into the HTML response without output encoding, so a <script> payload executes in the victim browser."
+  severity: medium
+  category: xss
+  location: "/search?q="
+  parameters: []
+  prerequisites: []
+  exploitAction: "Submit a <script> payload in the q parameter to execute script and retrieve the flag."
+  flagId: flag-xss-refl

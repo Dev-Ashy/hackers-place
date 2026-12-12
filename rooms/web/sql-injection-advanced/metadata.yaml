@@ -1,0 +1,22 @@
+id: room-sql-injection-advanced
+name: "SQL Injection (Advanced)"
+slug: sql-injection-advanced
+description: "UNION-based SQL injection lets you read data from other tables. Enumerate the column count with ORDER BY, then union your own SELECT against the database to pull out a secret flag."
+difficulty: medium
+category: web
+tags:
+  - web
+  - sqli
+  - union
+  - database
+  - owasp
+estimatedMinutes: 45
+points: 160
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Enumerate columns with ORDER BY"
+  - "Write a UNION SELECT payload"
+  - "Extract data from another table"
+  - "Use information_schema-style thinking to map the schema"

@@ -1,0 +1,141 @@
+id: "machine-file01"
+name: "SMB Authentication & Shares Lab"
+hostname: file01
+os: windows
+interfaces:
+  - name: Ethernet0
+    ip: "10.10.40.12"
+    netmask: "255.255.255.0"
+ports:
+  - number: 445
+    protocol: tcp
+    state: open
+    service: "microsoft-ds"
+    version: "10.0.19041"
+  - number: 139
+    protocol: tcp
+    state: open
+    service: "netbios-ssn"
+  - number: 88
+    protocol: tcp
+    state: open
+    service: kerberos
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: Users
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: "Domain Users"
+          mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              owner: analyst
+              group: "Domain Users"
+              mode: "755"
+              children:
+                - type: file
+                  name: "share-notes.txt"
+                  content: "SMB shares appear as \\\\server\\share. smbclient lists (-L), connects (//server/share), and fetches files with -c \"get <file>\". smbmap -H <host> maps which shares the current user can reach. Access is enforced by share ACLs.\n"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+                - type: file
+                  name: "user.txt"
+                  content: "You have domain credentials.\nCA{smb_user}"
+                  owner: analyst
+                  group: "Domain Users"
+                  mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/analyst"
+    shell: cmd
+    password: "Analyst123!"
+    isSudo: false
+    groups:
+      - "Domain Users"
+    environment: {}
+  - username: corpadmin
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/Users/corpadmin"
+    shell: cmd
+    password: "C0rp_Adm1n!"
+    isSudo: false
+    groups:
+      - "Domain Admins"
+    environment: {}
+databases: []
+firewallRules: []
+dns:
+  - hostname: file01
+    ip: "10.10.40.12"
+    recordType: A
+  - hostname: "ad.shieldcorp.local"
+    ip: "10.10.40.10"
+    recordType: A
+environment:
+  PATH: "C:\\Windows\\System32;C:\\Windows"
+installedApps:
+  - "openssh-server"
+  - vim
+enforcePermissions: false
+domain:
+  fqdn: "ad.shieldcorp.local"
+  netbios: SHIELDCORP
+  realm: "AD.SHIELDCORP.LOCAL"
+  dnsServers:
+    - "10.10.40.10"
+    - "10.10.40.11"
+  domainController: "10.10.40.10"
+  forestLevel: "Windows Server 2016"
+  functionalLevel: "Windows Server 2016"
+ldapEntries: []
+smbShares:
+  - name: PublicShare
+    host: file01
+    access:
+      - Everyone
+    files:
+      - name: "announcement.txt"
+        content: "Welcome to the corporate file server.\nPublic materials live here; everyone may read.\n"
+  - name: ITNotes
+    host: file01
+    access:
+      - "IT Ops"
+    files:
+      - name: "handoff.txt"
+        content: "IT ops handoff notes. The domain admin account password is handled by corpadmin only.\n"
+  - name: DevShare
+    host: file01
+    access:
+      - "Domain Users"
+    files:
+      - name: "build-notes.txt"
+        content: "Build pipeline notes. Do not store credentials in shares.\n"
+  - name: AdminShare
+    host: file01
+    access:
+      - "Domain Admins"
+    files:
+      - name: "root.txt"
+        content: "Only a Domain Admin reaches this flag.\nCA{smb_admin}"
+kerberos:
+  realm: "AD.SHIELDCORP.LOCAL"
+  kdc: dc01
+  ticketLifetime: "8h"

@@ -1,0 +1,9 @@
+- objectiveId: obj-kerb-kinit
+  hints:
+    - "kinit analyst@AD.SHIELDCORP.LOCAL"
+  cost: 1
+
+- objectiveId: obj-kerb-vault
+  hints:
+    - "SecretVault requires a valid ticket. Run kinit first, then connect."
+  cost: 1

@@ -1,0 +1,13 @@
+- id: flag-http
+  name: "Error Page Flag"
+  value: "CA{http_r3qu3sts_4nd_r3sp0ns3s}"
+  type: user
+  points: 50
+  location: "Leaked by the /crash 500 error page"
+
+- id: flag-http-debug
+  name: "Debug Endpoint Flag"
+  value: "CA{http_r3qu3sts_4nd_r3sp0ns3s}"
+  type: user
+  points: 25
+  location: "Returned by /debug when X-Debug: on is set"

@@ -1,0 +1,13 @@
+- id: flag-user
+  name: "Admin Session Flag"
+  value: "CA{sqli_l0g1n_byp4ss_12345}"
+  type: user
+  points: 75
+  location: "Returned in response after successful login bypass"
+
+- id: flag-flag
+  name: "User Flag"
+  value: "CA{fl4g_f0und_1n_h0m3}"
+  type: user
+  points: 50
+  location: "/home/admin/flag.txt"

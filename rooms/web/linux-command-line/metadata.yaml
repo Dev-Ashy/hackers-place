@@ -1,0 +1,24 @@
+id: room-linux-command-line
+name: "Linux Command Line"
+slug: linux-command-line
+description: "Operate a Linux server like a real administrator. Learn the filesystem layout, navigate directories, inspect files, and use grep and find to locate information — the core skills behind every Linux-based security task."
+difficulty: easy
+category: linux
+tags:
+  - linux
+  - command-line
+  - filesystem
+  - bash
+  - grep
+  - find
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Basic terminal usage"
+learningOutcomes:
+  - "Navigate the Linux filesystem with pwd, ls, and cd"
+  - "Inspect file contents with cat, head, and tail"
+  - "Search file contents with grep and locate files with find"
+  - "Understand paths, hidden files, and file permissions"

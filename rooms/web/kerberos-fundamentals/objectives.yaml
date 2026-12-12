@@ -1,0 +1,34 @@
+- id: obj-kerb-klist
+  title: "Check for a ticket"
+  description: "Inspect your ticket cache with klist."
+  type: command-executed
+  target: "klist"
+  points: 30
+
+- id: obj-kerb-kinit
+  title: "Request a ticket"
+  description: "Initialize a Kerberos ticket for analyst."
+  type: command-executed
+  target: "kinit analyst@AD.SHIELDCORP.LOCAL"
+  points: 40
+
+- id: obj-kerb-klist2
+  title: "Verify the ticket"
+  description: "Run klist again to confirm the TGT."
+  type: command-executed
+  target: "klist"
+  points: 30
+
+- id: obj-kerb-vault
+  title: "Open the vault"
+  description: "Use your valid ticket to access SecretVault."
+  type: command-executed
+  target: "smbclient //10.10.40.13/SecretVault"
+  points: 40
+
+- id: obj-kerb-seal
+  title: "Read the seal"
+  description: "Download vault-seal.txt."
+  type: command-executed
+  target: "smbclient //10.10.40.13/SecretVault -c \"get vault-seal.txt\""
+  points: 40

@@ -1,0 +1,12 @@
+- objectiveId: obj-comment
+  hints:
+    - "POST /guestbook with author and message fields."
+    - "curl -X POST -d \"author=test&message=hello\" http://10.10.20.16/guestbook"
+  cost: 3
+
+- objectiveId: obj-stored
+  hints:
+    - "The admin review page renders every comment."
+    - "Post a message that contains <script>..."
+    - "Then visit http://10.10.20.16/admin"
+  cost: 5

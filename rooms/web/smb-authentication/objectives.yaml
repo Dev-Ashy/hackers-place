@@ -1,0 +1,34 @@
+- id: obj-smb-list
+  title: "Enumerate the shares"
+  description: "List the SMB shares on the file server."
+  type: command-executed
+  target: "smbclient -L //10.10.40.12"
+  points: 30
+
+- id: obj-smb-connect
+  title: "Open the public share"
+  description: "Connect to PublicShare."
+  type: command-executed
+  target: "smbclient //10.10.40.12/PublicShare"
+  points: 30
+
+- id: obj-smb-map
+  title: "Map the shares"
+  description: "Use smbmap to show which shares your account can see."
+  type: command-executed
+  target: "smbmap -H 10.10.40.12"
+  points: 30
+
+- id: obj-smb-get
+  title: "Download a file"
+  description: "Fetch announcement.txt from PublicShare."
+  type: command-executed
+  target: "smbclient //10.10.40.12/PublicShare -c \"get announcement.txt\""
+  points: 30
+
+- id: obj-smb-admin
+  title: "Read the admin share"
+  description: "As corpadmin, retrieve root.txt from AdminShare."
+  type: command-executed
+  target: "smbclient //10.10.40.12/AdminShare -U corpadmin -c \"get root.txt\""
+  points: 60

@@ -1,0 +1,7 @@
+hostname: 10.10.20.17
+port: 80
+template: vuln-csrf
+templateConfig:
+  appName: "ACME Bank"
+  flag: "CA{csrf_f0rg3d_tr4nsf3r}"
+  victimSession: "victim-abc123"

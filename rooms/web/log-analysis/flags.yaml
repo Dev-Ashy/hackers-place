@@ -1,0 +1,6 @@
+- id: "flag-log-an"
+  name: "Log analyst"
+  value: "CA{log_analyst}"
+  type: user
+  points: 45
+  location: "flag.txt"

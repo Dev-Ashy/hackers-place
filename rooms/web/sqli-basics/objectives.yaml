@@ -1,0 +1,39 @@
+- id: obj-nmap
+  title: "Enumerate the target"
+  description: "Use nmap to discover open ports and services on the target machine."
+  type: command-executed
+  target: "nmap 10.10.10.10"
+  points: 25
+  order: 1
+
+- id: obj-curl-home
+  title: "Explore the web application"
+  description: "Use curl to fetch the homepage and identify the login page."
+  type: command-executed
+  target: "curl http://10.10.10.10/"
+  points: 25
+  order: 2
+
+- id: obj-curl-login
+  title: "Examine the login page"
+  description: "Fetch the login page to understand the form structure."
+  type: command-executed
+  target: "curl http://10.10.10.10/login"
+  points: 25
+  order: 3
+
+- id: obj-sqli-login
+  title: "Bypass authentication with SQL injection"
+  description: "Exploit the login form to gain admin access without knowing the password."
+  type: flag-captured
+  target: flag-user
+  points: 75
+  order: 4
+
+- id: obj-flag
+  title: "Capture the user flag"
+  description: "Read the flag file from the admin's home directory."
+  type: flag-captured
+  target: flag-flag
+  points: 50
+  order: 5

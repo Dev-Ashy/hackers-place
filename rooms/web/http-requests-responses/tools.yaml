@@ -1,0 +1,14 @@
+allowed:
+  - curl
+  - nmap
+  - python3
+  - sqlmap
+  - openssl
+  - cat
+  - ls
+  - grep
+  - echo
+  - clear
+  - help
+restricted:
+  - rm

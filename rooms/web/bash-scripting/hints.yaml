@@ -1,0 +1,29 @@
+- objectiveId: obj-echo
+  hints:
+    - "echo prints its arguments: echo \"Hello, Cyber Arena\""
+  cost: 3
+
+- objectiveId: obj-read-backup
+  hints:
+    - "Scripts are in /home/dev/scripts/."
+    - "Use: cat /home/dev/scripts/backup.sh"
+    - "Look for the VARIABLE (BACKUP_DIR) and the LOOP (for ... in ...)."
+  cost: 5
+
+- objectiveId: obj-read-usercheck
+  hints:
+    - "Use: cat /home/dev/scripts/usercheck.sh"
+    - "The if/then/else is a conditional."
+  cost: 5
+
+- objectiveId: obj-read-risky
+  hints:
+    - "Use: cat /home/dev/scripts/risky.sh"
+    - "eval turns a string into a command — never let user input reach it."
+  cost: 5
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in the scripts directory."
+    - "Use: cat /home/dev/scripts/flag.txt"
+  cost: 5

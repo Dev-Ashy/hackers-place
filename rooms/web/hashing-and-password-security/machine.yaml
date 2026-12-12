@@ -1,0 +1,117 @@
+id: machine-hashing-and-password-security
+name: "Hashing Lab"
+hostname: hash-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.100
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: sec
+    uid: 1009
+    gid: 1009
+    homeDirectory: /home/sec
+    shell: /bin/bash
+    password: "S3cur1ty_5tudent"
+    isSudo: false
+    groups:
+      - analysts
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: sec
+          children:
+            - type: directory
+              name: integrity
+              children:
+                - type: file
+                  name: data.txt
+                  content: "Sales report Q4 - approved by finance. Do not modify."
+                  size: 58
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: data.sha256
+                  content: "This file should hold the expected SHA-256 digest of data.txt.\nRun: sha256sum data.txt  and compare the outputs."
+                  size: 100
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+            - type: directory
+              name: hash-demo
+              children:
+                - type: file
+                  name: sample.txt
+                  content: "Cyber Arena Academy"
+                  size: 19
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+            - type: directory
+              name: docs
+              children:
+                - type: file
+                  name: hashing.txt
+                  content: "CRYPTOGRAPHIC HASH FUNCTIONS\n\nA hash takes any input and produces a fixed-length output:\n\n  'hello'      -> sha256: 2cf24dba...\n  'hello!'     -> sha256: a1997146...  (totally different)\n\nKey properties:\n1. ONE-WAY - you cannot reverse a hash to find the input\n2. DETERMINISTIC - same input always gives the same hash\n3. AVALANCHE - one changed character changes the whole hash\n4. COLLISION-RESISTANT - finding two inputs with the same hash\n   should be infeasible\n\nA hash is used for INTEGRITY (did the file change?) and for\nstoring passwords WITHOUT storing the password itself."
+                  size: 460
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: password-security.txt
+                  content: "HOW PASSWORDS ARE STORED (securely)\n\nBAD: store the password itself ('hunter2' in a database).\nGOOD: store a HASH of the password.\n  db: 9e6b7c... (sha256 of hunter2)\n\nWHY A PLAIN HASH IS STILL NOT ENOUGH:\n- Attackers precompute hashes of common passwords (rainbow tables)\n- Two users with the same password get the same hash\n\nTHE FIX: SALT. Add random data before hashing:\n  hash(password + random_salt)\n- Every user gets a different salt -> identical passwords,\n  different hashes. Rainbow tables become useless.\n\nCRACKING TOOLS (john, hashcat) work by:\n1. Guessing a password\n2. Hashing it\n3. Comparing to the target hash\n4. Repeating millions of times with dictionaries + rules\n\nThis is why weak passwords fall in seconds and long random\npasswords can take centuries."
+                  size: 560
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+                - type: file
+                  name: flag.txt
+                  content: "CA{h4sh1ng_n0t_3ncrypt10n}"
+                  size: 28
+                  modifiedAt: "2024-02-20T09:00:00Z"
+                  permissions:
+                    owner: sec
+                    group: analysts
+                    mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - coreutils

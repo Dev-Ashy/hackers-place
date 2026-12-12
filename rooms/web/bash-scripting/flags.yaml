@@ -1,0 +1,6 @@
+- id: flag-bash
+  name: "Scripting Flag"
+  value: "CA{4ut0m4t10n_1s_p0w3r}"
+  type: user
+  points: 25
+  location: "/home/dev/scripts/flag.txt"

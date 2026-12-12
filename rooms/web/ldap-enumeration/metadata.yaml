@@ -1,0 +1,17 @@
+id: room-ldap-enumeration
+name: "LDAP Enumeration"
+slug: ldap-enumeration
+description: "Active Directory exposes a rich LDAP directory. Learn to query it with ldapsearch, list users, groups, and service accounts, and mine attributes for clues."
+difficulty: easy
+category: windows
+estimatedMinutes: 35
+points: 180
+author: "Cyber Arena"
+requiredSkills:
+  - "AD Objects"
+  - "LDAP Queries"
+learningOutcomes:
+  - "Understand the LDAP schema of AD objects"
+  - "Build base DN and filter queries"
+  - "Enumerate users, groups, and service accounts"
+  - "Extract secrets from object attributes"

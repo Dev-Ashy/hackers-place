@@ -1,0 +1,18 @@
+id: room-log-analysis
+name: "Log Analysis"
+slug: log-analysis
+description: "Blue teamers live in the logs. Triage server logs, spot anomalies, trace a brute-force attempt, and answer the analyst questions to earn your flag."
+difficulty: easy
+category: blue-team
+estimatedMinutes: 30
+points: 60
+author: "Cyber Arena"
+requiredSkills:
+  - "Logging"
+  - "grep & awk"
+  - "Incident Triage"
+learningOutcomes:
+  - "Navigate common Linux log locations"
+  - "Use grep, monitor, and tail to filter events"
+  - "Correlate events in a timeline"
+  - "Document a finding from log evidence"

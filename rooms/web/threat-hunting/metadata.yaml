@@ -1,0 +1,18 @@
+id: room-threat-hunting
+name: "Threat Hunting"
+slug: threat-hunting
+description: "A slow, careful hunt. Hypothesis-driven analysis of a host: map the entire filesystem, check for persistence, audit logs, and produce your hunting report."
+difficulty: hard
+category: blue-team
+estimatedMinutes: 45
+points: 70
+author: "Cyber Arena"
+requiredSkills:
+  - "Hypotheses"
+  - "Artifact Correlation"
+  - "Persistence"
+learningOutcomes:
+  - "Form and test a hypothesis"
+  - "Inventory a host with the file system"
+  - "Locate persistence artifacts"
+  - "Ship a concise hunt report"

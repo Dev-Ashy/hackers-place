@@ -1,0 +1,4 @@
+- objectiveId: obj-dom-backup
+  hints:
+    - "The backup account appears in both LDAP and the ops log."
+  cost: 1

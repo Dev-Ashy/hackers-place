@@ -1,0 +1,10 @@
+- id: acl-misconfig
+  name: "Overly Restrictive/Weak NTFS ACL"
+  description: "The payroll file lives in a folder where an ordinary user can modify the ACL, allowing self-escalation to read sensitive data."
+  severity: medium
+  category: misconfiguration
+  location: "/Finance/payroll.csv"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Grant yourself read access with icacls and read the flag."
+  flagId: flag-win-perms

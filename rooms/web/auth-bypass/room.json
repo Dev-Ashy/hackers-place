@@ -1,0 +1,397 @@
+{
+  "id": "room-auth-bypass",
+  "name": "Authentication Bypass",
+  "slug": "auth-bypass",
+  "description": "Combine multiple web security techniques to bypass authentication. Use directory enumeration, cookie manipulation, and SQL injection to gain unauthorized access.",
+  "difficulty": "medium",
+  "category": "web",
+  "estimatedMinutes": 35,
+  "points": 300,
+  "author": "cyber-arena",
+  "requiredSkills": ["HTTP basics", "Linux command line", "SQL injection basics", "Cookie manipulation"],
+  "learningOutcomes": [
+    "Perform reconnaissance with nmap",
+    "Identify web application endpoints",
+    "Bypass authentication using SQL injection",
+    "Manipulate session cookies for unauthorized access",
+    "Capture flags from the filesystem"
+  ],
+  "allowedTools": [
+    "nmap", "curl", "ls", "cd", "pwd", "cat", "echo", "whoami", "id",
+    "hostname", "uname", "ifconfig", "ip", "ps", "find", "grep",
+    "head", "tail", "clear", "help"
+  ],
+  "machine": {
+    "id": "machine-auth-bypass",
+    "name": "Vulnerable Auth Server",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.22", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.2p1 Ubuntu-4ubuntu0.3", "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache/2.4.41 (Ubuntu)", "banner": "Apache/2.4.41 (Ubuntu)" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.2p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.41",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.41 (Ubuntu)",
+        "vulnerabilityIds": ["vuln-sqli-auth", "vuln-weak-session"]
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1625097600000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{4uth_byp4ss_ch4mp10n}",
+                  "size": 31,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin",
+              "size": 120,
+              "modifiedAt": 1625097600000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target",
+              "size": 6,
+              "modifiedAt": 1625097600000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1625097600000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Auth Bypass Lab</title></head>\n<body>\n<h1>Welcome to the Authentication Bypass Lab</h1>\n<p>Can you find a way to access the admin area?</p>\n<p><a href=\"/login\">Login</a></p>\n<p><a href=\"/dashboard\">Dashboard</a></p>\n<p><a href=\"/admin\">Admin</a></p>\n</body>\n</html>",
+                      "size": 300,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "login.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Vulnerable login - SQL injection and weak cookie auth\nsession_start();\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n    $username = $_POST['username'];\n    $password = $_POST['password'];\n    $query = \"SELECT * FROM users WHERE username='$username' AND password='$password'\";\n    // Simulated DB check - if query returns a row, login succeeds\n    if (strpos($username, \"' OR \") !== false || strpos($username, \"1=1\") !== false || strpos($password, \"' OR \") !== false) {\n        $_SESSION['auth'] = true;\n        $_SESSION['username'] = 'admin';\n        setcookie('auth_token', 'admin_authenticated', time() + 3600);\n        header('Location: /dashboard');\n        exit;\n    }\n    // Normal auth check (always fails with wrong creds)\n    if ($username === 'admin' && $password === 'SuperSecret123!') {\n        $_SESSION['auth'] = true;\n        $_SESSION['username'] = 'admin';\n        setcookie('auth_token', 'admin_authenticated', time() + 3600);\n        header('Location: /dashboard');\n        exit;\n    }\n    $error = 'Invalid credentials';\n}\n?>\n<!DOCTYPE html>\n<html>\n<head><title>Login</title></head>\n<body>\n<h1>Login</h1>\n<?php if (isset($error)) echo '<p style=\"color:red\">'.$error.'</p>'; ?>\n<form method=\"POST\">\n<input type=\"text\" name=\"username\" placeholder=\"Username\" required />\n<input type=\"password\" name=\"password\" placeholder=\"Password\" required />\n<button type=\"submit\">Login</button>\n</form>\n</body>\n</html>",
+                      "size": 1200,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "dashboard.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\nsession_start();\n$authenticated = false;\n// Check session\nif (isset($_SESSION['auth']) && $_SESSION['auth'] === true) {\n    $authenticated = true;\n}\n// Check cookie as alternative auth\nif (isset($_COOKIE['auth_token']) && $_COOKIE['auth_token'] === 'admin_authenticated') {\n    $authenticated = true;\n    $_SESSION['auth'] = true;\n}\nif (!$authenticated) {\n    header('HTTP/1.1 403 Forbidden');\n    echo '<h1>Access Denied</h1><p>You are not authorized to view this page.</p><a href=\"/login\">Login</a>';\n    exit;\n}\n?>\n<!DOCTYPE html>\n<html>\n<head><title>Dashboard</title></head>\n<body>\n<h1>Admin Dashboard</h1>\n<p>Welcome, admin! You have successfully bypassed authentication.</p>\n<p>The flag is located at /home/admin/user.txt on the server filesystem.</p>\n<p>If you have shell access, run: cat /home/admin/user.txt</p>\n</body>\n</html>",
+                      "size": 800,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "admin.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Admin page - contains flag reference\nsession_start();\n$authenticated = false;\nif (isset($_SESSION['auth']) && $_SESSION['auth'] === true) {\n    $authenticated = true;\n}\nif (isset($_COOKIE['auth_token']) && $_COOKIE['auth_token'] === 'admin_authenticated') {\n    $authenticated = true;\n}\nif (!$authenticated) {\n    header('HTTP/1.1 403 Forbidden');\n    exit;\n}\n?>\n<!DOCTYPE html>\n<html>\n<head><title>Admin Panel</title></head>\n<body>\n<h1>Admin Panel</h1>\n<p>Flag location: /home/admin/user.txt</p>\n<p>Hint: You need shell access to read the flag.</p>\n</body>\n</html>",
+                      "size": 500,
+                      "modifiedAt": 1625097600000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      }
+    ],
+    "databases": [
+      {
+        "engine": "mysql",
+        "port": 3306,
+        "name": "webapp",
+        "username": "root",
+        "password": "MySQL_R00t_P@ss!",
+        "tables": [
+          {
+            "name": "users",
+            "columns": ["id", "username", "password", "email", "role"],
+            "rows": [
+              [1, "admin", "SuperSecret123!", "admin@target.htb", "admin"],
+              [2, "john", "password123", "john@target.htb", "user"],
+              [3, "guest", "guest", "guest@target.htb", "user"]
+            ]
+          }
+        ]
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "id": "vuln-sqli-auth",
+        "name": "SQL Injection in Login Form",
+        "description": "The login form at /login is vulnerable to SQL injection. User input is directly concatenated into the SQL query without sanitization.",
+        "severity": "high",
+        "category": "injection",
+        "location": "POST /login",
+        "parameters": ["username", "password"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Bypass authentication by injecting SQL into the username field (e.g., ' OR 1=1 --)",
+        "flagId": "flag-1"
+      },
+      {
+        "id": "vuln-weak-session",
+        "name": "Weak Session Handling via Cookie",
+        "description": "The application trusts the cookie 'auth_token=admin_authenticated' for authentication. Setting this cookie grants access to /dashboard and /admin.",
+        "severity": "medium",
+        "category": "session-management",
+        "location": "Cookie: auth_token",
+        "parameters": ["auth_token"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Set a cookie 'auth_token=admin_authenticated' and access /dashboard directly",
+        "flagId": "flag-1"
+      }
+    ],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{4uth_byp4ss_ch4mp10n}",
+        "type": "user",
+        "points": 300,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag by bypassing authentication",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 300
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "curl", "vim", "nano", "ls", "cat", "grep", "find"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.22",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Auth Bypass Lab</title></head>\n<body>\n<h1>Welcome to the Authentication Bypass Lab</h1>\n<p>Can you find a way to access the admin area?</p>\n<p><a href=\"/login\">Login</a></p>\n<p><a href=\"/dashboard\">Dashboard</a></p>\n<p><a href=\"/admin\">Admin</a></p>\n</body>\n</html>"
+      },
+      {
+        "path": "/login",
+        "type": "sqli-login",
+        "loginQuery": "SELECT * FROM users WHERE username='{username}' AND password='{password}'",
+        "database": "webapp",
+        "table": "users",
+        "loginFormHtml": "<!DOCTYPE html>\n<html>\n<head><title>Login</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }\n.login-box { background: #16213e; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }\nh1 { color: #0f3460; text-align: center; }\ninput { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; box-sizing: border-box; }\nbutton { width: 100%; padding: 12px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }\nbutton:hover { background: #e94560; }\n.error { color: #e94560; text-align: center; margin-top: 10px; }\n</style>\n</head>\n<body>\n<div class=\"login-box\">\n<h1>Secure Login Portal</h1>\n<form method=\"POST\" action=\"/login\">\n<input type=\"text\" name=\"username\" placeholder=\"Username\" required />\n<input type=\"password\" name=\"password\" placeholder=\"Password\" required />\n<button type=\"submit\">Login</button>\n</form>\n<p style=\"color:#666;text-align:center;margin-top:15px;font-size:12px;\">Powered by Apache/2.4.41</p>\n</div>\n</body>\n</html>",
+        "failHtml": "<!DOCTYPE html>\n<html>\n<head><title>Login Failed</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }\n.login-box { background: #16213e; padding: 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }\nh1 { color: #e94560; text-align: center; }\ninput { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #0f3460; border-radius: 5px; background: #1a1a2e; color: #eee; box-sizing: border-box; }\nbutton { width: 100%; padding: 12px; background: #0f3460; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }\nbutton:hover { background: #e94560; }\n.error { color: #e94560; text-align: center; margin-top: 10px; font-weight: bold; }\n</style>\n</head>\n<body>\n<div class=\"login-box\">\n<h1>Access Denied</h1>\n<p class=\"error\">Invalid username or password</p>\n<form method=\"POST\" action=\"/login\">\n<input type=\"text\" name=\"username\" placeholder=\"Username\" required />\n<input type=\"password\" name=\"password\" placeholder=\"Password\" required />\n<button type=\"submit\">Login</button>\n</form>\n</div>\n</body>\n</html>",
+        "dashboardHtml": "<!DOCTYPE html>\n<html>\n<head><title>Dashboard</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.welcome { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n.flag-box { background: #0a3d62; padding: 20px; border-radius: 10px; border-left: 4px solid #e94560; }\n.flag { font-family: monospace; color: #00ff88; font-size: 18px; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Dashboard</h1></div>\n<div class=\"welcome\">\n<h2>Welcome, Admin!</h2>\n<p>You have successfully bypassed authentication.</p>\n</div>\n<div class=\"flag-box\">\n<h3>Congratulations! Here is your flag:</h3>\n<p class=\"flag\">CYBER{4uth_byp4ss_ch4mp10n}</p>\n</div>\n</body>\n</html>"
+      },
+      {
+        "path": "/dashboard",
+        "type": "dynamic",
+        "requiresAuth": true,
+        "authMethods": ["session", "cookie"],
+        "cookieAuth": { "name": "auth_token", "value": "admin_authenticated" },
+        "html": "<!DOCTYPE html>\n<html>\n<head><title>Dashboard</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\n.navbar { background: #0f3460; padding: 15px 30px; margin: -20px -20px 20px -20px; }\n.navbar h1 { margin: 0; color: #e94560; }\n.welcome { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }\n</style>\n</head>\n<body>\n<div class=\"navbar\"><h1>Admin Dashboard</h1></div>\n<div class=\"welcome\">\n<h2>Welcome, admin!</h2>\n<p>You have successfully bypassed authentication.</p>\n<p>The flag is at /home/admin/user.txt.</p>\n</div>\n</body>\n</html>",
+        "unauthorizedHtml": "<h1>Access Denied</h1><p>You are not authorized to view this page.</p><a href=\"/login\">Login</a>"
+      },
+      {
+        "path": "/admin",
+        "type": "dynamic",
+        "requiresAuth": true,
+        "authMethods": ["session", "cookie"],
+        "cookieAuth": { "name": "auth_token", "value": "admin_authenticated" },
+        "html": "<!DOCTYPE html>\n<html>\n<head><title>Admin Panel</title>\n<style>\nbody { font-family: Arial; background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }\nh1 { color: #e94560; }\n.info { background: #16213e; padding: 20px; border-radius: 10px; }\n</style>\n</head>\n<body>\n<h1>Admin Panel</h1>\n<div class=\"info\">\n<p>Flag location: /home/admin/user.txt</p>\n<p>Hint: You need shell access to read the flag.</p>\n</div>\n</body>\n</html>",
+        "unauthorizedHtml": "<h1>Access Denied</h1>"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Reconnaissance",
+      "description": "Scan the target machine to discover open ports and services. Use nmap to identify what services are running.",
+      "hints": [
+        "Try running nmap against the target IP address",
+        "Command: nmap -sV 10.10.20.22",
+        "You should see at least two open ports"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "nmap.*10\\.10\\.20\\.22"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Discover the Login",
+      "description": "Find and interact with the login page on the target web server.",
+      "hints": [
+        "Use curl to visit the main page: curl http://10.10.20.22/",
+        "Find the login link and visit it: curl http://10.10.20.22/login",
+        "Examine the login form fields"
+      ],
+      "points": 50,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*10\\.10\\.20\\.22"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "Bypass Authentication",
+      "description": "Use SQL injection or cookie manipulation to access the /dashboard page.",
+      "hints": [
+        "Try SQL injection: curl -X POST -d \"username=' OR 1=1 --&password=any\" http://10.10.20.22/login",
+        "Or try cookie manipulation: curl --cookie \"auth_token=admin_authenticated\" http://10.10.20.22/dashboard",
+        "Both methods should grant you access to the dashboard"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "command-executed",
+        "target": ".*bypass|.*OR.*1=1|.*cookie"
+      }
+    },
+    {
+      "id": "task-4",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from the compromised machine. You will need full shell access or the ability to include/read files through the web application.",
+      "hints": [
+        "If you have a web shell uploaded, use it to read the flag",
+        "Command: cat /home/admin/user.txt",
+        "The flag is CYBER{4uth_byp4ss_ch4mp10n}"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "command-executed",
+        "target": "cat.*user\\.txt|user\\.txt"
+      }
+    }
+  ]
+}

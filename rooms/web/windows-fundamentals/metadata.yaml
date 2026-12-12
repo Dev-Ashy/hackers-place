@@ -1,0 +1,22 @@
+id: room-windows-fundamentals
+name: "Windows Fundamentals"
+slug: windows-fundamentals
+description: "Windows is everywhere in corporate environments. Get comfortable with the Windows command surface — whoami, ver, systeminfo, dir, and type — and explore a Windows filesystem."
+difficulty: easy
+category: windows
+tags:
+  - windows
+  - os
+  - cmd
+  - systeminfo
+estimatedMinutes: 45
+points: 130
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Linux Fundamentals"
+learningOutcomes:
+  - "Identify your Windows account and privileges"
+  - "Read OS version and system information"
+  - "Navigate the filesystem with dir and type"
+  - "List local accounts with net user"

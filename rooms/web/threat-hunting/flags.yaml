@@ -1,0 +1,6 @@
+- id: "flag-hunt"
+  name: "Hunt result"
+  value: "CA{threat_flag}"
+  type: user
+  points: 60
+  location: "flag.txt"

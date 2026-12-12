@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph CDN["CDN / Edge"]
+        STATIC[Next.js static assets]
+    end
+
+    subgraph Cloud["Cloud (serverless)"]
+        API1[Serverless Worker 1]
+        API2[Serverless Worker 2]
+        API3[Serverless Worker N]
+        ROUTER[Load Balancer / API Gateway]
+    end
+
+    subgraph Data["Data Layer"]
+        REDIS[(Session Store Redis)]
+        DB[(User / Progress DB)]
+        CONTENT[(Room Content store)]
+    end
+
+    STUDENT[Student browser] --> CDN
+    STUDENT --> ROUTER
+    ROUTER --> API1
+    ROUTER --> API2
+    ROUTER --> API3
+
+    API1 --> REDIS
+    API2 --> REDIS
+    API3 --> REDIS
+    API1 --> CONTENT
+    API2 --> CONTENT
+    API3 --> CONTENT
+    API1 --> DB
+    API2 --> DB
+    API3 --> DB
+
+    subgraph Worker["Each worker (stateless)"]
+        direction LR
+        ENG[SimulationEngine]
+        RE[RoomEngine]
+        PERS[PersistenceAdapter → Redis]
+    end
+
+    API1 --- Worker
+    API2 --- Worker
+    API3 --- Worker

@@ -1,0 +1,23 @@
+id: room-web-servers-and-apps
+name: "Web Servers and Applications"
+slug: web-servers-and-apps
+description: "Look behind the response. Learn how web servers and applications are built, how sessions and cookies work, and how the pieces of a LAMP stack fit together — while probing a small online store."
+difficulty: easy
+category: web
+tags:
+  - web-servers
+  - sessions
+  - cookies
+  - lamp-stack
+  - web-architecture
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "HTTP request engineering"
+learningOutcomes:
+  - "Explain how a web server and application interact"
+  - "Describe the LAMP stack and its components"
+  - "Explain how sessions and cookies maintain state"
+  - "Identify where security issues hide in web architecture"

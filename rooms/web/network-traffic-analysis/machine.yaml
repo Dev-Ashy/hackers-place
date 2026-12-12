@@ -1,0 +1,71 @@
+id: "machine-net01"
+name: "Network Traffic Analysis Lab"
+hostname: net01
+os: linux
+interfaces:
+  - name: eth0
+    ip: "10.10.50.14"
+    netmask: "255.255.255.0"
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: home
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: analyst
+          mode: "755"
+          children:
+            - type: directory
+              name: captures
+              owner: analyst
+              group: analyst
+              mode: "755"
+              children:
+                - type: file
+                  name: "capture.pcap"
+                  content: "Streat1 10.0.0.1 10.0.0.2  TCP   22 SSH\nStream2 10.0.0.1 10.0.0.2  TCP   80  GET / HTTP/1.1<= round\nFrame3 10.0.0.1 192.168.5.88 TCP 443  exfil bytes probe\nFrame4 10.0.0.1 192.168.5.88 TCP 443  exfil bytes probe\nFrame5 192.168.1.10 10.0.0.1  ICMP  Echo ping flood\nFrame6 10.0.0.1 10.0.10.20 UDP  53  dns query iteration"
+                  owner: analyst
+                  group: analyst
+                  mode: "644"
+                - type: file
+                  name: "flag.txt"
+                  content: "Suspicious target 192.168.5.88 confirmed.\nCA{traffic_flag}"
+                  owner: analyst
+                  group: analyst
+                  mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/home/analyst"
+    shell: "/bin/bash"
+    password: "Security123!"
+    isSudo: false
+    groups:
+      - sudo
+    environment: {}
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - tshark
+enforcePermissions: false

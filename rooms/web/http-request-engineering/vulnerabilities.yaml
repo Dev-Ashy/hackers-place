@@ -1,0 +1,10 @@
+- id: sensitive-paths-exposed
+  name: "Sensitive Paths Exposed"
+  description: "The site serves an admin panel and a restricted resource at predictable URLs, and robots.txt advertises their existence."
+  severity: medium
+  category: security-misconfiguration
+  location: "/robots.txt, /admin, /hidden"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Fetch /robots.txt to discover hidden paths, then retrieve the restricted resource."
+  flagId: flag-hidden

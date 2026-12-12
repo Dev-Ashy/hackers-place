@@ -1,0 +1,102 @@
+id: machine-bash-scripting
+name: "Automation Lab"
+hostname: bash-lab
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.90
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: dev
+    uid: 1008
+    gid: 1008
+    homeDirectory: /home/dev
+    shell: /bin/bash
+    password: "D3v_Scripts_2024"
+    isSudo: false
+    groups:
+      - devs
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: dev
+          children:
+            - type: directory
+              name: scripts
+              children:
+                - type: file
+                  name: backup.sh
+                  content: "#!/bin/bash\n# Backup script - run nightly\nBACKUP_DIR=\"/backups/$(date +%Y%m%d)\"\nFILES=$(ls /var/www/)\n\nfor file in $FILES; do\n  cp \"/var/www/$file\" \"$BACKUP_DIR/$file\"\ndone\n\necho \"Backup complete: $BACKUP_DIR\"\n# Flag: CA{sc0p3d_l00ps_rul3}"
+                  size: 240
+                  modifiedAt: "2024-02-18T09:00:00Z"
+                  permissions:
+                    owner: dev
+                    group: devs
+                    mode: "755"
+                - type: file
+                  name: usercheck.sh
+                  content: "#!/bin/bash\n# Check if a username exists\nUSERNAME=\"$1\"\nif grep -q \"^$USERNAME:\" /etc/passwd; then\n  echo \"User $USERNAME exists\"\nelse\n  echo \"User $USERNAME not found\"\nfi"
+                  size: 190
+                  modifiedAt: "2024-02-18T09:00:00Z"
+                  permissions:
+                    owner: dev
+                    group: devs
+                    mode: "755"
+                - type: file
+                  name: risky.sh
+                  content: "#!/bin/bash\n# DANGER: never do this in real life\n# eval executes whatever the user passes as a command\nargs=\"$1\"\neval \"$args\"\n# This is how a user-supplied string becomes code execution."
+                  size: 170
+                  modifiedAt: "2024-02-18T09:00:00Z"
+                  permissions:
+                    owner: dev
+                    group: devs
+                    mode: "755"
+                - type: file
+                  name: flag.txt
+                  content: "CA{4ut0m4t10n_1s_p0w3r}"
+                  size: 24
+                  modifiedAt: "2024-02-18T09:00:00Z"
+                  permissions:
+                    owner: dev
+                    group: devs
+                    mode: "644"
+            - type: file
+              name: README.txt
+              content: "Study the scripts in ~/scripts/ to learn bash.\nNotice the loop in backup.sh and the conditional in usercheck.sh.\nThink about what risky.sh does and why it is dangerous."
+              size: 155
+              modifiedAt: "2024-02-18T09:00:00Z"
+              permissions:
+                owner: dev
+                group: devs
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - bash

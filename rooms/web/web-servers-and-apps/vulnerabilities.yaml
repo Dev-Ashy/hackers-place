@@ -1,0 +1,10 @@
+- id: weak-database-credentials
+  name: "Default Database Service Exposed"
+  description: "The MySQL database on port 3306 is exposed on the network with an application account whose password is guessable, enlarging the attack surface of the web application."
+  severity: medium
+  category: security-misconfiguration
+  location: "port 3306 (MySQL)"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Connect to the database service to read application data."
+  flagId: ""

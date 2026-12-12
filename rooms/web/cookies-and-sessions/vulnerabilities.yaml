@@ -1,0 +1,10 @@
+- id: session-fixation
+  name: "Session Fixation / Predictable Session IDs"
+  description: "The server accepts a session id chosen by the client and derives ids from the username, so an attacker can pre-set or guess a victim's session."
+  severity: high
+  category: session-management
+  location: "/login"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Replay a known session cookie (sess_admin) to assume the admin session."
+  flagId: flag-session

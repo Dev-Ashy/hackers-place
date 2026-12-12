@@ -1,0 +1,189 @@
+id: machine-WINLAB1
+name: "Windows Fundamentals Lab"
+hostname: WINLAB1
+os: windows
+interfaces:
+  - name: eth0
+    ip: 10.10.30.16
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: tech
+    uid: 1000
+    gid: 1000
+    homeDirectory: /Users/tech
+    shell: cmd.exe
+    password: "tech123"
+    isSudo: false
+    groups:
+      - Users
+    environment: {}
+  - username: Administrator
+    uid: 500
+    gid: 500
+    homeDirectory: /Users/Administrator
+    shell: cmd.exe
+    password: "Str0ngAdm1nPw"
+    isSudo: true
+    groups:
+      - Administrators
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: Windows
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: System32
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: directory
+              name: drivers
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: directory
+                  name: etc
+                  permissions:
+                    owner: root
+                    group: root
+                    mode: "755"
+                  children:
+                    - type: file
+                      name: hosts
+                      content: "# 127.0.0.1 localhost\n10.10.30.16 WINLAB1\n"
+                      size: 42
+                      permissions:
+                        owner: SYSTEM
+                        group: SYSTEM
+                        mode: "644"
+        - type: directory
+          name: Temp
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: cleanup.log
+              content: "Temp cleanup log.\n"
+              size: 18
+              permissions:
+                owner: SYSTEM
+                group: SYSTEM
+                mode: "666"
+    - type: directory
+      name: Users
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: tech
+          permissions:
+            owner: tech
+            group: Users
+            mode: "755"
+          children:
+            - type: directory
+              name: Desktop
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: notes.txt
+                  content: "Welcome to WINLAB1. Run whoami, ver, and systeminfo to get oriented."
+                  size: 68
+                  permissions:
+                    owner: tech
+                    group: Users
+                    mode: "644"
+            - type: directory
+              name: Documents
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: flag.txt
+                  content: "Your Windows user flag.\nCA{w1nd0ws_b4s1cs}"
+                  size: 42
+                  permissions:
+                    owner: tech
+                    group: Users
+                    mode: "644"
+        - type: directory
+          name: Administrator
+          permissions:
+            owner: Administrator
+            group: Administrators
+            mode: "700"
+          children:
+            - type: directory
+              name: Desktop
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: admin-notes.txt
+                  content: "Root of the domain."
+                  size: 19
+                  permissions:
+                    owner: Administrator
+                    group: Administrators
+                    mode: "600"
+        - type: directory
+          name: Public
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: readme.txt
+              content: "Public share.\n"
+              size: 14
+              permissions:
+                owner: BUILTIN\Users
+                group: Users
+                mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server

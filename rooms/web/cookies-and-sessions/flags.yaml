@@ -1,0 +1,6 @@
+- id: flag-session
+  name: "Admin Session Flag"
+  value: "CA{s3ss10n_f1x4t10n_byp4ss}"
+  type: user
+  points: 60
+  location: "Returned by the /admin page when using an admin session"

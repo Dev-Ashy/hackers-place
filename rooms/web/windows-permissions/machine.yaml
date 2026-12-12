@@ -1,0 +1,132 @@
+id: machine-WINLAB2
+name: "Windows Permissions Lab"
+hostname: WINLAB2
+os: windows
+interfaces:
+  - name: eth0
+    ip: 10.10.30.17
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: jdoe
+    uid: 1001
+    gid: 1001
+    homeDirectory: /Users/jdoe
+    shell: cmd.exe
+    password: "jdoe123"
+    isSudo: false
+    groups:
+      - Users
+    environment: {}
+  - username: Administrator
+    uid: 500
+    gid: 500
+    homeDirectory: /Users/Administrator
+    shell: cmd.exe
+    password: "Str0ngAdm1nPw"
+    isSudo: true
+    groups:
+      - Administrators
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: Users
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: jdoe
+          permissions:
+            owner: jdoe
+            group: Users
+            mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: personal.txt
+                  content: "Personal file — jdoe can read this."
+                  size: 35
+                  permissions:
+                    owner: jdoe
+                    group: Users
+                    mode: "644"
+        - type: directory
+          name: Administrator
+          permissions:
+            owner: Administrator
+            group: Administrators
+            mode: "700"
+          children:
+            - type: directory
+              name: Desktop
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: admin-notes.txt
+                  content: "Administrator notes."
+                  size: 20
+                  permissions:
+                    owner: Administrator
+                    group: Administrators
+                    mode: "600"
+    - type: directory
+      name: Finance
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: payroll.csv
+          content: "salary,employee\n140000,ceo\n98000,engineer\nACL flag: CA{w1nd0ws_4cls}"
+          size: 68
+          permissions:
+            owner: Administrator
+            group: Finance
+            mode: "600"
+        - type: file
+          name: budget.txt
+          content: "Q3 budget draft."
+          size: 16
+          permissions:
+            owner: Administrator
+            group: Finance
+            mode: "640"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+enforcePermissions: true

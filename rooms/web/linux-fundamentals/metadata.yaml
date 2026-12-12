@@ -1,0 +1,23 @@
+id: room-linux-fundamentals
+name: "Linux Fundamentals"
+slug: linux-fundamentals
+description: "Meet the operating system that powers most of the internet and every penetration test. Boot into a Linux server, learn the filesystem layout, understand kernel info, system accounts, and processes, then hunt for the flag."
+difficulty: easy
+category: linux
+tags:
+  - linux
+  - os
+  - filesystem
+  - kernel
+  - processes
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "None — a great first room"
+learningOutcomes:
+  - "Describe the Linux filesystem hierarchy"
+  - "Read system identity and kernel information"
+  - "Explain system accounts and the /etc/passwd file"
+  - "List processes and interpret their meaning"

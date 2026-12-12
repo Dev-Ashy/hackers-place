@@ -1,0 +1,162 @@
+id: machine-WINLAB3
+name: "Windows Services Lab"
+hostname: WINLAB3
+os: windows
+interfaces:
+  - name: eth0
+    ip: 10.10.30.18
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: update
+    name: UpdateSvc
+    displayName: "Update Service"
+    version: "1.0.0"
+    port: 0
+    protocol: tcp
+    state: listening
+    banner: ""
+    startCommand: "C:\\Program Files\\Updater\\update.exe"
+    vulnerabilityIds: []
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: svc_acc
+    uid: 1002
+    gid: 1002
+    homeDirectory: /Users/svc_acc
+    shell: cmd.exe
+    password: "svc123"
+    isSudo: false
+    groups:
+      - Users
+    environment: {}
+  - username: Administrator
+    uid: 500
+    gid: 500
+    homeDirectory: /Users/Administrator
+    shell: cmd.exe
+    password: "Str0ngAdm1nPw"
+    isSudo: true
+    groups:
+      - Administrators
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: Users
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: svc_acc
+          permissions:
+            owner: svc_acc
+            group: Users
+            mode: "755"
+          children:
+            - type: directory
+              name: Documents
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: notes.txt
+                  content: "UpdateSvc runs as SYSTEM.\nIts binary path is C:\\Program Files\\Updater\\update.exe — and it is NOT quoted.\nC:\\ is writable by everyone."
+                  size: 133
+                  permissions:
+                    owner: svc_acc
+                    group: Users
+                    mode: "644"
+        - type: directory
+          name: Administrator
+          permissions:
+            owner: Administrator
+            group: Administrators
+            mode: "700"
+          children:
+            - type: directory
+              name: Desktop
+              permissions:
+                owner: root
+                group: root
+                mode: "755"
+              children:
+                - type: file
+                  name: flag.txt
+                  content: "SYSTEM-only flag.\nCA{unqu0t3d_s3rv1c3}"
+                  size: 38
+                  permissions:
+                    owner: Administrator
+                    group: Administrators
+                    mode: "600"
+    - type: directory
+      name: Windows
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: Temp
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: update.log
+              content: "No updates yet.\n"
+              size: 16
+              permissions:
+                owner: SYSTEM
+                group: SYSTEM
+                mode: "666"
+    - type: directory
+      name: Program Files
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: Updater
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: update.exe
+              content: "ELF-like: the real updater binary (simulated)."
+              size: 46
+              permissions:
+                owner: SYSTEM
+                group: SYSTEM
+                mode: "755"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server

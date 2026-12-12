@@ -1,0 +1,39 @@
+- id: obj-home
+  title: "Fetch the homepage"
+  description: "Send a GET request to the site root and study the response."
+  type: command-executed
+  target: "curl http://10.10.10.50/"
+  points: 20
+  order: 1
+
+- id: obj-robots
+  title: "Read robots.txt"
+  description: "Fetch robots.txt to see which paths the site tells crawlers to avoid."
+  type: command-executed
+  target: "curl http://10.10.10.50/robots.txt"
+  points: 20
+  order: 2
+
+- id: obj-headers
+  title: "Inspect response headers"
+  description: "Send a HEAD request to see only the response headers and status line."
+  type: command-executed
+  target: "curl -I http://10.10.10.50/"
+  points: 15
+  order: 3
+
+- id: obj-method
+  title: "Send a POST request"
+  description: "Submit data to the contact page using a POST request."
+  type: command-executed
+  target: "curl -X POST -d \"name=alice\" http://10.10.10.50/contact"
+  points: 15
+  order: 4
+
+- id: obj-hidden
+  title: "Capture the hidden flag"
+  description: "Follow the trail from robots.txt to the hidden resource and capture the flag."
+  type: flag-captured
+  target: flag-hidden
+  points: 30
+  order: 5

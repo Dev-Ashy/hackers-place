@@ -1,0 +1,22 @@
+id: room-xss-reflected
+name: "Cross-Site Scripting (Reflected)"
+slug: xss-reflected
+description: "Your input is echoed back into the page without escaping. Drop a script payload into the search box and watch the lab confirm it executed in the browser."
+difficulty: medium
+category: web
+tags:
+  - web
+  - xss
+  - reflected-xss
+  - client-side
+  - owasp
+estimatedMinutes: 45
+points: 120
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Explain reflected XSS"
+  - "Identify unescaped output sinks"
+  - "Construct a script payload that executes"
+  - "Apply output encoding to fix it"

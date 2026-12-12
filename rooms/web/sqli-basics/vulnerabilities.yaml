@@ -1,0 +1,12 @@
+- id: sqli-login
+  name: "SQL Injection in Login Form"
+  description: "The login form directly concatenates user input into SQL queries without sanitization, allowing authentication bypass."
+  severity: critical
+  category: injection
+  location: "/login (POST)"
+  parameters:
+    - username
+    - password
+  prerequisites: []
+  exploitAction: "Send POST with username=' OR '1'='1' --"
+  flagId: flag-user

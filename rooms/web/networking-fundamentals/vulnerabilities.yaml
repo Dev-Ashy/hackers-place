@@ -1,0 +1,10 @@
+- id: excessive-port-exposure
+  name: "Excessive Port Exposure"
+  description: "The training host exposes several services (SSH, DNS, HTTP, HTTPS, RDP) with no firewall rules restricting them, unnecessarily enlarging the attack surface."
+  severity: medium
+  category: security-misconfiguration
+  location: "ports 22, 53, 80, 443, 3389"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Enumerate the open ports to map the attack surface."
+  flagId: ""

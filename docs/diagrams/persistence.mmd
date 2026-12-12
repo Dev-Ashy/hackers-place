@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant W as Stateless Worker (request 1)
+    participant P as Persistence Store
+    participant M as SimulationEngine (ephemeral)
+    participant W2 as Stateless Worker (request 2)
+
+    Note over W,M: Student A attacks sqli-basics
+    W->>M: startRoom(sqli-basics, A)
+    M->>M: createSession (deep-clone machine)
+    M-->>W: sessionId
+    W->>M: executeCommand("nmap -sV ...")
+    M-->>W: output
+    W->>P: save(session:A, { snapshot, meta })
+    W->>W: request ends — destroy instance
+
+    Note over P: NO running machines between requests
+
+    W2->>P: load(session:A)
+    P-->>W2: snapshot (machine + meta)
+    W2->>M2: createSession(snapshot) + re-register plugins + re-attach webApp + replay currentUser/cwd
+    M2-->>W2: sessionId
+    W2->>M2: executeCommand("curl ... /login")
+    M2-->>W2: output (SQLi still works, flags intact)
+    W2->>P: save(session:A, { snapshot, meta })

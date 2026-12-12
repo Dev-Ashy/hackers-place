@@ -1,0 +1,21 @@
+- id: broken-access-control-idor
+  name: "IDOR (Insecure Direct Object Reference)"
+  description: "The /profile endpoint trusts the id query parameter and does not verify the requester owns the resource."
+  severity: high
+  category: broken-access-control
+  location: "/profile?id=1"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Request /profile?id=1 to read a protected profile and its flag."
+  flagId: flag-idor
+
+- id: broken-access-control-privesc
+  name: "Vertical Privilege Escalation"
+  description: "The /admin console checks the role stored in a predictable session id, allowing an admin to impersonate themselves but also proving the role model is the only control."
+  severity: high
+  category: broken-access-control
+  location: "/admin"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Log in as admin and access /admin to capture the flag."
+  flagId: flag-admin

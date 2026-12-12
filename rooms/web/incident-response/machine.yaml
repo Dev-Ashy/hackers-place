@@ -1,0 +1,110 @@
+id: "machine-srv03"
+name: "Incident Response Lab"
+hostname: srv03
+os: linux
+interfaces:
+  - name: eth0
+    ip: "10.10.50.12"
+    netmask: "255.255.255.0"
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+  - number: 443
+    protocol: tcp
+    state: open
+    service: https
+services: []
+filesystem:
+  type: directory
+  name: "/"
+  permissions:
+    owner: root
+    group: root
+    mode: "755"
+  children:
+    - type: directory
+      name: home
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: analyst
+          owner: analyst
+          group: analyst
+          mode: "755"
+          children:
+            - type: file
+              name: "flag.txt"
+              content: "Incident documented. Web shell removed from /var/lib/www.\nCA{ir_result}"
+              owner: analyst
+              group: analyst
+              mode: "644"
+    - type: directory
+      name: var
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: directory
+          name: lib
+          owner: root
+          group: root
+          mode: "755"
+          children:
+            - type: directory
+              name: www
+              owner: root
+              group: root
+              mode: "755"
+              children:
+                - type: file
+                  name: "php-rev.php"
+                  content: "<?php exec(\"cat /etc/passwd\"); ?>"
+                  owner: "www-data"
+                  group: "www-data"
+                  mode: "644"
+    - type: directory
+      name: tmp
+      owner: root
+      group: root
+      mode: "755"
+      children:
+        - type: file
+          name: ".x"
+          content: MALICIOUS
+          owner: root
+          group: root
+          mode: "644"
+users:
+  - username: analyst
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/home/analyst"
+    shell: "/bin/bash"
+    password: "Security123!"
+    isSudo: false
+    groups:
+      - sudo
+    environment: {}
+  - username: "dev-op"
+    uid: 1000
+    gid: 1000
+    homeDirectory: "/home/dev-op"
+    shell: "/bin/bash"
+    password: dev123
+    isSudo: false
+    groups:
+      - staff
+    environment: {}
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - nginx
+  - sshd
+enforcePermissions: false

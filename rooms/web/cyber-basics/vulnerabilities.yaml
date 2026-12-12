@@ -1,0 +1,10 @@
+- id: verbose-banner
+  name: "Verbose Service Banner"
+  description: "The SSH banner discloses the exact OpenSSH version, giving attackers a starting point for version-specific exploits."
+  severity: low
+  category: information-disclosure
+  location: "port 22 (SSH)"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Connect to port 22 and read the banner to fingerprint the service version."
+  flagId: ""

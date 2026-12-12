@@ -1,0 +1,6 @@
+- id: flag-network
+  name: "Network Flag"
+  value: "CA{n3tw0rk_1s_th3_f0und4t10n}"
+  type: user
+  points: 20
+  location: "/etc/networks/docs/flag.txt"

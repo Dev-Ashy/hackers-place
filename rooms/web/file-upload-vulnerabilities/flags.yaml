@@ -1,0 +1,6 @@
+- id: flag-upload
+  name: "Webshell Flag"
+  value: "CA{w3bsh3ll_up10ad_rce}"
+  type: user
+  points: 80
+  location: "Returned by a .php webshell when it is executed"

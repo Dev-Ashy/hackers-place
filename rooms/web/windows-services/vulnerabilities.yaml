@@ -1,0 +1,10 @@
+- id: unquoted-service-path
+  name: "Unquoted Service Path"
+  description: "The UpdateSvc binary path contains spaces and is unquoted, so Windows will execute C:\\Program.exe if one exists. A user who can write to C:\\ gains SYSTEM."
+  severity: high
+  category: privilege-escalation
+  location: "UpdateSvc BINARY_PATH_NAME"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Plant C:\\Program.exe and restart the service to execute as SYSTEM."
+  flagId: flag-system

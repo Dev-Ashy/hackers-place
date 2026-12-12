@@ -1,0 +1,23 @@
+- id: obj-login
+  title: "Log in with default credentials"
+  description: "Log in to the employee portal using the admin account."
+  type: command-executed
+  target: 10.10.20.12/login
+  points: 30
+  order: 1
+
+- id: obj-idor
+  title: "Read another profile (IDOR)"
+  description: "Fetch an employee profile you should not have access to and read the flag inside it."
+  type: flag-captured
+  target: flag-idor
+  points: 60
+  order: 2
+
+- id: obj-privesc
+  title: "Escalate to the admin console"
+  description: "Present an admin session to the /admin console and capture the flag."
+  type: flag-captured
+  target: flag-admin
+  points: 60
+  order: 3

@@ -1,0 +1,47 @@
+- id: obj-ls
+  title: "Inspect the shared directory"
+  description: "List /opt/shared with details to see ownership and permissions."
+  type: command-executed
+  target: "ls -la /opt/shared"
+  points: 20
+  order: 1
+
+- id: obj-group-read
+  title: "Read the group file"
+  description: "Read the file your group can access in /opt/shared."
+  type: flag-captured
+  target: "flag-perms-group"
+  points: 40
+  order: 2
+
+- id: obj-denied
+  title: "Confirm what you cannot read"
+  description: "Try to read bob's confidential file and observe the denial."
+  type: command-executed
+  target: "cat /home/bob/confidential.txt"
+  points: 15
+  order: 3
+
+- id: obj-chmod
+  title: "Fix permissions with chmod"
+  description: "Use chmod to make your file readable by everyone."
+  type: command-executed
+  target: "chmod 644 /home/alice/shared.txt"
+  points: 25
+  order: 4
+
+- id: obj-flag-other
+  title: "Read the world-readable file"
+  description: "Read the file you just changed permissions on."
+  type: flag-captured
+  target: "flag-perms-other"
+  points: 25
+  order: 5
+
+- id: obj-bulletin
+  title: "Read the bulletin"
+  description: "Read the world-readable bulletin in /announcements."
+  type: command-executed
+  target: "cat /announcements/bulletin.txt"
+  points: 25
+  order: 6

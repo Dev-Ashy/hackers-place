@@ -1,0 +1,11 @@
+- id: dangerous-eval-pattern
+  name: "Dangerous Eval Pattern"
+  description: "risky.sh executes a user-supplied string with eval, allowing arbitrary command execution. This is a classic injection pattern."
+  severity: high
+  category: injection
+  location: "/home/dev/scripts/risky.sh"
+  parameters:
+    - "$1"
+  prerequisites: []
+  exploitAction: "Pass an arbitrary command as the script's first argument."
+  flagId: ""

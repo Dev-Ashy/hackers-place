@@ -1,0 +1,11 @@
+allowed:
+  - curl
+  - cat
+  - ls
+  - grep
+  - echo
+  - clear
+  - help
+restricted:
+  - rm
+  - dd

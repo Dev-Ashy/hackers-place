@@ -1,0 +1,33 @@
+- objectiveId: obj-whoami
+  hints:
+    - "The whoami command prints your username."
+  cost: 1
+
+- objectiveId: obj-uname
+  hints:
+    - "uname -a prints kernel name, hostname, and release."
+  cost: 1
+
+- objectiveId: obj-os
+  hints:
+    - "cat /etc/os-release"
+    - "Look in /etc for system configuration files."
+  cost: 2
+
+- objectiveId: obj-passwd
+  hints:
+    - "cat /etc/passwd"
+    - "Each line is one account: name:x:uid:gid:..."
+  cost: 2
+
+- objectiveId: obj-find
+  hints:
+    - "find / -name flag.txt"
+    - "The flag file lives in your home directory."
+  cost: 2
+
+- objectiveId: obj-flag
+  hints:
+    - "cat /home/student/flag.txt"
+    - "Flags look like CA{...}."
+  cost: 1

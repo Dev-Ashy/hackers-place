@@ -1,0 +1,23 @@
+id: room-linux-users-and-groups
+name: "Users and Groups"
+slug: linux-users-and-groups
+description: "Accounts are the keys to the kingdom. Enumerate users and groups, read the deployment file your group can access, find a leaked password, switch users with su, and capture the admin flag."
+difficulty: easy
+category: linux
+tags:
+  - linux
+  - users
+  - groups
+  - su
+  - privileges
+estimatedMinutes: 45
+points: 150
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Linux File Permissions"
+learningOutcomes:
+  - "Enumerate users via /etc/passwd"
+  - "Check group membership with groups and id"
+  - "Read files protected by group membership"
+  - "Use su to switch users with a known password"

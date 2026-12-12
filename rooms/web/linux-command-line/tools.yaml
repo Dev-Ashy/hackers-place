@@ -1,0 +1,26 @@
+allowed:
+  - whoami
+  - id
+  - pwd
+  - ls
+  - cd
+  - cat
+  - head
+  - tail
+  - grep
+  - find
+  - hostname
+  - uname
+  - echo
+  - wc
+  - base64
+  - md5sum
+  - sha1sum
+  - sha256sum
+  - clear
+  - help
+restricted:
+  - rm
+  - dd
+  - shutdown
+  - reboot

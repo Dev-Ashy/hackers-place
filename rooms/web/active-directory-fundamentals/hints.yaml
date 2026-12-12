@@ -1,0 +1,9 @@
+- objectiveId: obj-whoami
+  hints:
+    - "Try: whoami"
+  cost: 1
+
+- objectiveId: obj-read
+  hints:
+    - "type /Users/analyst/Documents/ad-notes.txt"
+  cost: 1

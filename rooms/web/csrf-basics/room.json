@@ -1,0 +1,326 @@
+{
+  "id": "room-csrf-basics",
+  "name": "CSRF Basics",
+  "slug": "csrf-basics",
+  "description": "Understand Cross-Site Request Forgery (CSRF) attacks. Learn how missing CSRF tokens allow attackers to forge requests on behalf of authenticated users.",
+  "difficulty": "medium",
+  "category": "web",
+  "estimatedMinutes": 25,
+  "points": 200,
+  "author": "cyber-arena",
+  "requiredSkills": ["HTTP basics", "Linux command line", "HTML forms"],
+  "learningOutcomes": [
+    "Understand what CSRF attacks are",
+    "Identify missing CSRF protection in forms",
+    "Understand how CSRF tokens prevent forgery",
+    "Recognize the difference between protected and unprotected forms"
+  ],
+  "allowedTools": [
+    "nmap", "curl", "ls", "cd", "pwd", "cat", "echo", "whoami", "id",
+    "hostname", "uname", "ifconfig", "ip", "ps", "find", "grep",
+    "head", "tail", "clear", "help"
+  ],
+  "machine": {
+    "id": "machine-csrf-basics",
+    "name": "CSRF Vulnerable Web Server",
+    "hostname": "target",
+    "os": "linux",
+    "interfaces": [
+      { "name": "eth0", "ip": "10.10.20.20", "netmask": "255.255.255.0" }
+    ],
+    "ports": [
+      { "number": 22, "protocol": "tcp", "state": "open", "service": "ssh", "version": "OpenSSH 8.2p1 Ubuntu-4ubuntu0.3", "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3" },
+      { "number": 80, "protocol": "tcp", "state": "open", "service": "http", "version": "Apache/2.4.41 (Ubuntu)", "banner": "Apache/2.4.41 (Ubuntu)" }
+    ],
+    "services": [
+      {
+        "id": "svc-ssh",
+        "name": "openssh",
+        "displayName": "OpenSSH Server",
+        "version": "8.2p1",
+        "port": 22,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.3",
+        "vulnerabilityIds": []
+      },
+      {
+        "id": "svc-http",
+        "name": "apache",
+        "displayName": "Apache HTTP Server",
+        "version": "2.4.41",
+        "port": 80,
+        "protocol": "tcp",
+        "state": "listening",
+        "banner": "Apache/2.4.41 (Ubuntu)",
+        "vulnerabilityIds": ["vuln-csrf"]
+      }
+    ],
+    "filesystem": {
+      "name": "/",
+      "type": "directory",
+      "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+      "size": 0,
+      "modifiedAt": 1625097600000,
+      "children": [
+        {
+          "name": "home",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "admin",
+              "type": "directory",
+              "permissions": { "owner": "admin", "group": "admin", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "user.txt",
+                  "type": "file",
+                  "permissions": { "owner": "admin", "group": "admin", "mode": "-rw-r--r--" },
+                  "content": "CYBER{csrf_pr3v3nt10n_n0w}",
+                  "size": 27,
+                  "modifiedAt": 1625097600000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "etc",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "passwd",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nadmin:x:1000:1000:Admin User:/home/admin:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin",
+              "size": 120,
+              "modifiedAt": 1625097600000
+            },
+            {
+              "name": "hostname",
+              "type": "file",
+              "permissions": { "owner": "root", "group": "root", "mode": "-rw-r--r--" },
+              "content": "target",
+              "size": 6,
+              "modifiedAt": 1625097600000
+            }
+          ]
+        },
+        {
+          "name": "var",
+          "type": "directory",
+          "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": [
+            {
+              "name": "www",
+              "type": "directory",
+              "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+              "size": 0,
+              "modifiedAt": 1625097600000,
+              "children": [
+                {
+                  "name": "html",
+                  "type": "directory",
+                  "permissions": { "owner": "www-data", "group": "www-data", "mode": "drwxr-xr-x" },
+                  "size": 0,
+                  "modifiedAt": 1625097600000,
+                  "children": [
+                    {
+                      "name": "index.html",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome - CSRF Lab</title></head>\n<body>\n<h1>Welcome to the CSRF Lab</h1>\n<p>This application demonstrates Cross-Site Request Forgery vulnerabilities.</p>\n<ul>\n<li><a href=\"/transfer\">Transfer Funds</a></li>\n<li><a href=\"/email\">Change Email</a></li>\n</ul>\n</body>\n</html>",
+                      "size": 300,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "transfer.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Vulnerable transfer form - NO CSRF token\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n    $toAccount = $_POST['toAccount'] ?? '';\n    $amount = $_POST['amount'] ?? '';\n    // Transfer processed without CSRF verification\n    echo '<!DOCTYPE html><html><head><title>Transfer Complete</title></head><body>';\n    echo '<h1>Transfer Complete</h1>';\n    echo '<p>Transferred $' . htmlspecialchars($amount) . ' to account ' . htmlspecialchars($toAccount) . '</p>';\n    echo '<p><a href=\"/\">Back to Home</a></p>';\n    echo '</body></html>';\n    exit;\n}\n// Display form\necho '<!DOCTYPE html><html><head><title>Transfer Funds</title></head><body>';\necho '<h1>Transfer Funds</h1>';\necho '<form method=\"POST\">';\necho '<label>To Account: <input type=\"text\" name=\"toAccount\"></label><br>';\necho '<label>Amount: <input type=\"text\" name=\"amount\"></label><br>';\necho '<input type=\"submit\" value=\"Transfer\">';\necho '</form>';\necho '<p><a href=\"/\">Back to Home</a></p>';\necho '</body></html>';\n?>",
+                      "size": 700,
+                      "modifiedAt": 1625097600000
+                    },
+                    {
+                      "name": "email.php",
+                      "type": "file",
+                      "permissions": { "owner": "www-data", "group": "www-data", "mode": "-rw-r--r--" },
+                      "content": "<?php\n// Protected email change form - has CSRF token\nsession_start();\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {\n        echo '<!DOCTYPE html><html><head><title>Error</title></head><body>';\n        echo '<h1>CSRF Token Mismatch</h1>';\n        echo '<p>Invalid or missing CSRF token. Request rejected.</p>';\n        echo '<p><a href=\"/email\">Try again</a></p>';\n        echo '</body></html>';\n        exit;\n    }\n    $email = $_POST['email'] ?? '';\n    echo '<!DOCTYPE html><html><head><title>Email Updated</title></head><body>';\n    echo '<h1>Email Updated</h1>';\n    echo '<p>Email changed to: ' . htmlspecialchars($email) . '</p>';\n    echo '<p><a href=\"/\">Back to Home</a></p>';\n    echo '</body></html>';\n    exit;\n}\n$_SESSION['csrf_token'] = bin2hex(random_bytes(32));\necho '<!DOCTYPE html><html><head><title>Change Email</title></head><body>';\necho '<h1>Change Email</h1>';\necho '<form method=\"POST\">';\necho '<label>New Email: <input type=\"text\" name=\"email\"></label><br>';\necho '<input type=\"hidden\" name=\"csrf_token\" value=\"' . $_SESSION['csrf_token'] . '\">';\necho '<input type=\"submit\" value=\"Update\">';\necho '</form>';\necho '<p><a href=\"/\">Back to Home</a></p>';\necho '</body></html>';\n?>",
+                      "size": 950,
+                      "modifiedAt": 1625097600000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tmp",
+          "type": "directory",
+          "permissions": { "owner": "root", "group": "root", "mode": "drwxrwxrwt" },
+          "size": 0,
+          "modifiedAt": 1625097600000,
+          "children": []
+        }
+      ]
+    },
+    "users": [
+      {
+        "username": "root",
+        "uid": 0,
+        "gid": 0,
+        "homeDirectory": "/root",
+        "shell": "/bin/bash",
+        "password": "toor",
+        "isSudo": true,
+        "groups": ["root"],
+        "environment": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "USER": "root" }
+      },
+      {
+        "username": "admin",
+        "uid": 1000,
+        "gid": 1000,
+        "homeDirectory": "/home/admin",
+        "shell": "/bin/bash",
+        "password": "admin123",
+        "isSudo": false,
+        "groups": ["admin", "sudo"],
+        "environment": { "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/admin", "USER": "admin" }
+      },
+      {
+        "username": "www-data",
+        "uid": 33,
+        "gid": 33,
+        "homeDirectory": "/var/www",
+        "shell": "/usr/sbin/nologin",
+        "isSudo": false,
+        "groups": ["www-data"],
+        "environment": {}
+      }
+    ],
+    "databases": [],
+    "vulnerabilities": [
+      {
+        "id": "vuln-csrf",
+        "name": "CSRF - Missing Token in Transfer Form",
+        "description": "The money transfer form at /transfer processes requests without a CSRF token, making it vulnerable to Cross-Site Request Forgery. The email change form at /email includes a CSRF token for comparison.",
+        "severity": "high",
+        "category": "broken-access-control",
+        "location": "POST /transfer",
+        "parameters": ["toAccount", "amount"],
+        "prerequisites": ["port:80", "service:apache"],
+        "exploitAction": "Craft a forged POST request to /transfer from an external page",
+        "flagId": "flag-1"
+      }
+    ],
+    "flags": [
+      {
+        "id": "flag-1",
+        "name": "user.txt",
+        "value": "CYBER{csrf_pr3v3nt10n_n0w}",
+        "type": "user",
+        "points": 200,
+        "location": "/home/admin/user.txt",
+        "isCaptured": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "obj-1",
+        "type": "capture-flag",
+        "description": "Capture the user.txt flag by exploiting CSRF vulnerabilities",
+        "target": "flag-1",
+        "isCompleted": false,
+        "points": 200
+      }
+    ],
+    "firewallRules": [],
+    "dns": [],
+    "environment": {
+      "LANG": "en_US.UTF-8",
+      "TERM": "xterm-256color"
+    },
+    "installedApps": ["nmap", "curl", "vim", "nano", "ls", "cat", "grep", "find"]
+  },
+  "webApp": {
+    "hostname": "10.10.20.20",
+    "port": 80,
+    "pages": [
+      {
+        "path": "/",
+        "type": "static",
+        "content": "<!DOCTYPE html>\n<html>\n<head><title>Welcome - CSRF Lab</title></head>\n<body>\n<h1>Welcome to the CSRF Lab</h1>\n<p>This application demonstrates Cross-Site Request Forgery vulnerabilities.</p>\n<ul>\n<li><a href=\"/transfer\">Transfer Funds</a></li>\n<li><a href=\"/email\">Change Email</a></li>\n</ul>\n</body>\n</html>"
+      },
+      {
+        "path": "/transfer",
+        "type": "csrf-vulnerable",
+        "parameters": ["toAccount", "amount"],
+        "pageHtml": "<!DOCTYPE html>\n<html>\n<head><title>Transfer Funds</title></head>\n<body>\n<h1>Transfer Funds</h1>\n<form method=\"POST\">\n<label>To Account: <input type=\"text\" name=\"toAccount\"></label><br>\n<label>Amount: <input type=\"text\" name=\"amount\"></label><br>\n<input type=\"submit\" value=\"Transfer\">\n</form>\n<p><a href=\"/\">Back to Home</a></p>\n</body>\n</html>"
+      },
+      {
+        "path": "/email",
+        "type": "csrf-protected",
+        "parameters": ["email", "csrf_token"],
+        "pageHtml": "<!DOCTYPE html>\n<html>\n<head><title>Change Email</title></head>\n<body>\n<h1>Change Email</h1>\n<form method=\"POST\">\n<label>New Email: <input type=\"text\" name=\"email\"></label><br>\n<!-- CSRF token is included as a hidden field -->\n<input type=\"hidden\" name=\"csrf_token\" value=\"{token}\">\n<input type=\"submit\" value=\"Update\">\n</form>\n<p><a href=\"/\">Back to Home</a></p>\n</body>\n</html>"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Explore the Application",
+      "description": "Use curl to fetch the web application and discover what pages are available.",
+      "hints": [
+        "Use curl to visit the homepage",
+        "Command: curl http://10.10.20.20/",
+        "Look for links to other pages"
+      ],
+      "points": 25,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*10\\.10\\.20\\.20"
+      }
+    },
+    {
+      "id": "task-2",
+      "title": "Identify Missing CSRF Protection",
+      "description": "Examine the transfer form to confirm it is missing CSRF protection. Compare it with the email form which has a CSRF token.",
+      "hints": [
+        "Fetch the transfer page: curl http://10.10.20.20/transfer",
+        "Compare it with the email page: curl http://10.10.20.20/email",
+        "Notice the email form has a hidden csrf_token field, but the transfer form does not"
+      ],
+      "points": 75,
+      "completion": {
+        "type": "command-executed",
+        "target": "curl.*/transfer|curl.*transfer"
+      }
+    },
+    {
+      "id": "task-3",
+      "title": "Capture the Flag",
+      "description": "Read the flag file from the compromised machine.",
+      "hints": [
+        "If you have shell access, navigate to the admin home directory",
+        "Command: cat /home/admin/user.txt",
+        "The flag is stored in user.txt"
+      ],
+      "points": 100,
+      "completion": {
+        "type": "flag-captured",
+        "target": "flag-1"
+      }
+    }
+  ]
+}

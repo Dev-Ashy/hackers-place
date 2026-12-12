@@ -1,0 +1,39 @@
+- id: obj-home
+  title: "Fetch the storefront"
+  description: "Send a GET request to the storefront homepage."
+  type: command-executed
+  target: "curl http://10.10.10.60/"
+  points: 20
+  order: 1
+
+- id: obj-headers
+  title: "Inspect the server response"
+  description: "Look at the response headers the web server sends back."
+  type: command-executed
+  target: "curl -I http://10.10.10.60/"
+  points: 15
+  order: 2
+
+- id: obj-servers
+  title: "Read the web server briefing"
+  description: "Read how web servers and applications fit together in a LAMP stack."
+  type: command-executed
+  target: "cat /etc/webapps/docs/servers.txt"
+  points: 25
+  order: 3
+
+- id: obj-sessions
+  title: "Understand sessions and cookies"
+  description: "Read how sessions and cookies maintain state across requests."
+  type: command-executed
+  target: "cat /etc/webapps/docs/sessions-cookies.txt"
+  points: 20
+  order: 4
+
+- id: obj-flag
+  title: "Capture the web flag"
+  description: "Read the flag in the web application docs directory."
+  type: flag-captured
+  target: flag-web
+  points: 20
+  order: 5

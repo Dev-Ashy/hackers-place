@@ -1,0 +1,20 @@
+- id: "flag-dom-user"
+  name: "Domain user"
+  value: "CA{domain_user}"
+  type: user
+  points: 50
+  location: "/Users/ops/Desktop/flag.txt"
+
+- id: "flag-dom-backup"
+  name: "Backup account"
+  value: "CA{domain_backup}"
+  type: user
+  points: 60
+  location: "BackupStore backup.txt"
+
+- id: "flag-dom-root"
+  name: "Root access"
+  value: "CA{domain_root}"
+  type: user
+  points: 80
+  location: "AdminsOnly root.txt"

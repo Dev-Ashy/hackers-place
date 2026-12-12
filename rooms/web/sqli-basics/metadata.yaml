@@ -1,0 +1,21 @@
+id: room-sqli-basics
+name: "SQL Injection Basics"
+slug: sqli-basics
+description: "Learn SQL injection fundamentals through a realistic login bypass scenario. Discover how improper input validation allows attackers to manipulate database queries."
+difficulty: easy
+category: web
+tags:
+  - sqli
+  - injection
+  - web
+  - authentication
+estimatedMinutes: 45
+points: 200
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills: []
+learningOutcomes:
+  - "Understand how SQL injection vulnerabilities occur"
+  - "Perform a login bypass using SQL injection"
+  - "Recognize different SQL injection techniques"
+  - "Learn how to prevent SQL injection in applications"

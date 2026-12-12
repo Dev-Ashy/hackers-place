@@ -1,0 +1,24 @@
+- objectiveId: obj-method
+  hints:
+    - "Your home directory has the methodology document."
+    - "Use: cat /home/recon/methodology.txt"
+  cost: 3
+
+- objectiveId: obj-dorks
+  hints:
+    - "Use: cat /home/recon/dork-cheatsheet.txt"
+    - "Look at the operators: site:, inurl:, filetype:."
+  cost: 3
+
+- objectiveId: obj-grep
+  hints:
+    - "grep finds lines matching a pattern."
+    - "Try: grep shieldcorp.com /home/recon/sample-results.txt"
+    - "Email addresses follow the pattern name@domain."
+  cost: 5
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in your home directory."
+    - "Use: cat /home/recon/flag.txt"
+  cost: 5

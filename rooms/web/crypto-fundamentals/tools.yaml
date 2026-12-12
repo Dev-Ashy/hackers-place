@@ -1,0 +1,14 @@
+allowed:
+  - base64
+  - sha256sum
+  - sha1sum
+  - md5sum
+  - cat
+  - ls
+  - grep
+  - echo
+  - clear
+  - help
+restricted:
+  - rm
+  - dd

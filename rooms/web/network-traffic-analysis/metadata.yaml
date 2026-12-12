@@ -1,0 +1,18 @@
+id: room-network-traffic-analysis
+name: "Network Traffic Analysis"
+slug: network-traffic-analysis
+description: "Open a packet capture, isolate the assaultive traffic, identify the exfiltration, and extract the embedded flag from the pcap."
+difficulty: medium
+category: blue-team
+estimatedMinutes: 40
+points: 70
+author: "Cyber Arena"
+requiredSkills:
+  - "tshark"
+  - "pcap"
+  - "Protocols"
+learningOutcomes:
+  - "Process pcaps with tshark"
+  - "Filter sessions and endpoints"
+  - "Correlate network indicators"
+  - "Extract leaked data from captures"

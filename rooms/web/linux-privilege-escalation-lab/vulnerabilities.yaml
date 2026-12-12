@@ -1,0 +1,21 @@
+- id: sudo-nopasswd
+  name: "Passwordless Sudo for a Web Account"
+  description: "The web account is in sudoers with NOPASSWD, giving full root command execution."
+  severity: critical
+  category: privilege-escalation
+  location: "sudoers -> web user"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Run sudo cat /root/root.txt to read the root flag."
+  flagId: flag-privesc-root
+
+- id: group-readable-secret
+  name: "Web Group-Readable Data"
+  description: "Application data readable by the www-data group leaks a flag."
+  severity: medium
+  category: misconfiguration
+  location: "/var/www/secret/user.txt"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read it as the web account."
+  flagId: flag-privesc-user

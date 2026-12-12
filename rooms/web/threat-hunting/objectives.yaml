@@ -1,0 +1,20 @@
+- id: obj-hunt-find
+  title: "Locate suspicious binaries"
+  description: "Find the unusual file in /usr/local/bin."
+  type: command-executed
+  target: "find / -name .upd"
+  points: 20
+
+- id: obj-hunt-upd
+  title: "Inspect the artifact"
+  description: "Read the hidden updater script."
+  type: command-executed
+  target: "cat /usr/local/bin/.upd"
+  points: 20
+
+- id: obj-hunt-flag
+  title: "Read the hunt report"
+  description: "Read the watchdog flag."
+  type: command-executed
+  target: "cat /home/hunter/flag.txt"
+  points: 30

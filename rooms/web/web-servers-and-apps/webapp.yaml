@@ -1,0 +1,9 @@
+hostname: 10.10.10.60
+port: 80
+template: static-site
+templateConfig:
+  appName: "Storefront"
+  homeTitle: "Welcome to the Storefront"
+  homeBody: "A fictional online store used to study how web applications are built and served."
+  aboutTitle: "Our Tech"
+  aboutBody: "This demo runs a LAMP stack: Apache, MySQL, and PHP."

@@ -1,0 +1,41 @@
+- id: obj-whoami
+  title: "Verify your domain account"
+  description: "Run whoami to confirm you are logged in to the domain."
+  type: command-executed
+  target: "whoami"
+  points: 20
+
+- id: obj-host
+  title: "Identify the host"
+  description: "Run hostname to confirm the machine."
+  type: command-executed
+  target: "hostname"
+  points: 20
+
+- id: obj-sys
+  title: "Read system information"
+  description: "Run systeminfo to identify the machine."
+  type: command-executed
+  target: "systeminfo"
+  points: 20
+
+- id: obj-netuser
+  title: "List user accounts"
+  description: "Run net user to see domain accounts."
+  type: command-executed
+  target: "net user"
+  points: 20
+
+- id: obj-read
+  title: "Read the AD primer"
+  description: "Read the AD notes file."
+  type: command-executed
+  target: "type /Users/analyst/Documents/ad-notes.txt"
+  points: 20
+
+- id: obj-flag
+  title: "Capture the user flag"
+  description: "Read the flag file."
+  type: command-executed
+  target: "type /Users/analyst/Documents/flag.txt"
+  points: 30

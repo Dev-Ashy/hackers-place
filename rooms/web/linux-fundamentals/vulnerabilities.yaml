@@ -1,0 +1,10 @@
+- id: n/a
+  name: "N/A"
+  description: "No intentional vulnerability in this fundamentals room."
+  severity: low
+  category: informational
+  location: "whole machine"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Explore the machine and capture the flag."
+  flagId: flag-linux-fund

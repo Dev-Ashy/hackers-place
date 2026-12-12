@@ -1,0 +1,10 @@
+allowed:
+  - nmap
+  - curl
+  - wget
+  - whoami
+  - cat
+  - ls
+restricted:
+  - rm
+  - dd

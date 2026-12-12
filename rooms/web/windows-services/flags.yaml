@@ -1,0 +1,6 @@
+- id: flag-system
+  name: "SYSTEM Service Flag"
+  value: "CA{unqu0t3d_s3rv1c3}"
+  type: user
+  points: 55
+  location: "Readable only by SYSTEM (revealed when the service runs your planted binary)"

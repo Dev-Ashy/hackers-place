@@ -1,0 +1,6 @@
+- id: flag-win-fund
+  name: "Windows Fundamentals Flag"
+  value: "CA{w1nd0ws_b4s1cs}"
+  type: user
+  points: 25
+  location: "/Users/tech/Documents/flag.txt"

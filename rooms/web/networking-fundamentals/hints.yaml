@@ -1,0 +1,33 @@
+- objectiveId: obj-hostname
+  hints:
+    - "Run: hostname — it prints the system's hostname."
+  cost: 3
+
+- objectiveId: obj-ip
+  hints:
+    - "Run: ip addr — it shows all network interfaces and their addresses."
+    - "You should see eth0 with 10.10.10.40/24."
+  cost: 3
+
+- objectiveId: obj-osi
+  hints:
+    - "Docs live in /etc/networks/docs/."
+    - "Use: cat /etc/networks/docs/osi-model.txt"
+  cost: 3
+
+- objectiveId: obj-ports
+  hints:
+    - "Use: cat /etc/networks/docs/ports.txt"
+    - "You can also grep for a protocol: grep tcp /etc/networks/docs/ports.txt"
+  cost: 3
+
+- objectiveId: obj-dns
+  hints:
+    - "Use: cat /etc/networks/docs/dns.txt"
+  cost: 3
+
+- objectiveId: obj-flag
+  hints:
+    - "There is a flag.txt in the docs directory."
+    - "Use: cat /etc/networks/docs/flag.txt"
+  cost: 5

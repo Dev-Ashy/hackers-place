@@ -1,0 +1,6 @@
+- id: "flag-ad-fund"
+  name: "AD Fundamentals"
+  value: "CA{ad_fundamentals}"
+  type: user
+  points: 40
+  location: "/Users/analyst/Documents/flag.txt"

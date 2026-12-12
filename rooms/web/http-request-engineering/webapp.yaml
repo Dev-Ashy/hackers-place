@@ -1,0 +1,20 @@
+hostname: 10.10.10.50
+port: 80
+template: static-site
+templateConfig:
+  appName: "ShieldCorp"
+  homeTitle: "ShieldCorp Security Consulting"
+  homeBody: "We help companies defend their networks. Contact us to learn more."
+  aboutTitle: "About ShieldCorp"
+  aboutBody: "ShieldCorp was founded in 2019 to make enterprise security approachable."
+  robots:
+    - "/admin"
+    - "/hidden"
+    - "/backup"
+  hiddenFiles:
+    - path: /hidden
+      title: "Restricted"
+      content: "You found a restricted resource that should not be public.\nFlag: CA{h1dd3n_in_pl41n_s1ght}"
+    - path: /admin
+      title: "Admin"
+      content: "Admin panel. Access should be restricted to authorized staff."

@@ -1,0 +1,21 @@
+- id: info-leak-500
+  name: "Sensitive Data Exposure via Error Page"
+  description: "The /crash endpoint returns a 500 error page that leaks the application lock value (a flag)."
+  severity: medium
+  category: information-disclosure
+  location: "/crash"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Request /crash to read the leaked configuration flag."
+  flagId: flag-http
+
+- id: header-gated-debug
+  name: "Debug Endpoint Guarded by Client Header"
+  description: "The /debug endpoint is protected only by a client-supplied X-Debug header, giving anyone who knows the header full access."
+  severity: low
+  category: security-misconfiguration
+  location: "/debug"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Send X-Debug: on to retrieve the flag."
+  flagId: flag-http-debug

@@ -1,0 +1,145 @@
+id: machine-networking-fundamentals
+name: "Networked Server"
+hostname: networking-box
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.10.40
+    netmask: 255.255.255.0
+  - name: lo
+    ip: 127.0.0.1
+    netmask: 255.0.0.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+  - number: 53
+    protocol: udp
+    state: open
+    service: domain
+    version: "BIND 9.16"
+    banner: ""
+  - number: 80
+    protocol: tcp
+    state: open
+    service: http
+    version: "Apache/2.4.41"
+    banner: ""
+  - number: 443
+    protocol: tcp
+    state: open
+    service: https
+    version: "Apache/2.4.41"
+    banner: ""
+  - number: 3389
+    protocol: tcp
+    state: open
+    service: rdp
+    version: "Microsoft RDP"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: netadmin
+    uid: 1003
+    gid: 1003
+    homeDirectory: /home/netadmin
+    shell: /bin/bash
+    password: "N3t_Adm1n_Tr@1n"
+    isSudo: false
+    groups:
+      - netadmins
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      children:
+        - type: directory
+          name: netadmin
+          children:
+            - type: file
+              name: notes.txt
+              content: "Network reference docs are in /etc/networks/docs/\nRemember: 10.10.10.40/24 is this host."
+              size: 84
+              modifiedAt: "2024-02-05T09:00:00Z"
+              permissions:
+                owner: netadmin
+                group: netadmins
+                mode: "644"
+    - type: directory
+      name: etc
+      children:
+        - type: directory
+          name: networks
+          children:
+            - type: directory
+              name: docs
+              children:
+                - type: file
+                  name: osi-model.txt
+                  content: "THE OSI MODEL - 7 layers\n\n7. Application    - HTTP, DNS, SMTP (what the user sees)\n6. Presentation   - encoding, encryption\n5. Session        - maintains connections\n4. Transport      - TCP/UDP, ports          <-- firewalls filter here\n3. Network        - IP addressing, routing  <-- ACLs and VPNs live here\n2. Data Link      - MAC addresses, ARP\n1. Physical       - cables, radio waves\n\nSecurity tools appear at every layer. A firewall inspects layers 3-4,\nproxies work at layer 7, and 802.1X protects layer 2."
+                  size: 470
+                  modifiedAt: "2024-02-05T09:00:00Z"
+                  permissions:
+                    owner: netadmin
+                    group: netadmins
+                    mode: "644"
+                - type: file
+                  name: tcp-udp.txt
+                  content: "TCP vs UDP\n\nTCP (Transmission Control Protocol):\n- Reliable: guarantees delivery, retransmits lost data\n- Connection-oriented: three-way handshake (SYN, SYN-ACK, ACK)\n- Used by: HTTP, HTTPS, SSH, SMTP\n\nUDP (User Datagram Protocol):\n- Fast but unreliable: no guarantee of delivery\n- Connectionless: no handshake\n- Used by: DNS, DHCP, VoIP, video streaming\n\nOne quick analogy: TCP is a registered letter (delivery confirmed);\nUDP is a postcard (sent and hoped for)."
+                  size: 420
+                  modifiedAt: "2024-02-05T09:00:00Z"
+                  permissions:
+                    owner: netadmin
+                    group: netadmins
+                    mode: "644"
+                - type: file
+                  name: ports.txt
+                  content: "COMMON PORTS\n\n  20/21  FTP        - file transfer (insecure, plaintext)\n    22   SSH        - secure remote shell\n    23   Telnet     - insecure remote shell (avoid!)\n    25   SMTP       - email sending\n    53   DNS        - name resolution\n    80   HTTP       - web (plaintext)\n   443   HTTPS      - web (encrypted TLS)\n  3389   RDP        - Windows remote desktop\n\nSecurity mindset: every open port is a potential attack surface.\nThe fewer ports exposed, the smaller your attack surface."
+                  size: 380
+                  modifiedAt: "2024-02-05T09:00:00Z"
+                  permissions:
+                    owner: netadmin
+                    group: netadmins
+                    mode: "644"
+                - type: file
+                  name: dns.txt
+                  content: "DNS - The internet's phonebook\n\nDNS (Domain Name System) translates human names to IP addresses:\n\n    www.shieldcorp.example -> 10.10.10.50\n\nFlow of a lookup:\n1. Your computer asks its configured DNS server\n2. The server answers with the IP (or forwards the question up the chain)\n3. Your browser connects to the IP\n\nSecurity angle: if an attacker controls DNS answers, they can redirect\nusers anywhere. This is called DNS poisoning or cache poisoning.\n\nThis host answers DNS on UDP port 53."
+                  size: 400
+                  modifiedAt: "2024-02-05T09:00:00Z"
+                  permissions:
+                    owner: netadmin
+                    group: netadmins
+                    mode: "644"
+                - type: file
+                  name: flag.txt
+                  content: "CA{n3tw0rk_1s_th3_f0und4t10n}"
+                  size: 30
+                  modifiedAt: "2024-02-05T09:00:00Z"
+                  permissions:
+                    owner: netadmin
+                    group: netadmins
+                    mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+  - bind9
+  - apache2

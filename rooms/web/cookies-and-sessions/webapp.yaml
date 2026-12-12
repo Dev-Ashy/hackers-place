@@ -1,0 +1,7 @@
+hostname: 10.10.20.11
+port: 80
+template: vuln-session
+templateConfig:
+  appName: "Session Lab"
+  flag: "CA{s3ss10n_f1x4t10n_byp4ss}"
+  database: webapp

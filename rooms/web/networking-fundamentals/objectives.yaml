@@ -1,0 +1,47 @@
+- id: obj-hostname
+  title: "Identify the host"
+  description: "Check the hostname of the machine you are working on."
+  type: command-executed
+  target: "hostname"
+  points: 10
+  order: 1
+
+- id: obj-ip
+  title: "Inspect network interfaces"
+  description: "Show the machine's IP addresses with the ip command."
+  type: command-executed
+  target: "ip addr"
+  points: 20
+  order: 2
+
+- id: obj-osi
+  title: "Read the OSI model reference"
+  description: "Read the OSI model documentation to understand the seven layers."
+  type: command-executed
+  target: "cat /etc/networks/docs/osi-model.txt"
+  points: 20
+  order: 3
+
+- id: obj-ports
+  title: "Review common ports"
+  description: "Read the ports reference to learn which services use which ports."
+  type: command-executed
+  target: "cat /etc/networks/docs/ports.txt"
+  points: 15
+  order: 4
+
+- id: obj-dns
+  title: "Understand DNS"
+  description: "Read the DNS reference to learn how names resolve to addresses."
+  type: command-executed
+  target: "cat /etc/networks/docs/dns.txt"
+  points: 15
+  order: 5
+
+- id: obj-flag
+  title: "Capture the network flag"
+  description: "Read the flag file in the network documentation directory."
+  type: flag-captured
+  target: flag-network
+  points: 20
+  order: 6

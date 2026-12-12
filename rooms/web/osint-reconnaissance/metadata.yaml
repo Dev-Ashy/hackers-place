@@ -1,0 +1,23 @@
+id: room-osint-reconnaissance
+name: "OSINT and Reconnaissance"
+slug: osint-reconnaissance
+description: "The first phase of every engagement happens before any scan: passive intelligence. Learn OSINT methodology, Google dorking, and how to pivot from public data to a target's weak spots."
+difficulty: easy
+category: fundamentals
+tags:
+  - osint
+  - reconnaissance
+  - google-dorking
+  - threat-intel
+  - information-gathering
+estimatedMinutes: 45
+points: 100
+author: "Cyber Arena"
+version: "1.0.0"
+requiredSkills:
+  - "Basic Linux command line"
+learningOutcomes:
+  - "Describe the OSINT process and its legal boundaries"
+  - "Write effective Google dorks to find exposed information"
+  - "Extract and pivot on public data like emails and metadata"
+  - "Understand how reconnaissance feeds into a full engagement"

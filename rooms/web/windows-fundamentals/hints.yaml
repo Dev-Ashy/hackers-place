@@ -1,0 +1,31 @@
+- objectiveId: obj-whoami
+  hints:
+    - "whoami prints your username."
+  cost: 1
+
+- objectiveId: obj-ver
+  hints:
+    - "ver prints the Windows version."
+  cost: 1
+
+- objectiveId: obj-systeminfo
+  hints:
+    - "systeminfo prints host, OS name/version, and more."
+  cost: 2
+
+- objectiveId: obj-dir
+  hints:
+    - "dir <path> lists a directory."
+    - "dir /Users/tech"
+  cost: 2
+
+- objectiveId: obj-net
+  hints:
+    - "net user lists local accounts."
+    - "You should see tech and Administrator."
+  cost: 2
+
+- objectiveId: obj-flag
+  hints:
+    - "type /Users/tech/Documents/flag.txt"
+  cost: 2

@@ -1,0 +1,34 @@
+- objectiveId: obj-ls
+  hints:
+    - "ls -la shows permissions, owner, group, and size."
+    - "Format: type + 9 bits (rwxrwxrwx)."
+  cost: 1
+
+- objectiveId: obj-group-read
+  hints:
+    - "You are in the staff group."
+    - "cat /opt/shared/team-project.txt — mode 640 means group can read."
+  cost: 2
+
+- objectiveId: obj-denied
+  hints:
+    - "You should see: Permission denied."
+    - "bob owns that file and mode 600 blocks everyone else."
+  cost: 1
+
+- objectiveId: obj-chmod
+  hints:
+    - "chmod 644 = owner rw, group r, others r."
+    - "chmod 644 /home/alice/shared.txt"
+  cost: 2
+
+- objectiveId: obj-flag-other
+  hints:
+    - "After chmod 644, the \"other\" read bit is set."
+    - "cat /home/alice/shared.txt"
+  cost: 2
+
+- objectiveId: obj-bulletin
+  hints:
+    - "cat /announcements/bulletin.txt"
+  cost: 1

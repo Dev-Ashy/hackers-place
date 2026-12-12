@@ -1,0 +1,13 @@
+- id: "flag-smb-user"
+  name: "Domain user"
+  value: "CA{smb_user}"
+  type: user
+  points: 40
+  location: "/Users/analyst/Documents/user.txt"
+
+- id: "flag-smb-admin"
+  name: "Domain admin"
+  value: "CA{smb_admin}"
+  type: user
+  points: 60
+  location: "AdminShare root.txt"

@@ -1,0 +1,155 @@
+id: machine-perms-box
+name: "Linux File Permissions Lab"
+hostname: perms-box
+os: linux
+interfaces:
+  - name: eth0
+    ip: 10.10.30.11
+    netmask: 255.255.255.0
+ports:
+  - number: 22
+    protocol: tcp
+    state: open
+    service: ssh
+    version: "OpenSSH 8.2p1"
+    banner: ""
+services:
+  - id: ssh
+    name: ssh
+    displayName: "OpenSSH Server"
+    version: "8.2p1"
+    port: 22
+    protocol: tcp
+    state: open
+    banner: ""
+    vulnerabilityIds: []
+users:
+  - username: alice
+    uid: 1001
+    gid: 1001
+    homeDirectory: /home/alice
+    shell: /bin/bash
+    password: "alice123"
+    isSudo: false
+    groups:
+      - staff
+    environment: {}
+  - username: bob
+    uid: 1002
+    gid: 1002
+    homeDirectory: /home/bob
+    shell: /bin/bash
+    password: "bob123"
+    isSudo: false
+    groups:
+      - staff
+    environment: {}
+filesystem:
+  type: directory
+  name: /
+  children:
+    - type: directory
+      name: home
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: alice
+          permissions:
+            owner: alice
+            group: staff
+            mode: "750"
+          children:
+            - type: file
+              name: notes.txt
+              content: "Private notes. Only alice should read this."
+              size: 43
+              permissions:
+                owner: alice
+                group: staff
+                mode: "600"
+            - type: file
+              name: shared.txt
+              content: "Everyone may read this after alice runs chmod.\nCA{w0rld_r34d_fl4g}"
+              size: 66
+              permissions:
+                owner: alice
+                group: staff
+                mode: "600"
+        - type: directory
+          name: bob
+          permissions:
+            owner: bob
+            group: bob
+            mode: "700"
+          children:
+            - type: file
+              name: confidential.txt
+              content: "Bob secret: the quarterly forecast. Not for the staff group."
+              size: 60
+              permissions:
+                owner: bob
+                group: bob
+                mode: "600"
+    - type: directory
+      name: opt
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: directory
+          name: shared
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: team-project.txt
+              content: "The staff group can read the project notes.\nGroup read flag: CA{gr0up_r34d_fl4g}"
+              size: 80
+              permissions:
+                owner: root
+                group: staff
+                mode: "640"
+        - type: directory
+          name: backup
+          permissions:
+            owner: root
+            group: root
+            mode: "755"
+          children:
+            - type: file
+              name: backup.db
+              content: "root:backup database dump — only root may read."
+              size: 47
+              permissions:
+                owner: root
+                group: root
+                mode: "600"
+    - type: directory
+      name: announcements
+      permissions:
+        owner: root
+        group: root
+        mode: "755"
+      children:
+        - type: file
+          name: bulletin.txt
+          content: "Welcome to ShieldCorp! Everyone can read this bulletin."
+          size: 55
+          permissions:
+            owner: root
+            group: root
+            mode: "644"
+databases: []
+firewallRules: []
+dns: []
+environment:
+  PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+installedApps:
+  - openssh-server
+enforcePermissions: true

@@ -1,0 +1,143 @@
+{
+  "id": "room-http-fundamentals",
+  "name": "HTTP Fundamentals",
+  "slug": "http-fundamentals",
+  "description": "Learn how HTTP works by interacting with a web server using curl. Understand request methods, headers, status codes, and response formats.",
+  "difficulty": "easy",
+  "category": "web",
+  "estimatedMinutes": 15,
+  "points": 100,
+  "author": "cyber-arena",
+  "requiredSkills": [],
+  "learningOutcomes": [
+    "Understand HTTP request methods",
+    "Interpret HTTP status codes",
+    "Inspect HTTP headers",
+    "Use curl for web requests"
+  ],
+  "allowedTools": ["nmap", "curl", "cat", "ls", "echo", "grep", "clear", "help"],
+  "machine": {
+    "hostname": "web-target",
+    "os": "linux",
+    "interfaces": [
+      {
+        "name": "eth0",
+        "ip": "10.10.20.15",
+        "netmask": "255.255.255.0"
+      }
+    ],
+    "ports": [
+      {
+        "port": 80,
+        "protocol": "tcp",
+        "service": "http",
+        "version": "Apache",
+        "state": "open"
+      },
+      {
+        "port": 22,
+        "protocol": "tcp",
+        "service": "ssh",
+        "version": "OpenSSH",
+        "state": "open"
+      }
+    ],
+    "services": [
+      {
+        "name": "Apache Web Server",
+        "port": 80,
+        "protocol": "tcp"
+      },
+      {
+        "name": "OpenSSH Server",
+        "port": 22,
+        "protocol": "tcp"
+      }
+    ],
+    "filesystem": {
+      "/var/www/html/index.html": "Static welcome page",
+      "/var/www/html/headers.html": "Shows request headers",
+      "/var/www/html/methods.html": "Information about HTTP methods",
+      "/var/www/html/status/404.html": "Returns 404 status",
+      "/home/admin/user.txt": "Contains the flag"
+    },
+    "users": [
+      {
+        "username": "admin",
+        "home": "/home/admin",
+        "shell": "/bin/bash",
+        "privilege": "admin"
+      }
+    ],
+    "vulnerabilities": [],
+    "flags": [
+      {
+        "id": "flag-http",
+        "path": "/home/admin/user.txt",
+        "content": "CYBER{http_pr0t0c0l_m4st3r}",
+        "description": "Flag for completing the HTTP Fundamentals room"
+      }
+    ],
+    "objectives": [
+      "Connect to the web server using curl",
+      "Explore different HTTP methods",
+      "Inspect response headers",
+      "Read the flag file"
+    ],
+    "installedApps": [
+      "apache2",
+      "openssh-server",
+      "curl"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task-http-1",
+      "title": "Connect to Web Server",
+      "description": "Use curl to make a GET request to the web server root and observe the response.",
+      "hint": "Run: curl http://10.10.20.15/",
+      "points": 25,
+      "verification": {
+        "type": "command",
+        "command": "curl -s -o /dev/null -w '%{http_code}' http://10.10.20.15/",
+        "expectedOutput": "200"
+      }
+    },
+    {
+      "id": "task-http-2",
+      "title": "Explore HTTP Methods",
+      "description": "Send a POST request to the server and observe how it differs from GET.",
+      "hint": "Run: curl -X POST http://10.10.20.15/methods",
+      "points": 25,
+      "verification": {
+        "type": "command",
+        "command": "curl -s -X POST -o /dev/null -w '%{http_code}' http://10.10.20.15/methods",
+        "expectedOutput": "200"
+      }
+    },
+    {
+      "id": "task-http-3",
+      "title": "Check Response Headers",
+      "description": "Use curl with verbose or head options to examine the HTTP response headers.",
+      "hint": "Run: curl -I http://10.10.20.15/  OR  curl -v http://10.10.20.15/",
+      "points": 25,
+      "verification": {
+        "type": "command",
+        "command": "curl -I http://10.10.20.15/ 2>/dev/null | head -1 | grep -c 'HTTP'",
+        "expectedOutput": "1"
+      }
+    },
+    {
+      "id": "task-http-4",
+      "title": "Capture the Flag",
+      "description": "Read the flag file located at /home/admin/user.txt to complete the room.",
+      "hint": "Run: cat /home/admin/user.txt",
+      "points": 25,
+      "verification": {
+        "type": "command",
+        "command": "cat /home/admin/user.txt",
+        "expectedOutput": "CYBER{http_pr0t0c0l_m4st3r}"
+      }
+    }
+  ]
+}

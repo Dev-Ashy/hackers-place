@@ -1,0 +1,13 @@
+- id: obj-tshark
+  title: "Open the capture"
+  description: "Read the capture with tshark -r."
+  type: command-executed
+  target: "tshark -r /home/analyst/captures/capture.pcap"
+  points: 30
+
+- id: obj-traffic-flag
+  title: "Read the finding"
+  description: "Read the analyst flag."
+  type: command-executed
+  target: "cat /home/analyst/captures/flag.txt"
+  points: 40

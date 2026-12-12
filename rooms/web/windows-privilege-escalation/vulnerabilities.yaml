@@ -1,0 +1,10 @@
+- id: stored-credentials
+  name: "Stored Administrator Credentials"
+  description: "The administrator password is hardcoded in a backup script readable by a normal user, allowing vertical privilege escalation."
+  severity: high
+  category: credential-leak
+  location: "/Users/bob/scripts/backup.cmd"
+  parameters: []
+  prerequisites: []
+  exploitAction: "Read the password and elevate to Administrator."
+  flagId: flag-win-privesc
